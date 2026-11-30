@@ -22,6 +22,8 @@ body{
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+[hidden]{display:none!important}
 .container{
  max-width:1150px;
  margin:auto;
@@ -189,31 +191,11 @@ header .icon{
  width:38px;
  height:38px;
 }
-.favorite{
- position:absolute;
- right:5px;
- top:5px;
- background:white;
- color:#555;
- border:0;
- border-radius:50%;
- width:34px;
- height:34px;
- display:grid;
- place-items:center;
-}
-.favorite.selected{
- color:#ff6434;
-}
-.favorite.selected .icon{
- fill:currentColor;
-}
 .details{padding:9px}
 .details h3{
  font-size:13px;
  min-height:32px;
  margin:0 0 5px;
- letter-spacing:-.3px;
  overflow-wrap:anywhere;
 }
 .location{
@@ -257,10 +239,6 @@ header .icon{
  font-size:16px;
  width:100%;
 }
-.primary:disabled{
- opacity:.5;
- cursor:wait;
-}
 .publish{
  margin-top:16px;
  display:flex;
@@ -288,7 +266,17 @@ header .icon{
  font-weight:bold;
  margin-top:12px;
 }
-.notice{
+.danger{
+ border:1px solid #b52222;
+ color:#b52222;
+ background:white;
+ border-radius:25px;
+ padding:12px;
+ width:100%;
+ font-weight:bold;
+ margin-top:12px;
+}
+.notice,.connection{
  text-align:center;
  font-size:11px;
  color:#777;
@@ -324,7 +312,6 @@ nav button:first-child{
  color:var(--orange);
  font-weight:bold;
 }
-[hidden]{display:none!important}
 dialog{
  width:calc(100% - 28px);
  max-width:480px;
@@ -336,9 +323,7 @@ dialog{
  box-shadow:0 10px 50px #0004;
  color:#252525;
 }
-dialog::backdrop{
- background:#0008;
-}
+dialog::backdrop{background:#0008}
 .dialog-header{
  position:sticky;
  top:0;
@@ -386,7 +371,6 @@ dialog::backdrop{
 }
 .field input:focus,.field select:focus,.field textarea:focus{
  outline:2px solid var(--orange);
- outline-offset:1px;
 }
 .switch{
  display:flex;
@@ -426,12 +410,6 @@ dialog::backdrop{
  color:#666;
  line-height:1.5;
 }
-.connection{
- text-align:center;
- font-size:11px;
- color:#666;
- margin:8px 0;
-}
 .toast{
  position:fixed;
  bottom:90px;
@@ -448,9 +426,7 @@ dialog::backdrop{
  text-align:center;
  font-size:14px;
 }
-.toast.error{
- background:#a52222;
-}
+.toast.error{background:#a52222}
 .empty{
  grid-column:1/-1;
  padding:22px;
@@ -464,23 +440,77 @@ dialog::backdrop{
  overflow-wrap:anywhere;
  line-height:1.6;
 }
+.photo-box{
+ border:2px dashed #ef9b61;
+ background:#fff8f1;
+ border-radius:15px;
+ padding:14px;
+ margin:0 0 18px;
+}
+.photo-buttons{
+ display:flex;
+ gap:8px;
+}
+.photo-buttons button{
+ flex:1;
+ border:1px solid var(--orange);
+ color:var(--orange);
+ background:white;
+ padding:12px 5px;
+ border-radius:12px;
+ font-size:13px;
+ font-weight:bold;
+}
+.previews{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+ margin:12px 0;
+}
+.preview{
+ position:relative;
+}
+.preview img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:cover;
+ border-radius:10px;
+ display:block;
+}
+.preview button{
+ position:absolute;
+ top:3px;
+ right:3px;
+ border:0;
+ background:#222d;
+ color:white;
+ width:27px;
+ height:27px;
+ border-radius:50%;
+}
+.gallery{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ scroll-snap-type:x mandatory;
+}
+.gallery img{
+ width:100%;
+ flex-shrink:0;
+ max-height:350px;
+ object-fit:contain;
+ border-radius:12px;
+ background:#f4f4f4;
+ scroll-snap-align:start;
+}
 @media(min-width:800px){
  .container{padding:25px}
- header{
-  grid-template-columns:50px 1fr 80px;
- }
+ header{grid-template-columns:50px 1fr 80px}
  .logo{max-width:330px}
  .search{max-width:800px;margin:auto}
  .banner{max-width:800px;margin:25px auto 0}
- .categories{
-  max-width:900px;
-  margin:25px auto;
-  gap:12px;
- }
- .category{
-  padding:16px;
-  font-size:14px;
- }
+ .categories{max-width:900px;margin:25px auto;gap:12px}
+ .category{padding:16px;font-size:14px}
  .listings{max-width:850px;margin:auto}
  .details h3{font-size:17px}
  .publish,.need{
@@ -492,7 +522,6 @@ dialog::backdrop{
 }
 </style>
 </head>
-
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -547,10 +576,6 @@ dialog::backdrop{
 <path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/>
 </symbol>
 
-<symbol id="heart" viewBox="0 0 24 24">
-<path d="M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z"/>
-</symbol>
-
 <symbol id="pin" viewBox="0 0 24 24">
 <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/>
 <circle cx="12" cy="10" r="3"/>
@@ -567,6 +592,11 @@ dialog::backdrop{
 
 <symbol id="message" viewBox="0 0 24 24">
 <path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4Z"/>
+</symbol>
+
+<symbol id="camera" viewBox="0 0 24 24">
+<path d="M3 6h4l2-3h6l2 3h4v15H3Z"/>
+<circle cx="12" cy="13" r="4"/>
 </symbol>
 
 </svg>
@@ -595,7 +625,7 @@ dialog::backdrop{
 <div class="search">
 <svg class="icon"><use href="#search-icon"/></svg>
 <input id="search" aria-label="Rechercher" placeholder="Rechercher un matériau, un outil, un lot..." oninput="render()">
-<button class="filter" aria-label="Filtres" onclick="showFilters()">
+<button class="filter" aria-label="Filtres" onclick="$('filters').hidden=!$('filters').hidden">
 <svg class="icon"><use href="#filter-icon"/></svg>
 </button>
 </div>
@@ -636,28 +666,20 @@ Publier une annonce
 Je recherche un matériau
 </button>
 
-<p id="connectionStatus" class="connection">
-Initialisation...
-</p>
+<p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">
-Version V3.1 — Plateforme de test.
-</p>
-
-<p class="notice">
-© 2026 T'as besoin de quoi ?
-</p>
+<p class="notice">Version V3.2 — Plateforme de test.</p>
+<p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
 
 <nav>
-
-<button onclick="resetSearch();window.scrollTo({top:0,behavior:'smooth'})">
+<button onclick="resetSearch();window.scrollTo(0,0)">
 <svg class="icon"><use href="#home"/></svg>
 Accueil
 </button>
 
-<button onclick="window.scrollTo(0,0);document.getElementById('search').focus()">
+<button onclick="window.scrollTo(0,0);$('search').focus()">
 <svg class="icon"><use href="#search-icon"/></svg>
 Rechercher
 </button>
@@ -676,7 +698,6 @@ Messages
 <svg class="icon"><use href="#user"/></svg>
 Mon compte
 </button>
-
 </nav>
 
 <div id="toast" class="toast" role="status" hidden></div>
@@ -691,19 +712,14 @@ Mon compte
 <div id="guestPanel">
 
 <div class="switch">
-<button id="loginTab" class="active" onclick="setMode('login')">
-Connexion
-</button>
-<button id="signupTab" onclick="setMode('signup')">
-Inscription
-</button>
+<button id="loginTab" class="active" onclick="setMode('login')">Connexion</button>
+<button id="signupTab" onclick="setMode('signup')">Inscription</button>
 </div>
 
 <form id="authForm">
-
 <label class="field">
 Adresse e-mail
-<input id="email" type="email" autocomplete="email" required placeholder="exemple@email.fr">
+<input id="email" type="email" autocomplete="email" required>
 </label>
 
 <label class="field">
@@ -711,15 +727,12 @@ Mot de passe
 <input id="password" type="password" minlength="12" autocomplete="current-password" required placeholder="12 caractères minimum">
 </label>
 
-<button class="primary" id="authSubmit" type="submit">
-Se connecter
-</button>
+<button class="primary" id="authSubmit" type="submit">Se connecter</button>
 
 <p class="small">
 Plateforme en cours de développement.
 Utilisez uniquement un compte de test.
 </p>
-
 </form>
 </div>
 
@@ -757,15 +770,12 @@ Pays
 <input id="country" required minlength="2" maxlength="100" value="France">
 </label>
 
-<button id="saveProfile" class="primary" type="submit">
-Enregistrer mon profil
-</button>
-
+<button id="saveProfile" class="primary" type="submit">Enregistrer mon profil</button>
 </form>
 
-<button class="need" id="logoutButton" onclick="logout()">
-Se déconnecter
-</button>
+<button class="need" onclick="showMyListings()">Mes annonces</button>
+
+<button class="need" id="logoutButton" onclick="logout()">Se déconnecter</button>
 
 </div>
 
@@ -776,15 +786,46 @@ Se déconnecter
 <dialog id="publishDialog">
 
 <div class="dialog-header">
-<h2>Publier une annonce</h2>
-<button class="close" aria-label="Fermer" onclick="$('publishDialog').close()">×</button>
+<h2 id="publishHeading">Publier une annonce</h2>
+<button class="close" aria-label="Fermer" onclick="closePublish()">×</button>
 </div>
 
 <form id="publishForm">
 
+<div class="photo-box">
+
+<strong>Photos de votre annonce</strong>
+
+<p class="small">
+Ajoutez jusqu'à 5 photos.
+Les images sont compressées automatiquement.
+</p>
+
+<div class="photo-buttons">
+
+<button type="button" onclick="$('cameraInput').click()">
+📷 Appareil photo
+</button>
+
+<button type="button" onclick="$('galleryInput').click()">
+🖼 Galerie
+</button>
+
+</div>
+
+<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+
+<input id="galleryInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+<div id="previews" class="previews"></div>
+
+<p id="photoCount" class="small">0 / 5 photos</p>
+
+</div>
+
 <label class="field">
 Titre de l'annonce
-<input id="listingTitle" required minlength="3" maxlength="120" placeholder="Ex : Lot de carrelage neuf">
+<input id="listingTitle" required minlength="3" maxlength="120">
 </label>
 
 <label class="field">
@@ -804,7 +845,7 @@ Catégorie
 
 <label class="field">
 Description
-<textarea id="listingDescription" required minlength="5" maxlength="5000" placeholder="Décrivez votre matériel..."></textarea>
+<textarea id="listingDescription" required minlength="5" maxlength="5000"></textarea>
 </label>
 
 <label class="field">
@@ -857,10 +898,8 @@ Pays
 
 <p class="small">
 Publication de test uniquement.
-N'indiquez aucune adresse personnelle,
-aucun numéro de téléphone et aucune
-information confidentielle.
-Les photos seront disponibles prochainement.
+N'ajoutez aucune donnée personnelle,
+adresse précise ou photo confidentielle.
 </p>
 
 <button id="publishSubmit" class="primary" type="submit">
@@ -881,9 +920,7 @@ Publier mon annonce
 
 <div id="detailContent"></div>
 
-<button class="need" onclick="$('detailDialog').close()">
-Retour aux annonces
-</button>
+<button class="need" onclick="$('detailDialog').close()">Retour aux annonces</button>
 
 </dialog>
 
@@ -891,28 +928,38 @@ Retour aux annonces
 
 <script>
 
-const SUPABASE_URL =
+const SUPABASE_URL=
 "https://sphrczegplmzvwlhfwmt.supabase.co";
 
-const SUPABASE_KEY =
+const SUPABASE_KEY=
 "sb_publishable_aSgLd50wbeawtiu4rmBXpg_xBXe7zqg";
 
-const SITE_URL =
+const SITE_URL=
 "https://teddy09200-blip.github.io/ta-besoin-de-quoi/";
+
+const BUCKET="listing-photos";
+
+const $=id=>document.getElementById(id);
 
 let db=null;
 let currentUser=null;
 let currentProfile=null;
 let mode="login";
-let authBusy=false;
 let selected="";
 let realItems=[];
+let loading=false;
 let listingError="";
-let loadingListings=false;
 let listingRequest=0;
 let toastTimer;
-
-const $=id=>document.getElementById(id);
+let myOnly=false;
+let editingId=null;
+let existingPhotos=[];
+let pendingPhotos=[];
+let removedPhotos=[];
+let saving=false;
+let processing=false;
+let authBusy=false;
+let formVersion=0;
 
 const categories=[
  ["brick","Matériaux","materiaux"],
@@ -925,34 +972,26 @@ const categories=[
 
 const demoItems=[
  {
-  id:"demo-1",
-  title:"Lot de poutres sapin",
-  city:"Lyon (69)",
-  price:180,
-  image:"poutres.jpg",
-  category:"materiaux",
-  demo:true
+ id:"demo-1",
+ title:"Lot de poutres sapin",
+ city:"Lyon (69)",
+ price:180,
+ image:"poutres.jpg",
+ category:"materiaux",
+ demo:true
  },
  {
-  id:"demo-2",
-  title:"Carrelage 60 x 60 (12 m²)",
-  city:"Grenoble (38)",
-  price:90,
-  image:"carrelage.jpg",
-  category:"materiaux",
-  demo:true
+ id:"demo-2",
+ title:"Carrelage 60 x 60 (12 m²)",
+ city:"Grenoble (38)",
+ price:90,
+ image:"carrelage.jpg",
+ category:"materiaux",
+ demo:true
  }
 ];
 
-let favorites=new Set();
-
-try{
- favorites=new Set(JSON.parse(
- localStorage.getItem("tdbq-demo-favorites")||"[]"
- ));
-}catch(e){}
-
-function escapeHTML(value){
+function esc(value){
  return String(value??"")
  .replace(/&/g,"&amp;")
  .replace(/</g,"&lt;")
@@ -978,242 +1017,8 @@ function toast(text,type=""){
  $("toast").className="toast "+type;
  $("toast").hidden=false;
  toastTimer=setTimeout(()=>{
-  $("toast").hidden=true;
- },3500);
-}
-
-function showCategories(){
- $("categories").innerHTML=
- categories.map(([i,name,value])=>`
- <button class="category ${selected===value&&value?"active":""}" onclick="choose('${value}')">
- ${icon(i)} ${name}
- </button>
- `).join("");
-}
-
-function choose(value){
- selected=selected===value?"":value;
- showCategories();
- render();
-}
-
-function showFilters(){
- $("filters").hidden=!$("filters").hidden;
-}
-
-function resetSearch(){
- selected="";
- $("search").value="";
- $("sort").value="recent";
- showCategories();
- render();
-}
-
-function demo(){
- toast("Fonctionnalité disponible prochainement.");
-}
-
-function favoriteDemo(id){
- if(favorites.has(id)){
-  favorites.delete(id);
- }else{
-  favorites.add(id);
- }
- try{
-  localStorage.setItem(
-   "tdbq-demo-favorites",
-   JSON.stringify([...favorites])
-  );
- }catch(e){}
- render();
-}
-
-function formatPrice(value){
- return Number(value)===0?
- "Don":
- new Intl.NumberFormat("fr-FR",{
-  style:"currency",
-  currency:"EUR",
-  maximumFractionDigits:2
- }).format(Number(value));
-}
-
-function render(){
- const q=normalize($("search").value);
- const sort=$("sort").value;
-
- let source=currentUser?
- realItems:
- demoItems;
-
- let filtered=source.filter(x=>
- (!selected||x.category===selected)&&
- normalize(
- `${x.title} ${x.city} ${x.category} ${x.description||""}`
- ).includes(q)
- );
-
- if(sort==="asc"){
-  filtered.sort((a,b)=>a.price-b.price);
- }
-
- if(sort==="desc"){
-  filtered.sort((a,b)=>b.price-a.price);
- }
-
- if(loadingListings&&currentUser){
-  $("listings").innerHTML=
-  '<p class="empty">Chargement des annonces...</p>';
-  return;
- }
-
- if(listingError&&currentUser){
-  $("listings").innerHTML=
-  `<p class="empty">${escapeHTML(listingError)}</p>`;
-  return;
- }
-
- $("listings").innerHTML=filtered.length?
- filtered.map(x=>`
- <article class="item">
-
- ${x.demo?
- `<img src="${x.image}" alt="${escapeHTML(x.title)}">`:
- `<div class="placeholder">
- ${icon("brick")}
- Photo prochainement
- </div>`}
-
- ${x.demo?
- `<button class="favorite ${favorites.has(x.id)?"selected":""}" aria-label="Favori" onclick="favoriteDemo('${x.id}')">
- ${icon("heart")}
- </button>`:""}
-
- <div class="details">
-
- <h3>${escapeHTML(x.title)}</h3>
-
- <div class="location">
- ${icon("pin")}
- ${escapeHTML(x.city)}
- </div>
-
- <div class="price-row">
- <span class="price">
- ${formatPrice(x.price)}
- </span>
- <span class="tag">
- ${x.demo?"Exemple":x.user_id===currentUser?.id?"Mon annonce":"Annonce"}
- </span>
- </div>
-
- ${!x.demo?
- `<button class="need" data-detail="${escapeHTML(x.id)}">
- Voir l'annonce
- </button>`:""}
-
- </div>
- </article>
- `).join(""):
- '<p class="empty">Aucune annonce correspondante.</p>';
-}
-
-$("listings").addEventListener("click",e=>{
- const button=e.target.closest("[data-detail]");
- if(button){
-  openDetail(button.dataset.detail);
- }
-});
-
-async function loadListings(){
- const request=++listingRequest;
-
- if(!db||!currentUser){
-  realItems=[];
-  loadingListings=false;
-  listingError="";
-  render();
-  return;
- }
-
- const userId=currentUser.id;
-
- loadingListings=true;
- listingError="";
- render();
-
- try{
-  const {data,error}=await db
-   .from("listings")
-   .select("id,user_id,title,description,category,price,quantity,unit,condition,city,postal_code,country,status,created_at")
-   .eq("status","active")
-   .order("created_at",{ascending:false})
-   .limit(100);
-
-  if(error)throw error;
-
-  if(request!==listingRequest||
-  currentUser?.id!==userId)return;
-
-  realItems=data||[];
-
- }catch(error){
-
-  if(request!==listingRequest)return;
-
-  realItems=[];
-  listingError=translateError(error);
-
- }finally{
-
-  if(request===listingRequest){
-   loadingListings=false;
-   render();
-  }
-
- }
-}
-
-function openDetail(id){
- const item=realItems.find(x=>x.id===id);
- if(!item)return;
-
- $("detailContent").innerHTML=`
- <div class="placeholder">
- ${icon("brick")}
- Photo prochainement
- </div>
-
- <h2>${escapeHTML(item.title)}</h2>
-
- <p class="price">
- ${formatPrice(item.price)}
- </p>
-
- <p class="description">
- ${escapeHTML(item.description)}
- </p>
-
- <p><strong>Quantité :</strong>
- ${escapeHTML(item.quantity)}
- ${escapeHTML(item.unit)}</p>
-
- <p><strong>État :</strong>
- ${escapeHTML(item.condition.replace(/_/g," "))}</p>
-
- <p><strong>Localisation :</strong>
- ${escapeHTML(item.city)}
- (${escapeHTML(item.postal_code)})
- </p>
-
- <p class="small">
- Annonce de test.
- Aucun paiement sur la plateforme.
- </p>
- `;
-
- $("detailDialog").showModal();
- $("detailDialog").scrollTop=0;
+ $("toast").hidden=true;
+ },4500);
 }
 
 function message(text,type=""){
@@ -1226,9 +1031,274 @@ function publishMessage(text,type=""){
  $("publishFeedback").className="feedback "+type;
 }
 
+function errorText(error){
+ const text=error?.message||"Une erreur est survenue.";
+
+ if(text.includes("Invalid login credentials"))
+ return "Adresse e-mail ou mot de passe incorrect.";
+
+ if(text.includes("Email not confirmed"))
+ return "Veuillez confirmer votre adresse e-mail.";
+
+ if(text.includes("row-level security"))
+ return "Action non autorisée.";
+
+ if(text.includes("Failed to fetch"))
+ return "Connexion au serveur impossible.";
+
+ if(text.toLowerCase().includes("rate limit"))
+ return "Trop de tentatives. Réessayez plus tard.";
+
+ return text;
+}
+
+function showCategories(){
+ $("categories").innerHTML=categories.map(
+ ([i,name,value])=>`
+ <button class="category ${selected===value&&value?"active":""}"
+ onclick="choose('${value}')">
+ ${icon(i)} ${name}
+ </button>`
+ ).join("");
+}
+
+function choose(value){
+ selected=selected===value?"":value;
+ showCategories();
+ render();
+}
+
+function resetSearch(){
+ selected="";
+ myOnly=false;
+ $("search").value="";
+ $("sort").value="recent";
+ showCategories();
+ render();
+}
+
+function demo(){
+ toast("Fonctionnalité disponible prochainement.");
+}
+
+function formatPrice(value){
+ return Number(value)===0?"Don":
+ new Intl.NumberFormat("fr-FR",{
+ style:"currency",
+ currency:"EUR"
+ }).format(Number(value));
+}
+
+function placeholder(){
+ return `<div class="placeholder">
+ ${icon("camera")}
+ Aucune photo
+ </div>`;
+}
+
+function render(){
+ const q=normalize($("search").value);
+
+ let items=(currentUser?realItems:demoItems)
+ .filter(x=>
+ (!myOnly||x.user_id===currentUser?.id)&&
+ (!selected||x.category===selected)&&
+ normalize(`${x.title} ${x.city} ${x.category} ${x.description||""}`).includes(q)
+ );
+
+ if($("sort").value==="asc")
+ items.sort((a,b)=>a.price-b.price);
+
+ if($("sort").value==="desc")
+ items.sort((a,b)=>b.price-a.price);
+
+ if(loading&&currentUser){
+ $("listings").innerHTML=
+ '<p class="empty">Chargement...</p>';
+ return;
+ }
+
+ if(listingError&&currentUser){
+ $("listings").innerHTML=
+ `<p class="empty">${esc(listingError)}</p>`;
+ return;
+ }
+
+ $("listings").innerHTML=items.length?
+ items.map(x=>{
+ const image=x.demo?x.image:x.photos?.[0]?.url;
+
+ return `<article class="item">
+
+ ${image?
+ `<img src="${esc(image)}" alt="${esc(x.title)}" loading="lazy">`:
+ placeholder()}
+
+ <div class="details">
+
+ <h3>${esc(x.title)}</h3>
+
+ <div class="location">
+ ${icon("pin")} ${esc(x.city)}
+ </div>
+
+ <div class="price-row">
+ <span class="price">${formatPrice(x.price)}</span>
+ <span class="tag">
+ ${x.demo?"Exemple":x.user_id===currentUser?.id?"Mon annonce":"Annonce"}
+ </span>
+ </div>
+
+ ${!x.demo?
+ `<button class="need" data-detail="${esc(x.id)}">Voir l'annonce</button>`:""}
+
+ </div>
+ </article>`;
+ }).join(""):
+ '<p class="empty">Aucune annonce correspondante.</p>';
+}
+
+async function signedPhoto(photo){
+ const {data,error}=await db.storage
+ .from(BUCKET)
+ .createSignedUrl(photo.storage_path,900);
+
+ return {
+ ...photo,
+ url:error?"":data.signedUrl
+ };
+}
+
+async function loadListings(){
+ const request=++listingRequest;
+
+ if(!db||!currentUser){
+ realItems=[];
+ loading=false;
+ listingError="";
+ render();
+ return;
+ }
+
+ const userId=currentUser.id;
+
+ loading=true;
+ listingError="";
+ render();
+
+ try{
+ const {data,error}=await db
+ .from("listings")
+ .select("*,listing_photos(id,storage_path,position)")
+ .eq("status","active")
+ .order("created_at",{ascending:false})
+ .limit(100);
+
+ if(error)throw error;
+
+ const items=await Promise.all(
+ (data||[]).map(async item=>{
+ const photos=(item.listing_photos||[])
+ .sort((a,b)=>a.position-b.position);
+
+ return {
+ ...item,
+ photos:await Promise.all(
+ photos.map(signedPhoto)
+ )
+ };
+ })
+ );
+
+ if(request!==listingRequest||
+ currentUser?.id!==userId)return;
+
+ realItems=items;
+
+ }catch(error){
+ if(request!==listingRequest)return;
+ listingError=errorText(error);
+ realItems=[];
+ }finally{
+ if(request===listingRequest){
+ loading=false;
+ render();
+ }
+ }
+}
+
+$("listings").addEventListener("click",e=>{
+ const button=e.target.closest("[data-detail]");
+ if(button)openDetail(button.dataset.detail);
+});
+
+async function openDetail(id){
+ const item=realItems.find(x=>x.id===id);
+ if(!item)return;
+
+ const owner=item.user_id===currentUser?.id;
+
+ const photos=await Promise.all(
+ (item.photos||[]).map(signedPhoto)
+ );
+
+ if(!currentUser)return;
+
+ $("detailContent").innerHTML=`
+
+ ${photos.some(p=>p.url)?
+ `<div class="gallery">
+ ${photos.filter(p=>p.url).map(p=>
+ `<img src="${esc(p.url)}" alt="Photo de l'annonce">`
+ ).join("")}
+ </div>
+ <p class="small">Faites glisser pour voir les autres photos.</p>`:
+ placeholder()}
+
+ <h2>${esc(item.title)}</h2>
+
+ <p class="price">${formatPrice(item.price)}</p>
+
+ <p class="description">${esc(item.description)}</p>
+
+ <p><strong>Quantité :</strong>
+ ${esc(item.quantity)} ${esc(item.unit)}</p>
+
+ <p><strong>État :</strong>
+ ${esc(item.condition.replace(/_/g," "))}</p>
+
+ <p><strong>Localisation :</strong>
+ ${esc(item.city)} (${esc(item.postal_code)})</p>
+
+ ${owner?`
+ <button class="primary" id="editListingButton">
+ Modifier mon annonce
+ </button>
+
+ <button class="danger" id="deleteListingButton">
+ Supprimer mon annonce
+ </button>`:""}
+
+ <p class="small">Annonce de test. Aucun paiement sur la plateforme.</p>
+ `;
+
+ if(owner){
+ $("editListingButton").onclick=()=>{
+ $("detailDialog").close();
+ openPublish(id);
+ };
+
+ $("deleteListingButton").onclick=()=>{
+ deleteListing(id);
+ };
+ }
+
+ $("detailDialog").showModal();
+ $("detailDialog").scrollTop=0;
+}
+
 function setMode(value){
  if(authBusy)return;
-
  mode=value;
 
  $("loginTab").classList.toggle(
@@ -1241,36 +1311,25 @@ function setMode(value){
 
  $("authSubmit").textContent=
  mode==="signup"?
- "Créer mon compte":
- "Se connecter";
+ "Créer mon compte":"Se connecter";
 
  $("password").autocomplete=
  mode==="signup"?
- "new-password":
- "current-password";
+ "new-password":"current-password";
 
  $("password").value="";
  message("");
 }
 
-async function openAccount(){
- if(!$("accountDialog").open){
-  $("accountDialog").showModal();
- }
+function updateAccount(){
+ $("guestPanel").hidden=!!currentUser;
+ $("memberPanel").hidden=!currentUser;
+ $("memberEmail").textContent=currentUser?.email||"";
 
- $("accountDialog").scrollTop=0;
- message("");
-
- if(!db){
-  message("Service indisponible.","error");
-  return;
- }
-
- updateAccount();
-
- if(currentUser){
-  await loadProfile();
- }
+ $("connectionStatus").textContent=
+ currentUser?
+ "● Compte connecté — Annonces de test":
+ "Visiteur — Annonces de démonstration";
 }
 
 function closeAccount(){
@@ -1278,72 +1337,41 @@ function closeAccount(){
  $("password").value="";
 }
 
-function updateAccount(){
- $("guestPanel").hidden=!!currentUser;
- $("memberPanel").hidden=!currentUser;
+async function openAccount(){
+ if(!$("accountDialog").open)
+ $("accountDialog").showModal();
 
- $("memberEmail").textContent=
- currentUser?.email||"";
+ $("accountDialog").scrollTop=0;
+ message("");
 
- $("connectionStatus").textContent=
- currentUser?
- "● Compte connecté — Annonces de test":
- "Visiteur — Annonces de démonstration";
-
- if(!currentUser){
-  $("profileForm").reset();
- }
-}
-
-function translateError(error){
- const text=error?.message||"";
-
- if(text.includes("Invalid login credentials")){
-  return "Adresse e-mail ou mot de passe incorrect.";
+ if(!db){
+ message("Service indisponible.","error");
+ return;
  }
 
- if(text.includes("Email not confirmed")){
-  return "Veuillez confirmer votre adresse e-mail.";
- }
+ updateAccount();
 
- if(text.toLowerCase().includes("rate limit")){
-  return "Trop de tentatives. Réessayez plus tard.";
- }
-
- if(text.includes("Signups not allowed")){
-  return "Les inscriptions sont désactivées.";
- }
-
- if(text.includes("Failed to fetch")){
-  return "Connexion au serveur impossible.";
- }
-
- if(text.includes("row-level security")){
-  return "Action non autorisée.";
- }
-
- return text||"Une erreur est survenue.";
+ if(currentUser)await loadProfile();
 }
 
 function applySession(user){
- const previousId=currentUser?.id;
-
+ const previous=currentUser?.id;
  currentUser=user||null;
 
- if(previousId!==currentUser?.id){
-  currentProfile=null;
-  realItems=[];
-  $("profileForm").reset();
+ if(previous!==currentUser?.id){
+ currentProfile=null;
+ realItems=[];
+ myOnly=false;
+ listingRequest++;
+ $("profileForm").reset();
 
-  if($("publishDialog").open){
-   $("publishDialog").close();
-  }
+ if($("detailDialog").open)
+ $("detailDialog").close();
 
-  if($("detailDialog").open){
-   $("detailDialog").close();
-  }
+ if($("publishDialog").open)
+ $("publishDialog").close();
 
-  $("publishForm").reset();
+ clearPhotoForm();
  }
 
  updateAccount();
@@ -1351,49 +1379,39 @@ function applySession(user){
 
 async function initialize(){
  try{
+ if(!window.supabase)
+ throw new Error("Bibliothèque Supabase indisponible.");
 
-  if(!window.supabase){
-   throw new Error("Bibliothèque Supabase indisponible.");
-  }
+ db=window.supabase.createClient(
+ SUPABASE_URL,SUPABASE_KEY
+ );
 
-  db=window.supabase.createClient(
-   SUPABASE_URL,
-   SUPABASE_KEY
-  );
+ const {data,error}=await db.auth.getSession();
+ if(error)throw error;
 
-  const {data,error}=await db.auth.getSession();
+ applySession(data.session?.user);
 
-  if(error)throw error;
+ db.auth.onAuthStateChange((event,session)=>{
+ const previous=currentUser?.id;
 
-  applySession(data.session?.user);
+ applySession(session?.user);
 
-  db.auth.onAuthStateChange((event,session)=>{
+ if(previous!==currentUser?.id){
+ setTimeout(async()=>{
+ await loadListings();
 
-   const oldId=currentUser?.id;
+ if(currentUser&&$("accountDialog").open)
+ await loadProfile();
+ },0);
+ }
+ });
 
-   applySession(session?.user);
-
-   if(oldId!==currentUser?.id){
-    setTimeout(async()=>{
-     await loadListings();
-
-     if(currentUser&&$("accountDialog").open){
-      await loadProfile();
-     }
-    },0);
-   }
-
-  });
-
-  await loadListings();
+ await loadListings();
 
  }catch(error){
-
-  $("connectionStatus").textContent=
-  "Service de compte indisponible";
-
-  message(translateError(error),"error");
-
+ $("connectionStatus").textContent=
+ "Service de compte indisponible";
+ message(errorText(error),"error");
  }
 }
 
@@ -1402,69 +1420,48 @@ $("authForm").addEventListener("submit",async e=>{
 
  if(authBusy||!db)return;
 
- const email=$("email").value.trim();
- const password=$("password").value;
-
  authBusy=true;
  $("authSubmit").disabled=true;
  message("Veuillez patienter...");
 
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
  try{
+ if(mode==="signup"){
+ const {data,error}=await db.auth.signUp({
+ email,password,
+ options:{emailRedirectTo:SITE_URL}
+ });
 
-  if(mode==="signup"){
+ if(error)throw error;
 
-   const {data,error}=await db.auth.signUp({
-    email,
-    password,
-    options:{
-     emailRedirectTo:SITE_URL
-    }
-   });
+ if(data.session){
+ applySession(data.session.user);
+ await loadProfile();
+ await loadListings();
+ }else{
+ message(
+ "Vérifiez votre messagerie pour confirmer votre inscription.",
+ "success"
+ );
+ }
+ }else{
+ const {data,error}=await db.auth
+ .signInWithPassword({email,password});
 
-   if(error)throw error;
+ if(error)throw error;
 
-   if(data.session){
-
-    applySession(data.session.user);
-    await loadProfile();
-    await loadListings();
-
-   }else{
-
-    message(
-     "Vérifiez votre messagerie pour confirmer votre inscription.",
-     "success"
-    );
-
-   }
-
-  }else{
-
-   const {data,error}=
-   await db.auth.signInWithPassword({
-    email,
-    password
-   });
-
-   if(error)throw error;
-
-   applySession(data.user);
-
-   await loadProfile();
-   await loadListings();
-
-  }
-
+ applySession(data.user);
+ await loadProfile();
+ await loadListings();
+ }
  }catch(error){
-
-  message(translateError(error),"error");
-
+ message(errorText(error),"error");
  }finally{
-
-  $("password").value="";
-  $("authSubmit").disabled=false;
-  authBusy=false;
-
+ $("password").value="";
+ $("authSubmit").disabled=false;
+ authBusy=false;
  }
 });
 
@@ -1474,45 +1471,33 @@ async function loadProfile(){
  const userId=currentUser.id;
 
  try{
+ const {data,error}=await db
+ .from("profiles")
+ .select("display_name,account_type,city,country")
+ .eq("user_id",userId)
+ .maybeSingle();
 
-  const {data,error}=await db
-   .from("profiles")
-   .select("display_name,account_type,city,country")
-   .eq("user_id",userId)
-   .maybeSingle();
+ if(currentUser?.id!==userId)return false;
+ if(error)throw error;
 
-  if(currentUser?.id!==userId)return false;
+ currentProfile=data||null;
 
-  if(error)throw error;
+ if(data){
+ $("displayName").value=data.display_name;
+ $("accountType").value=data.account_type;
+ $("city").value=data.city||"";
+ $("country").value=data.country||"France";
+ message("Profil chargé.","success");
+ }else{
+ $("profileForm").reset();
+ message("Complétez votre profil.");
+ }
 
-  currentProfile=data||null;
-
-  if(data){
-
-   $("displayName").value=data.display_name;
-   $("accountType").value=data.account_type;
-   $("city").value=data.city||"";
-   $("country").value=data.country||"France";
-
-   message("Profil chargé.","success");
-
-  }else{
-
-   $("profileForm").reset();
-
-   message(
-    "Bienvenue ! Complétez votre profil."
-   );
-
-  }
-
-  return true;
+ return true;
 
  }catch(error){
-
-  message(translateError(error),"error");
-  return false;
-
+ message(errorText(error),"error");
+ return false;
  }
 }
 
@@ -1522,123 +1507,284 @@ $("profileForm").addEventListener("submit",async e=>{
  if(!db||!currentUser)return;
 
  $("saveProfile").disabled=true;
- message("Enregistrement...");
 
  const userId=currentUser.id;
 
  const profile={
-  display_name:$("displayName").value.trim(),
-  account_type:$("accountType").value,
-  city:$("city").value.trim()||null,
-  country:$("country").value.trim()
+ display_name:$("displayName").value.trim(),
+ account_type:$("accountType").value,
+ city:$("city").value.trim()||null,
+ country:$("country").value.trim()
  };
 
  try{
+ const {data:existing,error:readError}=await db
+ .from("profiles")
+ .select("user_id")
+ .eq("user_id",userId)
+ .maybeSingle();
 
-  const {data:existing,error:readError}=await db
-   .from("profiles")
-   .select("user_id")
-   .eq("user_id",userId)
-   .maybeSingle();
+ if(readError)throw readError;
+ if(currentUser?.id!==userId)return;
 
-  if(readError)throw readError;
+ const result=existing?
+ await db.from("profiles")
+ .update(profile)
+ .eq("user_id",userId)
+ .select("user_id").single():
+ await db.from("profiles")
+ .insert({user_id:userId,...profile})
+ .select("user_id").single();
 
-  if(currentUser?.id!==userId)return;
+ if(result.error)throw result.error;
+ if(currentUser?.id!==userId)return;
 
-  let result;
-
-  if(existing){
-
-   result=await db
-    .from("profiles")
-    .update(profile)
-    .eq("user_id",userId)
-    .select("user_id")
-    .single();
-
-  }else{
-
-   result=await db
-    .from("profiles")
-    .insert({
-     user_id:userId,
-     ...profile
-    })
-    .select("user_id")
-    .single();
-
-  }
-
-  if(result.error)throw result.error;
-
-  if(currentUser?.id!==userId)return;
-
-  currentProfile=profile;
-
-  closeAccount();
-
-  toast("Votre profil a bien été enregistré.");
+ currentProfile=profile;
+ closeAccount();
+ toast("Votre profil a bien été enregistré.");
 
  }catch(error){
-
-  message(translateError(error),"error");
-
+ message(errorText(error),"error");
  }finally{
-
-  $("saveProfile").disabled=false;
-
+ $("saveProfile").disabled=false;
  }
 });
 
 async function logout(){
- if(!db)return;
+ if(!db||saving)return;
 
  $("logoutButton").disabled=true;
 
  try{
+ const {error}=await db.auth.signOut();
+ if(error)throw error;
 
-  const {error}=await db.auth.signOut();
+ applySession(null);
+ $("authForm").reset();
+ setMode("login");
+ closeAccount();
+ await loadListings();
 
-  if(error)throw error;
-
-  applySession(null);
-
-  $("authForm").reset();
-
-  setMode("login");
-
-  closeAccount();
-
-  await loadListings();
-
-  toast("Vous êtes déconnecté.");
+ toast("Vous êtes déconnecté.");
 
  }catch(error){
-
-  message(translateError(error),"error");
-
+ message(errorText(error),"error");
  }finally{
-
-  $("logoutButton").disabled=false;
-
+ $("logoutButton").disabled=false;
  }
 }
 
-async function openPublish(){
+function showMyListings(){
+ closeAccount();
+ resetSearch();
+ myOnly=true;
+ render();
 
+ $("listings").scrollIntoView({
+ behavior:"smooth",
+ block:"center"
+ });
+}
+
+function clearPhotoForm(){
+ formVersion++;
+
+ for(const photo of pendingPhotos){
+ URL.revokeObjectURL(photo.url);
+ }
+
+ pendingPhotos=[];
+ existingPhotos=[];
+ removedPhotos=[];
+ editingId=null;
+ $("publishForm").reset();
+ renderPreviews();
+}
+
+function closePublish(){
+ if(saving||processing){
+ publishMessage("Veuillez patienter.");
+ return;
+ }
+
+ $("publishDialog").close();
+ clearPhotoForm();
+}
+
+$("publishDialog").addEventListener("cancel",e=>{
+ if(saving||processing){
+ e.preventDefault();
+ }
+});
+
+$("publishDialog").addEventListener("close",()=>{
+ if(!saving)clearPhotoForm();
+});
+
+function renderPreviews(){
+ const photos=[
+ ...existingPhotos.map(p=>({...p,kind:"existing"})),
+ ...pendingPhotos.map(p=>({...p,kind:"pending"}))
+ ];
+
+ $("previews").innerHTML=photos.map((p,i)=>`
+ <div class="preview">
+ ${p.url?
+ `<img src="${esc(p.url)}" alt="Photo ${i+1}">`:
+ placeholder()}
+ <button type="button"
+ aria-label="Retirer la photo ${i+1}"
+ data-remove="${i}">×</button>
+ </div>
+ `).join("");
+
+ $("photoCount").textContent=
+ `${photos.length} / 5 photos`;
+}
+
+$("previews").addEventListener("click",e=>{
+ const button=e.target.closest("[data-remove]");
+
+ if(!button||saving||processing)return;
+
+ const index=Number(button.dataset.remove);
+
+ if(index<existingPhotos.length){
+ const removed=existingPhotos.splice(index,1)[0];
+ removedPhotos.push(removed);
+ }else{
+ const photo=pendingPhotos.splice(
+ index-existingPhotos.length,1
+ )[0];
+
+ if(photo)URL.revokeObjectURL(photo.url);
+ }
+
+ renderPreviews();
+});
+
+async function compressImage(file){
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+ throw new Error("Format non pris en charge. Utilisez JPG, PNG ou WEBP.");
+ }
+
+ if(file.size>20*1024*1024){
+ throw new Error("Image trop volumineuse : 20 Mo maximum avant compression.");
+ }
+
+ const source=URL.createObjectURL(file);
+
+ try{
+ const img=new Image();
+
+ await new Promise((resolve,reject)=>{
+ img.onload=resolve;
+ img.onerror=()=>reject(
+ new Error("Impossible de lire cette image.")
+ );
+ img.src=source;
+ });
+
+ const scale=Math.min(
+ 1,1600/Math.max(img.naturalWidth,img.naturalHeight)
+ );
+
+ const canvas=document.createElement("canvas");
+
+ canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+ canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+
+ const ctx=canvas.getContext("2d");
+
+ ctx.fillStyle="#ffffff";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+ let blob=await new Promise(resolve=>{
+ canvas.toBlob(resolve,"image/jpeg",0.78);
+ });
+
+ if(!blob)throw new Error("Compression impossible.");
+
+ if(blob.size>1024*1024){
+ blob=await new Promise(resolve=>{
+ canvas.toBlob(resolve,"image/jpeg",0.55);
+ });
+ }
+
+ if(!blob||blob.size>5*1024*1024)
+ throw new Error("Photo trop volumineuse.");
+
+ return blob;
+
+ }finally{
+ URL.revokeObjectURL(source);
+ }
+}
+
+async function addPhotos(files){
+ if(saving||processing)return;
+
+ processing=true;
+
+ const version=formVersion;
+
+ $("publishSubmit").disabled=true;
+
+ publishMessage("Compression des photos...");
+
+ try{
+ for(const file of files){
+
+ if(version!==formVersion)return;
+
+ if(existingPhotos.length+pendingPhotos.length>=5){
+ publishMessage("Maximum de 5 photos atteint.");
+ break;
+ }
+
+ const blob=await compressImage(file);
+
+ if(version!==formVersion)return;
+
+ pendingPhotos.push({
+ blob,
+ url:URL.createObjectURL(blob)
+ });
+
+ renderPreviews();
+ }
+
+ if(existingPhotos.length+pendingPhotos.length<5)
+ publishMessage("Photos prêtes.");
+
+ }catch(error){
+ publishMessage(errorText(error),"error");
+ }finally{
+ processing=false;
+ $("publishSubmit").disabled=false;
+ }
+}
+
+for(const inputId of ["cameraInput","galleryInput"]){
+ $(inputId).addEventListener("change",async e=>{
+ const files=Array.from(e.target.files||[]);
+ e.target.value="";
+ await addPhotos(files);
+ });
+}
+
+async function openPublish(id=null){
  if(!db){
-  toast("Service indisponible.","error");
-  return;
+ toast("Service indisponible.","error");
+ return;
  }
 
  if(!currentUser){
-
-  await openAccount();
-
-  message("Connectez-vous pour publier une annonce.");
-
-  return;
-
+ await openAccount();
+ message("Connectez-vous pour publier.");
+ return;
  }
 
  const userId=currentUser.id;
@@ -1648,104 +1794,331 @@ async function openPublish(){
  if(currentUser?.id!==userId)return;
 
  if(!loaded){
-  toast("Impossible de charger votre profil.","error");
-  return;
+ toast("Impossible de charger votre profil.","error");
+ return;
  }
 
  if(!currentProfile){
-
-  await openAccount();
-
-  message("Enregistrez votre profil avant de publier.");
-
-  return;
-
+ await openAccount();
+ message("Enregistrez votre profil avant de publier.");
+ return;
  }
+
+ clearPhotoForm();
 
  $("listingCity").value=currentProfile.city||"";
  $("listingCountry").value=currentProfile.country||"France";
 
+ $("publishHeading").textContent="Publier une annonce";
+ $("publishSubmit").textContent="Publier mon annonce";
+
+ if(id){
+ const item=realItems.find(x=>
+ x.id===id&&x.user_id===userId
+ );
+
+ if(!item)return;
+
+ editingId=id;
+
+ $("listingTitle").value=item.title;
+ $("listingCategory").value=item.category;
+ $("listingDescription").value=item.description;
+ $("listingPrice").value=item.price;
+ $("listingQuantity").value=item.quantity;
+ $("listingUnit").value=item.unit;
+ $("listingCondition").value=item.condition;
+ $("listingCity").value=item.city;
+ $("listingPostal").value=item.postal_code;
+ $("listingCountry").value=item.country;
+
+ existingPhotos=await Promise.all(
+ (item.photos||[]).map(signedPhoto)
+ );
+
+ if(currentUser?.id!==userId)return;
+
+ $("publishHeading").textContent="Modifier mon annonce";
+ $("publishSubmit").textContent="Enregistrer les modifications";
+ }
+
+ renderPreviews();
  publishMessage("");
 
  $("publishDialog").showModal();
-
  $("publishDialog").scrollTop=0;
+}
 
+async function removeStoredPhoto(photo){
+ const {error:storageError}=await db.storage
+ .from(BUCKET)
+ .remove([photo.storage_path]);
+
+ if(storageError)throw storageError;
+
+ const {error}=await db
+ .from("listing_photos")
+ .delete()
+ .eq("id",photo.id);
+
+ if(error)throw error;
+}
+
+async function uploadPhoto(blob,listingId,userId,position){
+ const path=
+ `${userId}/${listingId}/${crypto.randomUUID()}.jpg`;
+
+ const {error:uploadError}=await db.storage
+ .from(BUCKET)
+ .upload(path,blob,{
+ contentType:"image/jpeg",
+ upsert:false
+ });
+
+ if(uploadError)throw uploadError;
+
+ const {data,error}=await db
+ .from("listing_photos")
+ .insert({
+ listing_id:listingId,
+ storage_path:path,
+ position
+ })
+ .select("id,storage_path,position")
+ .single();
+
+ if(error){
+ const cleanup=await db.storage
+ .from(BUCKET)
+ .remove([path]);
+
+ if(cleanup.error)
+ throw new Error("Échec de liaison et de nettoyage de la photo.");
+
+ throw error;
+ }
+
+ return data;
 }
 
 $("publishForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
- if(!db||!currentUser||!currentProfile)return;
+ if(!db||!currentUser||saving||processing)return;
 
- const userId=currentUser.id;
+ saving=true;
 
  $("publishSubmit").disabled=true;
 
- publishMessage("Publication en cours...");
+ publishMessage("Enregistrement en cours...");
+
+ const userId=currentUser.id;
+ const wasEditing=!!editingId;
+
+ let listingId=editingId;
+ let savedListing=false;
 
  const listing={
-  user_id:userId,
-  title:$("listingTitle").value.trim(),
-  description:$("listingDescription").value.trim(),
-  category:$("listingCategory").value,
-  price:Number($("listingPrice").value),
-  currency:"EUR",
-  quantity:Number($("listingQuantity").value),
-  unit:$("listingUnit").value,
-  condition:$("listingCondition").value,
-  city:$("listingCity").value.trim(),
-  postal_code:$("listingPostal").value.trim(),
-  country:$("listingCountry").value.trim(),
-  status:"active"
+ title:$("listingTitle").value.trim(),
+ description:$("listingDescription").value.trim(),
+ category:$("listingCategory").value,
+ price:Number($("listingPrice").value),
+ currency:"EUR",
+ quantity:Number($("listingQuantity").value),
+ unit:$("listingUnit").value,
+ condition:$("listingCondition").value,
+ city:$("listingCity").value.trim(),
+ postal_code:$("listingPostal").value.trim(),
+ country:$("listingCountry").value.trim()
  };
 
  try{
+ if(listingId){
+ const {error}=await db
+ .from("listings")
+ .update(listing)
+ .eq("id",listingId)
+ .eq("user_id",userId)
+ .select("id")
+ .single();
 
-  const {data,error}=await db
-   .from("listings")
-   .insert(listing)
-   .select("id")
-   .single();
+ if(error)throw error;
 
-  if(error)throw error;
+ }else{
+ const {data,error}=await db
+ .from("listings")
+ .insert({
+ ...listing,
+ user_id:userId,
+ status:"active"
+ })
+ .select("id")
+ .single();
 
-  if(!data?.id){
-   throw new Error("Publication non confirmée.");
-  }
+ if(error)throw error;
 
-  if(currentUser?.id!==userId)return;
+ listingId=data.id;
+ editingId=listingId;
+ }
 
-  $("publishForm").reset();
+ savedListing=true;
 
-  $("publishDialog").close();
+ for(const photo of [...removedPhotos]){
+ if(currentUser?.id!==userId)
+ throw new Error("Session interrompue.");
 
-  resetSearch();
+ await removeStoredPhoto(photo);
 
-  await loadListings();
+ removedPhotos=removedPhotos.filter(
+ p=>p.id!==photo.id
+ );
+ }
 
-  toast("Votre annonce a bien été publiée !");
+ const occupied=new Set(
+ existingPhotos.map(p=>p.position)
+ );
 
-  $("listings").scrollIntoView({
-   behavior:"smooth",
-   block:"center"
-  });
+ for(const photo of [...pendingPhotos]){
+ if(currentUser?.id!==userId)
+ throw new Error("Session interrompue.");
+
+ const position=[1,2,3,4,5].find(
+ n=>!occupied.has(n)
+ );
+
+ if(!position)
+ throw new Error("Maximum de 5 photos atteint.");
+
+ publishMessage(
+ `Envoi de la photo ${position}...`
+ );
+
+ const saved=await uploadPhoto(
+ photo.blob,listingId,userId,position
+ );
+
+ occupied.add(position);
+
+ existingPhotos.push(
+ await signedPhoto(saved)
+ );
+
+ pendingPhotos=pendingPhotos.filter(
+ p=>p!==photo
+ );
+
+ URL.revokeObjectURL(photo.url);
+
+ renderPreviews();
+ }
+
+ if(currentUser?.id!==userId)return;
+
+ saving=false;
+
+ $("publishDialog").close();
+
+ clearPhotoForm();
+ resetSearch();
+
+ await loadListings();
+
+ toast(wasEditing?
+ "Annonce modifiée avec succès !":
+ "Annonce publiée avec succès !");
+
+ $("listings").scrollIntoView({
+ behavior:"smooth",
+ block:"center"
+ });
 
  }catch(error){
+ if(savedListing){
+ $("publishHeading").textContent=
+ "Modifier mon annonce";
 
-  publishMessage(
-   translateError(error),
-   "error"
-  );
+ $("publishSubmit").textContent=
+ "Réessayer l'enregistrement";
+
+ publishMessage(
+ "Annonce enregistrée, mais certaines opérations sur les photos ont échoué. "+errorText(error),
+ "error"
+ );
+
+ await loadListings();
+
+ }else{
+ publishMessage(errorText(error),"error");
+ }
 
  }finally{
-
-  $("publishSubmit").disabled=false;
-
+ saving=false;
+ $("publishSubmit").disabled=false;
  }
 });
 
+async function deleteListing(id){
+ const item=realItems.find(x=>
+ x.id===id&&x.user_id===currentUser?.id
+ );
+
+ if(!item||saving)return;
+
+ if(!confirm(
+ "Supprimer définitivement cette annonce, ses photos et ses conversations associées ?"
+ ))return;
+
+ saving=true;
+
+ const button=$("deleteListingButton");
+
+ if(button)button.disabled=true;
+
+ try{
+ const userId=currentUser.id;
+
+ const {data:photos,error:readError}=await db
+ .from("listing_photos")
+ .select("id,storage_path")
+ .eq("listing_id",id);
+
+ if(readError)throw readError;
+
+ for(const photo of photos||[]){
+ if(currentUser?.id!==userId)
+ throw new Error("Session interrompue.");
+
+ await removeStoredPhoto(photo);
+ }
+
+ const {error}=await db
+ .from("listings")
+ .delete()
+ .eq("id",id)
+ .eq("user_id",userId)
+ .select("id")
+ .single();
+
+ if(error)throw error;
+
+ $("detailDialog").close();
+
+ await loadListings();
+
+ toast("Annonce supprimée.");
+
+ }catch(error){
+ $("detailDialog").close();
+ await loadListings();
+ toast(errorText(error),"error");
+ }finally{
+ saving=false;
+ if(button)button.disabled=false;
+ }
+}
+
 showCategories();
+renderPreviews();
 render();
 initialize();
 

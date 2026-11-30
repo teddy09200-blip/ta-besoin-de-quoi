@@ -520,6 +520,10 @@ dialog::backdrop{background:#0008}
   justify-content:center;
  }
 }
+.favorite{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:white;color:#444;display:grid;place-items:center;box-shadow:0 2px 8px #0003;padding:0}
+.favorite.active{color:var(--orange)}
+.favorite.active .icon{fill:currentColor}
+.favorite:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -594,6 +598,8 @@ dialog::backdrop{background:#0008}
 <path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4Z"/>
 </symbol>
 
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+
 <symbol id="camera" viewBox="0 0 24 24">
 <path d="M3 6h4l2-3h6l2 3h4v15H3Z"/>
 <circle cx="12" cy="13" r="4"/>
@@ -651,7 +657,7 @@ dialog::backdrop{background:#0008}
 </div>
 
 <div class="section-title">
-<h2>Annonces récentes</h2>
+<h2 id="listingsHeading">Annonces récentes</h2>
 <button class="link" onclick="resetSearch()">Voir plus ›</button>
 </div>
 
@@ -668,7 +674,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V3.2 — Plateforme de test.</p>
+<p class="notice">Version V3.3 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -774,6 +780,7 @@ Pays
 </form>
 
 <button class="need" onclick="showMyListings()">Mes annonces</button>
+<button class="need" onclick="showFavorites()">♡ Mes favoris</button>
 
 <button class="need" id="logoutButton" onclick="logout()">Se déconnecter</button>
 
@@ -952,6 +959,11 @@ let listingError="";
 let listingRequest=0;
 let toastTimer;
 let myOnly=false;
+let favoritesOnly=false;
+let favoriteIds=new Set();
+let favoriteBusy=new Set();
+let favoritesReady=false;
+let favoritesError="";
 let editingId=null;
 let existingPhotos=[];
 let pendingPhotos=[];
@@ -1071,6 +1083,7 @@ function choose(value){
 function resetSearch(){
  selected="";
  myOnly=false;
+ favoritesOnly=false;
  $("search").value="";
  $("sort").value="recent";
  showCategories();
@@ -1097,11 +1110,13 @@ function placeholder(){
 }
 
 function render(){
+ $("listingsHeading").textContent=favoritesOnly?"Mes favoris":myOnly?"Mes annonces":"Annonces récentes";
  const q=normalize($("search").value);
 
  let items=(currentUser?realItems:demoItems)
  .filter(x=>
  (!myOnly||x.user_id===currentUser?.id)&&
+ (!favoritesOnly||favoriteIds.has(x.id))&&
  (!selected||x.category===selected)&&
  normalize(`${x.title} ${x.city} ${x.category} ${x.description||""}`).includes(q)
  );
@@ -1124,11 +1139,17 @@ function render(){
  return;
  }
 
+ if(favoritesOnly&&favoritesError){
+ $("listings").innerHTML=`<p class="empty">${esc(favoritesError)}</p>`;
+ return;
+ }
  $("listings").innerHTML=items.length?
  items.map(x=>{
  const image=x.demo?x.image:x.photos?.[0]?.url;
 
+ const active=favoriteIds.has(x.id);
  return `<article class="item">
+ <button type="button" class="favorite ${active?"active":""}" data-favorite="${esc(x.id)}" aria-label="${active?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${active}" ${!x.demo&&(!favoritesReady||favoriteBusy.has(x.id))?"disabled":""}>${icon("heart")}</button>
 
  ${image?
  `<img src="${esc(image)}" alt="${esc(x.title)}" loading="lazy">`:
@@ -1155,7 +1176,7 @@ function render(){
  </div>
  </article>`;
  }).join(""):
- '<p class="empty">Aucune annonce correspondante.</p>';
+ (favoritesOnly?'<p class="empty">Aucun favori disponible.</p>':'<p class="empty">Aucune annonce correspondante.</p>');
 }
 
 async function signedPhoto(photo){
@@ -1187,6 +1208,11 @@ async function loadListings(){
  render();
 
  try{
+ const fav=await db.from("favorites").select("listing_id").eq("user_id",userId);
+ if(request!==listingRequest||currentUser?.id!==userId)return;
+ favoritesError=fav.error?"Favoris indisponibles : "+errorText(fav.error):"";
+ favoritesReady=!fav.error;
+ if(!fav.error)favoriteIds=new Set((fav.data||[]).map(x=>x.listing_id));
  const {data,error}=await db
  .from("listings")
  .select("*,listing_photos(id,storage_path,position)")
@@ -1228,9 +1254,35 @@ async function loadListings(){
 }
 
 $("listings").addEventListener("click",e=>{
+ const heart=e.target.closest("[data-favorite]");
+ if(heart){toggleFavorite(heart.dataset.favorite);return;}
  const button=e.target.closest("[data-detail]");
  if(button)openDetail(button.dataset.detail);
 });
+
+async function toggleFavorite(id){
+ if(!currentUser){await openAccount();message("Connectez-vous pour enregistrer vos favoris.");return;}
+ if(!favoritesReady||favoriteBusy.has(id)||loading)return;
+ const userId=currentUser.id;
+ const busy=favoriteBusy;
+ busy.add(id);render();
+ const active=favoriteIds.has(id);
+ try{
+ const result=active?await db.from("favorites").delete().eq("user_id",userId).eq("listing_id",id):await db.from("favorites").insert({user_id:userId,listing_id:id});
+ if(result.error)throw result.error;
+ if(currentUser?.id!==userId||busy!==favoriteBusy)return;
+ if(active)favoriteIds.delete(id);else favoriteIds.add(id);
+ toast(active?"Favori retiré.":"Annonce ajoutée aux favoris.");
+ }catch(error){if(busy===favoriteBusy)toast(errorText(error),"error");}
+ finally{busy.delete(id);if(busy===favoriteBusy)render();}
+}
+
+async function showFavorites(){
+ if(!currentUser)return;
+ closeAccount();resetSearch();favoritesOnly=true;
+ await loadListings();
+ $("listings").scrollIntoView({behavior:"smooth",block:"center"});
+}
 
 async function openDetail(id){
  const item=realItems.find(x=>x.id===id);
@@ -1362,6 +1414,11 @@ function applySession(user){
  currentProfile=null;
  realItems=[];
  myOnly=false;
+ favoritesOnly=false;
+ favoriteIds=new Set();
+ favoriteBusy=new Set();
+ favoritesReady=false;
+ favoritesError="";
  listingRequest++;
  $("profileForm").reset();
 

@@ -534,6 +534,7 @@ dialog::backdrop{background:#0008}
 #messagesNav{position:relative;}
 #unreadBadge{position:absolute;top:0;left:calc(50% + 5px);background:#dc2626;color:white;border:2px solid white;border-radius:20px;min-width:19px;height:19px;padding:0 3px;font-size:11px;font-weight:bold;line-height:15px;text-align:center;pointer-events:none;}
 #unreadBadge[hidden]{display:none;}
+.premium-card{border:1px solid #ddd;border-radius:14px;padding:14px;margin:12px 0}.premium-card p{margin:8px 0}.premium-card.blue{border-color:#168bf5}.premium-card.gold{border-color:#d4a017}.verified-mark{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;font-size:12px;font-weight:bold}.verified-mark svg{width:20px;height:20px;flex-shrink:0}.premium-note{font-size:13px;color:#555}
 </style>
 </head>
 <body>
@@ -684,7 +685,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V3.5 — Plateforme de test.</p>
+<p class="notice">Version V3.6 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -760,6 +761,8 @@ Utilisez uniquement un compte de test.
 <p id="memberEmail"></p>
 </div>
 
+<p id="premiumAccountStatus" role="status">Abonnement : à vérifier</p>
+<button class="primary" type="button" onclick="openPremium()">Découvrir les offres Premium</button>
 <h3>Mon profil</h3>
 
 <form id="profileForm">
@@ -801,6 +804,15 @@ Pays
 
 </dialog>
 
+<dialog id="premiumDialog">
+<div class="dialog-header"><h2>Nos offres Premium</h2><button class="close" aria-label="Fermer" onclick="closePremium()">×</button></div>
+<p id="premiumStatus" role="status"></p>
+<p class="premium-note">Offres en préparation. Aucun paiement ni nouvel abonnement disponible actuellement. Les avantages ci-dessous sont prévus, mais pas encore activés.</p>
+<div class="premium-card"><h3>Standard — Gratuit</h3><p>3 photos par annonce · Recherche à 10 km</p><p>Publication, favoris, messagerie et service client standard.</p></div>
+<div class="premium-card blue"><h3><span id="bluePreview"></span> Premium Particulier</h3><strong>2,99 € / mois</strong><p>10 photos · Recherche à 500 km · Photos haute qualité · Service client VIP · Alertes personnalisées · Badge après vérification.</p><button class="primary" disabled>Devenir Premium — bientôt</button></div>
+<div class="premium-card gold"><h3><span id="goldPreview"></span> Premium Professionnel</h3><strong>9,99 € / mois</strong><p>20 photos · Recherche France entière · Photos haute qualité · Service client VIP · Alertes personnalisées · Vitrine professionnelle · Statistiques · Badge après vérification.</p><button class="primary" disabled>Devenir Premium — bientôt</button></div>
+<p class="premium-note">Un badge indique une vérification, pas une garantie de fiabilité commerciale.</p>
+</dialog>
 <dialog id="publishDialog">
 
 <div class="dialog-header">
@@ -1177,7 +1189,7 @@ function render(){
 
  <div class="details">
 
- <h3>${esc(x.title)}</h3>
+ <h3>${esc(x.title)} ${badgeMark(x.badge)}</h3>
 
  <div class="location">
  ${icon("pin")} ${esc(x.city)}
@@ -1249,6 +1261,7 @@ async function loadListings(){
 
  return {
  ...item,
+ badge:await getBadge(item.user_id),
  photos:await Promise.all(
  photos.map(signedPhoto)
  )
@@ -1327,7 +1340,7 @@ async function openDetail(id){
  <p class="small">Faites glisser pour voir les autres photos.</p>`:
  placeholder()}
 
- <h2>${esc(item.title)}</h2>
+ <h2>${esc(item.title)} ${badgeMark(await getBadge(item.user_id))}</h2>
 
  <p class="price">${formatPrice(item.price)}</p>
 
@@ -1424,7 +1437,7 @@ async function openAccount(){
 
  updateAccount();
 
- if(currentUser)await loadProfile();
+ if(currentUser){await loadProfile();await refreshPremium();}
 }
 
 function applySession(user){
@@ -1433,6 +1446,8 @@ function applySession(user){
 
  if(previous!==currentUser?.id){
  currentProfile=null;
+ $("premiumAccountStatus").textContent="Abonnement : à vérifier";
+ if($("premiumDialog").open)$("premiumDialog").close();
  realItems=[];
  myOnly=false;
  favoritesOnly=false;
@@ -2279,7 +2294,7 @@ async function refreshChat(){
  const {data,error}=await db.from("conversations").select("id,buyer_id,seller_id,listing_id,created_at,listings(title)").order("created_at",{ascending:false}).limit(100);
  if(error)throw error;if(!chatValid(epoch,uid))return;
  const list=$("chatList");list.replaceChildren();
- for(const c of data){const title=(c.listings?.title||"Annonce")+" — "+(c.buyer_id===uid?"Vendeur":"Acheteur");const b=document.createElement("button");b.textContent=title;b.onclick=()=>chatView(c.id,title);list.append(b);}
+ for(const c of data){const title=(c.listings?.title||"Annonce")+" — "+(c.buyer_id===uid?"Vendeur":"Acheteur");const b=document.createElement("button");b.textContent=title;const badge=await getBadge(c.buyer_id===uid?c.seller_id:c.buyer_id);if(!chatValid(epoch,uid))return;b.insertAdjacentHTML("beforeend",badgeMark(badge));b.onclick=()=>chatView(c.id,title);list.append(b);}
  $("chatStatus").textContent=data.length?"":"Aucune conversation pour le moment.";
  }
  }catch(e){if(chatValid(epoch,uid))$("chatStatus").textContent=errorText(e);}finally{if(epoch===chatEpoch)chatLoading=false;}
@@ -2294,6 +2309,27 @@ $("chatForm").addEventListener("submit",async e=>{
  }catch(e){if(chatValid(epoch,uid))$("chatStatus").textContent=errorText(e);}finally{if(chatValid(epoch,uid)){chatSending=false;$("chatSend").disabled=false;}}
 });
 
+function badgeMark(type){
+ if(type!=="blue"&&type!=="gold")return "";
+ const color=type==="blue"?"#168bf5":"#d4a017", label=type==="blue"?"Particulier certifié":"Professionnel certifié";
+ return `<span class="verified-mark" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${color}" d="M12 1 16 3 20 4 21 8 23 12 21 16 20 20 16 21 12 23 8 21 4 20 3 16 1 12 3 8 4 4 8 3Z"/><path d="m7 12 3 3 7-7" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+}
+async function getBadge(uid){
+ if(!db||!currentUser||!uid)return null;
+ try{const {data,error}=await db.rpc("active_badge",{target_user:uid});if(error)throw error;return data;}catch(e){console.warn("Certification",e.message);return null;}
+}
+async function refreshPremium(){
+ if(!currentUser||!db)return;
+ const uid=currentUser.id;
+ try{const [plan,badge]=await Promise.all([db.rpc("my_plan"),getBadge(uid)]);if(currentUser?.id!==uid)return;if(plan.error)throw plan.error;
+ const label={standard:"Standard — Gratuit",premium_particulier:"Premium Particulier",premium_professionnel:"Premium Professionnel"}[plan.data]||"Statut inconnu";
+ const html="Abonnement : "+esc(label)+" "+badgeMark(badge);
+ $("premiumAccountStatus").innerHTML=html;$("premiumStatus").innerHTML=html;
+ }catch(e){if(currentUser?.id===uid){$("premiumAccountStatus").textContent="Abonnement indisponible";$("premiumStatus").textContent="Impossible de vérifier votre abonnement.";}}
+}
+function openPremium(){closeAccount();$("premiumStatus").textContent="Vérification de votre abonnement…";$("premiumDialog").showModal();refreshPremium();}
+function closePremium(){$("premiumDialog").close();openAccount();}
+$("bluePreview").innerHTML=badgeMark("blue");$("goldPreview").innerHTML=badgeMark("gold");
 showCategories();
 renderPreviews();
 render();

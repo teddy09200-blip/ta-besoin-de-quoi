@@ -9,376 +9,516 @@
 
 <style>
 :root{
---orange:#f36b08;
---dark:#252525;
---gray:#f4f4f4;
+ --orange:#f36b08;
+ --dark:#252525;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#fff;
-color:var(--dark);
-font-family:Arial,Helvetica,sans-serif;
-padding-bottom:85px;
+ margin:0;
+ background:white;
+ color:var(--dark);
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:85px;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 .container{
-max-width:1150px;
-margin:auto;
-padding:15px;
+ max-width:1150px;
+ margin:auto;
+ padding:12px 15px 20px;
 }
 header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
+ display:grid;
+ grid-template-columns:30px minmax(0,1fr) 62px;
+ gap:5px;
+ align-items:center;
 }
 .logo{
-width:260px;
-max-width:70%;
-height:auto;
-display:block;
-margin:auto;
+ width:100%;
+ max-width:260px;
+ display:block;
+ margin:auto;
+ mix-blend-mode:multiply;
 }
 .icon{
-width:26px;
-height:26px;
-fill:none;
-stroke:currentColor;
-stroke-width:1.8;
-stroke-linecap:round;
-stroke-linejoin:round;
+ width:26px;
+ height:26px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 .icon-button{
-border:0;
-background:transparent;
-color:#333;
-padding:8px;
+ border:0;
+ background:transparent;
+ color:#333;
+ padding:3px;
+}
+header .icon{
+ width:23px;
+ height:23px;
 }
 .slogan{
-text-align:center;
-font-size:clamp(16px,4vw,25px);
-font-weight:800;
-margin:8px 0 20px;
+ text-align:center;
+ font-size:clamp(14px,4.2vw,24px);
+ font-weight:800;
+ margin:6px 0 15px;
 }
 .search{
-display:flex;
-align-items:center;
-border:1px solid #eee;
-border-radius:35px;
-padding:6px 8px 6px 16px;
-box-shadow:0 3px 12px #0002;
-gap:10px;
+ display:flex;
+ align-items:center;
+ border:1px solid #eee;
+ border-radius:35px;
+ padding:4px 5px 4px 12px;
+ box-shadow:0 3px 12px #0002;
+ gap:7px;
 }
 .search input{
-border:0;
-outline:none;
-width:100%;
-min-width:0;
-font-size:15px;
-background:transparent;
+ border:0;
+ outline:none;
+ width:100%;
+ min-width:0;
+ font-size:13px;
+ background:transparent;
 }
 .filter{
-background:var(--orange);
-color:white;
-border:0;
-border-radius:50%;
-width:42px;
-height:42px;
-flex-shrink:0;
-display:grid;
-place-items:center;
+ background:var(--orange);
+ color:white;
+ border:0;
+ border-radius:50%;
+ width:39px;
+ height:39px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
 }
 .categories{
-display:grid;
-grid-template-columns:repeat(6,1fr);
-gap:9px;
-margin:20px 0;
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:5px;
+ margin:14px 0;
 }
 .category{
-border:1px solid #eee;
-border-radius:16px;
-background:linear-gradient(white,#f1f1f1);
-padding:13px 4px;
-color:#222;
-font-size:12px;
-font-weight:bold;
+ border:1px solid #eee;
+ border-radius:13px;
+ background:linear-gradient(white,#f1f1f1);
+ min-width:0;
+ padding:9px 1px;
+ color:#222;
+ font-size:clamp(8px,2.4vw,12px);
+ font-weight:bold;
 }
 .category .icon{
-display:block;
-width:34px;
-height:34px;
-color:var(--orange);
-margin:0 auto 10px;
+ display:block;
+ width:28px;
+ height:28px;
+ color:var(--orange);
+ margin:0 auto 6px;
 }
 .category.active{
-border-color:var(--orange);
-background:#fff0e3;
+ border-color:var(--orange);
+ background:#fff0e3;
 }
 .banner{
-width:100%;
-border-radius:16px;
-display:block;
-margin-top:20px;
+ width:100%;
+ border-radius:14px;
+ display:block;
+ margin-top:15px;
 }
 .dots{
-display:flex;
-justify-content:center;
-gap:6px;
-margin:12px;
+ display:flex;
+ justify-content:center;
+ gap:6px;
+ margin:9px;
 }
 .dot{
-width:7px;
-height:7px;
-background:#ccc;
-border-radius:50%;
+ width:7px;
+ height:7px;
+ background:#ccc;
+ border-radius:50%;
 }
 .dot:first-child{background:var(--orange)}
 .section-title{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin:20px 0 15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:14px 0 12px;
 }
 .section-title h2{
-font-size:23px;
-margin:0;
-letter-spacing:-.7px;
+ font-size:20px;
+ margin:0;
+ letter-spacing:-.7px;
 }
 .link{
-color:var(--orange);
-border:0;
-background:none;
-font-weight:bold;
+ color:var(--orange);
+ border:0;
+ background:none;
+ font-weight:bold;
 }
 .listings{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:14px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
 }
 .item{
-position:relative;
-border-radius:15px;
-overflow:hidden;
-box-shadow:0 3px 9px #0002;
-background:white;
+ position:relative;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 3px 9px #0002;
+ background:white;
 }
 .item img{
-width:100%;
-aspect-ratio:2.16;
-object-fit:cover;
-display:block;
+ width:100%;
+ aspect-ratio:1.9;
+ object-fit:cover;
+ display:block;
 }
 .favorite{
-position:absolute;
-right:9px;
-top:9px;
-background:#0002;
-color:white;
-border:0;
-border-radius:50%;
-width:34px;
-height:34px;
-display:grid;
-place-items:center;
+ position:absolute;
+ right:4px;
+ top:4px;
+ background:transparent;
+ color:white;
+ border:0;
+ border-radius:50%;
+ width:34px;
+ height:34px;
+ display:grid;
+ place-items:center;
 }
+.favorite .icon{opacity:0}
 .favorite.selected{
-color:#ff6434;
-background:white;
+ color:#ff6434;
+ background:white;
 }
 .favorite.selected .icon{
-fill:currentColor;
+ fill:currentColor;
+ opacity:1;
 }
-.details{padding:10px}
+.details{padding:9px}
 .details h3{
-font-size:15px;
-margin:0 0 9px;
-letter-spacing:-.3px;
+ font-size:13px;
+ min-height:32px;
+ margin:0 0 5px;
+ letter-spacing:-.3px;
 }
 .location{
-display:flex;
-align-items:center;
-gap:4px;
-font-size:13px;
+ display:flex;
+ align-items:center;
+ gap:4px;
+ font-size:12px;
 }
 .location .icon{
-width:17px;
-height:17px;
+ width:17px;
+ height:17px;
 }
 .price-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:5px;
-margin-top:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:5px;
+ margin-top:10px;
 }
 .price{
-color:var(--orange);
-font-size:24px;
-font-weight:900;
+ color:var(--orange);
+ font-size:22px;
+ font-weight:900;
 }
 .tag{
-background:#eee;
-border-radius:9px;
-padding:5px 7px;
-font-size:11px;
+ background:#eee;
+ border-radius:9px;
+ padding:5px 7px;
+ font-size:10px;
 }
 .primary{
-border:0;
-background:linear-gradient(120deg,#ff8500,#ef6000);
-color:white;
-border-radius:35px;
-padding:16px;
-font-weight:800;
-font-size:18px;
-width:100%;
+ border:0;
+ background:linear-gradient(120deg,#ff8500,#ef6000);
+ color:white;
+ border-radius:35px;
+ padding:13px;
+ font-weight:800;
+ font-size:16px;
+ width:100%;
+}
+.primary:disabled{
+ opacity:.5;
+ cursor:wait;
 }
 .publish{
-margin-top:20px;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;
+ margin-top:16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
 }
 .plus{
-background:white;
-color:var(--orange);
-border-radius:50%;
-width:28px;
-height:28px;
-display:grid;
-place-items:center;
-font-size:25px;
+ background:white;
+ color:var(--orange);
+ border-radius:50%;
+ width:28px;
+ height:28px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
 }
 .need{
-border:1px solid var(--orange);
-color:var(--orange);
-background:white;
-border-radius:25px;
-padding:12px;
-width:100%;
-font-weight:bold;
-margin-top:12px;
+ border:1px solid var(--orange);
+ color:var(--orange);
+ background:white;
+ border-radius:25px;
+ padding:12px;
+ width:100%;
+ font-weight:bold;
+ margin-top:12px;
 }
 .notice{
-text-align:center;
-font-size:11px;
-color:#777;
-margin:15px 0;
+ text-align:center;
+ font-size:11px;
+ color:#777;
+ margin:15px 0;
 }
 nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:white;
-border-top:1px solid #ddd;
-display:flex;
-justify-content:space-around;
-padding:10px 4px;
-padding-bottom:max(10px,env(safe-area-inset-bottom));
-z-index:20;
-box-shadow:0 -3px 12px #0001;
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:white;
+ border-top:1px solid #ddd;
+ display:flex;
+ justify-content:space-around;
+ padding:10px 4px;
+ padding-bottom:max(10px,env(safe-area-inset-bottom));
+ z-index:9999;
+ box-shadow:0 -3px 12px #0001;
 }
 nav button{
-border:0;
-background:none;
-font-size:11px;
-color:#333;
+ border:0;
+ background:none;
+ font-size:10px;
+ color:#333;
 }
 nav .icon{
-display:block;
-margin:0 auto 5px;
-width:27px;
-height:27px;
+ display:block;
+ margin:0 auto 5px;
+ width:24px;
+ height:24px;
 }
 nav button:first-child{
-color:var(--orange);
-font-weight:bold;
+ color:var(--orange);
+ font-weight:bold;
 }
+[hidden]{display:none!important}
+
+dialog{
+ width:calc(100% - 28px);
+ max-width:450px;
+ max-height:85dvh;
+ overflow:auto;
+ border:0;
+ border-radius:22px;
+ padding:22px;
+ box-shadow:0 10px 50px #0004;
+ color:#252525;
+}
+dialog::backdrop{
+ background:#0008;
+}
+.dialog-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:18px;
+}
+.dialog-header h2{
+ font-size:23px;
+ margin:0;
+}
+.close{
+ border:0;
+ background:#eee;
+ border-radius:50%;
+ width:34px;
+ height:34px;
+ font-size:23px;
+}
+.field{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:14px;
+}
+.field input,.field select{
+ display:block;
+ width:100%;
+ border:1px solid #ddd;
+ border-radius:12px;
+ padding:13px;
+ margin-top:6px;
+ background:white;
+ color:#222;
+ font-size:16px;
+}
+.field input:focus,.field select:focus{
+ outline:2px solid var(--orange);
+ outline-offset:1px;
+}
+.switch{
+ display:flex;
+ gap:8px;
+ margin-bottom:20px;
+}
+.switch button{
+ flex:1;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:12px;
+ background:white;
+}
+.switch button.active{
+ border-color:var(--orange);
+ background:#fff0e3;
+ color:#c34d00;
+ font-weight:bold;
+}
+.feedback{
+ font-size:14px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+ margin:12px 0;
+}
+.feedback.error{color:#b00020}
+.feedback.success{color:#16733e}
+.account-info{
+ background:#fff4ea;
+ border-radius:14px;
+ padding:15px;
+ margin-bottom:16px;
+ overflow-wrap:anywhere;
+}
+.small{
+ font-size:12px;
+ color:#666;
+ line-height:1.5;
+}
+.connection{
+ text-align:center;
+ font-size:11px;
+ color:#666;
+ margin:8px 0;
+}
+
 @media(min-width:800px){
-.container{padding:25px}
-.logo{width:330px}
-.search{max-width:800px;margin:auto}
-.banner{max-width:800px;margin:25px auto 0}
-.categories{max-width:900px;margin:25px auto}
-.listings{max-width:850px;margin:auto}
-.publish,.need{max-width:600px;margin:20px auto;display:flex;justify-content:center}
-}
-@media(max-width:380px){
-.category{font-size:10px}
-.category .icon{width:28px;height:28px}
-.categories{gap:5px}
-.section-title h2{font-size:20px}
+ .container{padding:25px}
+ header{
+  grid-template-columns:50px 1fr 80px;
+ }
+ .logo{max-width:330px}
+ .search{max-width:800px;margin:auto}
+ .banner{max-width:800px;margin:25px auto 0}
+ .categories{
+  max-width:900px;
+  margin:25px auto;
+  gap:12px;
+ }
+ .category{
+  padding:16px;
+  font-size:14px;
+ }
+ .listings{max-width:850px;margin:auto}
+ .details h3{font-size:17px}
+ .publish,.need{
+  max-width:600px;
+  margin:20px auto;
+  display:flex;
+  justify-content:center;
+ }
 }
 </style>
 </head>
+
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
 <symbol id="menu" viewBox="0 0 24 24">
 <path d="M3 5h18M3 12h18M3 19h18"/>
 </symbol>
+
 <symbol id="bell" viewBox="0 0 24 24">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
 </symbol>
+
 <symbol id="user" viewBox="0 0 24 24">
 <circle cx="12" cy="7" r="4"/>
 <path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/>
 </symbol>
+
 <symbol id="search-icon" viewBox="0 0 24 24">
 <circle cx="10" cy="10" r="7"/>
 <path d="m15 15 6 6"/>
 </symbol>
+
 <symbol id="filter-icon" viewBox="0 0 24 24">
 <path d="M3 6h18M3 12h18M3 18h18"/>
 <circle cx="8" cy="6" r="2" fill="#f36b08"/>
 <circle cx="16" cy="12" r="2" fill="#f36b08"/>
 <circle cx="10" cy="18" r="2" fill="#f36b08"/>
 </symbol>
+
 <symbol id="brick" viewBox="0 0 24 24">
 <rect x="2" y="3" width="20" height="18" rx="1"/>
 <path d="M2 9h20M2 15h20M8 3v6M16 3v6M12 9v6M8 15v6M16 15v6"/>
 </symbol>
+
 <symbol id="tool" viewBox="0 0 24 24">
 <path d="m14 3 7 7-4 4-3-3-9 10-3-3 10-9-3-3Z"/>
 </symbol>
+
 <symbol id="helmet" viewBox="0 0 24 24">
 <path d="M3 17v-3a9 9 0 0 1 18 0v3M2 17h20v4H2ZM10 5v8M14 5v8"/>
 </symbol>
+
 <symbol id="bolt" viewBox="0 0 24 24">
 <path d="m13 2-10 12h8l-1 8 11-13h-8Z"/>
 </symbol>
+
 <symbol id="tap" viewBox="0 0 24 24">
 <path d="M9 3h8M13 3v5M3 8h14a4 4 0 0 1 4 4v3h-5v-3H3ZM18 18l-2 3h4Z"/>
 </symbol>
+
 <symbol id="layers" viewBox="0 0 24 24">
 <path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/>
 </symbol>
+
 <symbol id="heart" viewBox="0 0 24 24">
 <path d="M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z"/>
 </symbol>
+
 <symbol id="pin" viewBox="0 0 24 24">
 <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/>
 <circle cx="12" cy="10" r="3"/>
 </symbol>
+
 <symbol id="home" viewBox="0 0 24 24">
 <path d="m2 10 10-8 10 8M5 9v13h5v-7h4v7h5V9"/>
 </symbol>
+
 <symbol id="plus-square" viewBox="0 0 24 24">
 <rect x="3" y="3" width="18" height="18" rx="4"/>
 <path d="M12 7v10M7 12h10"/>
 </symbol>
+
 <symbol id="message" viewBox="0 0 24 24">
 <path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4Z"/>
 </symbol>
+
 </svg>
 
 <div class="container">
 
 <header>
-<button class="icon-button" aria-label="Menu" onclick="demo()">
+<button class="icon-button" aria-label="Menu" onclick="openAccount()">
 <svg class="icon"><use href="#menu"/></svg>
 </button>
 
@@ -388,7 +528,7 @@ font-weight:bold;
 <button class="icon-button" aria-label="Notifications" onclick="demo()">
 <svg class="icon"><use href="#bell"/></svg>
 </button>
-<button class="icon-button" aria-label="Mon compte" onclick="demo()">
+<button class="icon-button" aria-label="Mon compte" onclick="openAccount()">
 <svg class="icon"><use href="#user"/></svg>
 </button>
 </div>
@@ -431,349 +571,656 @@ font-weight:bold;
 
 <div class="listings" id="listings"></div>
 
-<button class="primary publish" onclick="demo()">
+<button class="primary publish" onclick="protectedFeature()">
 <span class="plus">+</span>
 Publier une annonce
 </button>
 
-<button class="need" onclick="demo()">
+<button class="need" onclick="protectedFeature()">
 Je recherche un matériau
 </button>
 
-<p class="notice">Version de démonstration — Annonces fictives.</p>
-<p class="notice">© 2026 T'as besoin de quoi ?</p>
+<p id="connectionStatus" class="connection">
+Initialisation du compte...
+</p>
+
+<p class="notice">
+Version V3 de test — Annonces fictives.
+</p>
+
+<p class="notice">
+© 2026 T'as besoin de quoi ?
+</p>
 
 </div>
 
 <nav>
+
 <button onclick="resetSearch();window.scrollTo({top:0,behavior:'smooth'})">
 <svg class="icon"><use href="#home"/></svg>
 Accueil
 </button>
+
 <button onclick="window.scrollTo(0,0);document.getElementById('search').focus()">
 <svg class="icon"><use href="#search-icon"/></svg>
 Rechercher
 </button>
-<button onclick="demo()">
+
+<button onclick="protectedFeature()">
 <svg class="icon"><use href="#plus-square"/></svg>
 Publier
 </button>
-<button onclick="demo()">
+
+<button onclick="protectedFeature()">
 <svg class="icon"><use href="#message"/></svg>
 Messages
 </button>
-<button onclick="demo()">
+
+<button onclick="openAccount()">
 <svg class="icon"><use href="#user"/></svg>
 Mon compte
 </button>
+
 </nav>
 
+<dialog id="accountDialog">
+
+<div class="dialog-header">
+<h2>Mon compte</h2>
+<button class="close" aria-label="Fermer" onclick="closeAccount()">×</button>
+</div>
+
+<div id="guestPanel">
+
+<div class="switch">
+<button id="loginTab" class="active" onclick="setMode('login')">
+Connexion
+</button>
+<button id="signupTab" onclick="setMode('signup')">
+Inscription
+</button>
+</div>
+
+<form id="authForm">
+
+<label class="field">
+Adresse e-mail
+<input id="email" type="email" autocomplete="email" required placeholder="exemple@email.fr">
+</label>
+
+<label class="field">
+Mot de passe
+<input id="password" type="password" minlength="12" autocomplete="current-password" required placeholder="12 caractères minimum">
+</label>
+
+<button class="primary" id="authSubmit" type="submit">
+Se connecter
+</button>
+
+<p class="small">
+Plateforme en cours de développement.
+Utilisez uniquement un compte de test.
+</p>
+
+</form>
+</div>
+
+<div id="memberPanel" hidden>
+
+<div class="account-info">
+<strong>Compte connecté</strong>
+<p id="memberEmail"></p>
+</div>
+
+<h3>Mon profil</h3>
+
+<form id="profileForm">
+
+<label class="field">
+Nom ou pseudonyme
+<input id="displayName" required minlength="2" maxlength="100">
+</label>
+
+<label class="field">
+Type de compte
+<select id="accountType">
+<option value="particulier">Particulier</option>
+<option value="professionnel">Professionnel</option>
+</select>
+</label>
+
+<label class="field">
+Ville
+<input id="city" maxlength="100">
+</label>
+
+<label class="field">
+Pays
+<input id="country" required minlength="2" maxlength="100" value="France">
+</label>
+
+<button id="saveProfile" class="primary" type="submit">
+Enregistrer mon profil
+</button>
+
+</form>
+
+<button class="need" id="logoutButton" onclick="logout()">
+Se déconnecter
+</button>
+
+</div>
+
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+const SUPABASE_URL =
+"https://sphrczegplmzvwlhfwmt.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_aSgLd50wbeawtiu4rmBXpg_xBXe7zqg";
+
+const SITE_URL =
+"https://teddy09200-blip.github.io/ta-besoin-de-quoi/";
+
+let db=null;
+let currentUser=null;
+let mode="login";
+let authBusy=false;
+
+const $=id=>document.getElementById(id);
+
 const categories=[
-["brick","Matériaux"],
-["tool","Outillage"],
-["helmet","Chantier"],
-["bolt","Électricité"],
-["tap","Plomberie"],
-["layers","Voir tout"]
+ ["brick","Matériaux"],
+ ["tool","Outillage"],
+ ["helmet","Chantier"],
+ ["bolt","Électricité"],
+ ["tap","Plomberie"],
+ ["layers","Voir tout"]
 ];
 
 const items=[
-{
-id:1,
-title:"Lot de poutres sapin",
-city:"Lyon (69)",
-price:180,
-image:"poutres.jpg",
-type:"Pro",
-category:"Matériaux"
-},
-{
-id:2,
-title:"Carrelage 60 x 60 (12 m²)",
-city:"Grenoble (38)",
-price:90,
-image:"carrelage.jpg",
-type:"Particulier",
-category:"Matériaux"
-}
+ {
+  id:1,
+  title:"Lot de poutres sapin",
+  city:"Lyon (69)",
+  price:180,
+  image:"poutres.jpg",
+  type:"Pro",
+  category:"Matériaux"
+ },
+ {
+  id:2,
+  title:"Carrelage 60 x 60 (12 m²)",
+  city:"Grenoble (38)",
+  price:90,
+  image:"carrelage.jpg",
+  type:"Particulier",
+  category:"Matériaux"
+ }
 ];
 
 let selected="";
 let favorites=new Set();
 
 try{
-favorites=new Set(
-JSON.parse(localStorage.getItem("favorites")||"[]")
-);
+ favorites=new Set(
+  JSON.parse(
+   localStorage.getItem("favorites")||"[]"
+  )
+ );
 }catch(e){}
 
 function icon(name){
-return `<svg class="icon"><use href="#${name}"/></svg>`;
+ return `<svg class="icon"><use href="#${name}"/></svg>`;
 }
 
 function showCategories(){
-document.getElementById("categories").innerHTML=
-categories.map(([i,name])=>`
-<button class="category ${selected===name?"active":""}" onclick="choose('${name}')">
-${icon(i)}
-${name}
-</button>
-`).join("");
+ $("categories").innerHTML=
+ categories.map(([i,name])=>`
+ <button class="category ${selected===name?"active":""}" onclick="choose('${name}')">
+ ${icon(i)}
+ ${name}
+ </button>
+ `).join("");
 }
 
 function choose(name){
-selected=name==="Voir tout"||selected===name?"":name;
-showCategories();
-render();
+ selected=name==="Voir tout"||selected===name?"":name;
+ showCategories();
+ render();
 }
 
 function showFilters(){
-const f=document.getElementById("filters");
-f.hidden=!f.hidden;
+ $("filters").hidden=!$("filters").hidden;
 }
 
 function resetSearch(){
-selected="";
-document.getElementById("search").value="";
-document.getElementById("seller").value="";
-showCategories();
-render();
+ selected="";
+ $("search").value="";
+ $("seller").value="";
+ showCategories();
+ render();
 }
 
 function favorite(id){
-if(favorites.has(id)){
-favorites.delete(id);
-}else{
-favorites.add(id);
-}
-try{
-localStorage.setItem("favorites",JSON.stringify([...favorites]));
-}catch(e){}
-render();
+ if(favorites.has(id)){
+  favorites.delete(id);
+ }else{
+  favorites.add(id);
+ }
+ try{
+  localStorage.setItem(
+   "favorites",
+   JSON.stringify([...favorites])
+  );
+ }catch(e){}
+ render();
 }
 
 function render(){
-const q=document.getElementById("search").value.toLowerCase().trim();
-const seller=document.getElementById("seller").value;
+ const q=$("search").value.toLowerCase().trim();
+ const seller=$("seller").value;
 
-const filtered=items.filter(x=>
-(!selected||x.category===selected)&&
-(!seller||x.type===seller)&&
-`${x.title} ${x.city} ${x.category}`.toLowerCase().includes(q)
-);
+ const filtered=items.filter(x=>
+  (!selected||x.category===selected)&&
+  (!seller||x.type===seller)&&
+  `${x.title} ${x.city} ${x.category}`.toLowerCase().includes(q)
+ );
 
-document.getElementById("listings").innerHTML=
-filtered.length?filtered.map(x=>`
-<article class="item">
-<img src="${x.image}" alt="${x.title}">
-<button class="favorite ${favorites.has(x.id)?"selected":""}" aria-label="Favori" aria-pressed="${favorites.has(x.id)}" onclick="favorite(${x.id})">
-${icon("heart")}
-</button>
-<div class="details">
-<h3>${x.title}</h3>
-<div class="location">${icon("pin")} ${x.city}</div>
-<div class="price-row">
-<span class="price">${x.price} €</span>
-<span class="tag">${x.type}</span>
-</div>
-</div>
-</article>
-`).join(""):"<p>Aucune annonce correspondante.</p>";
+ $("listings").innerHTML=
+ filtered.length?filtered.map(x=>`
+ <article class="item">
+ <img src="${x.image}" alt="${x.title}">
+ <button class="favorite ${favorites.has(x.id)?"selected":""}" aria-label="Favori" aria-pressed="${favorites.has(x.id)}" onclick="favorite(${x.id})">
+ ${icon("heart")}
+ </button>
+ <div class="details">
+ <h3>${x.title}</h3>
+ <div class="location">
+ ${icon("pin")} ${x.city}
+ </div>
+ <div class="price-row">
+ <span class="price">${x.price} €</span>
+ <span class="tag">${x.type}</span>
+ </div>
+ </div>
+ </article>
+ `).join(""):"<p>Aucune annonce correspondante.</p>";
 }
 
 function demo(){
-alert("Cette fonctionnalité sera disponible dans une prochaine version.");
+ alert("Cette fonctionnalité sera disponible dans une prochaine version.");
+}
+
+function protectedFeature(){
+ if(!currentUser){
+  openAccount();
+  message("Connectez-vous pour accéder à cette fonctionnalité.");
+ }else{
+  demo();
+ }
+}
+
+function message(text,type=""){
+ $("feedback").textContent=text;
+ $("feedback").className="feedback "+type;
+}
+
+function setMode(value){
+ if(authBusy)return;
+
+ mode=value;
+
+ $("loginTab").classList.toggle(
+  "active",mode==="login"
+ );
+
+ $("signupTab").classList.toggle(
+  "active",mode==="signup"
+ );
+
+ $("authSubmit").textContent=
+ mode==="signup"?
+ "Créer mon compte":
+ "Se connecter";
+
+ $("password").autocomplete=
+ mode==="signup"?
+ "new-password":
+ "current-password";
+
+ $("password").value="";
+ message("");
+}
+
+async function openAccount(){
+ if(!$("accountDialog").open){
+  $("accountDialog").showModal();
+ }
+
+ message("");
+
+ if(!db){
+  message(
+   "Connexion au service indisponible. Rechargez la page.",
+   "error"
+  );
+  return;
+ }
+
+ updateAccount();
+
+ if(currentUser){
+  await loadProfile();
+ }
+}
+
+function closeAccount(){
+ $("accountDialog").close();
+ $("password").value="";
+}
+
+function updateAccount(){
+ $("guestPanel").hidden=!!currentUser;
+ $("memberPanel").hidden=!currentUser;
+
+ $("memberEmail").textContent=
+ currentUser?.email||"";
+
+ $("connectionStatus").textContent=
+ currentUser?
+ "● Compte connecté":
+ "Mode test — Visiteur non connecté";
+
+ if(!currentUser){
+  $("profileForm").reset();
+ }
+}
+
+function translateError(error){
+ const text=error?.message||"";
+
+ if(text.includes("Invalid login credentials")){
+  return "Adresse e-mail ou mot de passe incorrect.";
+ }
+
+ if(text.includes("Email not confirmed")){
+  return "Veuillez confirmer votre adresse e-mail.";
+ }
+
+ if(text.toLowerCase().includes("rate limit")){
+  return "Trop de tentatives. Veuillez réessayer plus tard.";
+ }
+
+ if(text.includes("Signups not allowed")){
+  return "Les inscriptions sont actuellement désactivées.";
+ }
+
+ if(text.includes("User already registered")){
+  return "Ce compte existe déjà.";
+ }
+
+ return text||"Une erreur est survenue.";
+}
+
+async function initialize(){
+ try{
+  if(!window.supabase){
+   throw new Error("Bibliothèque Supabase indisponible.");
+  }
+
+  db=window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  currentUser=data.session?.user||null;
+
+  updateAccount();
+
+  db.auth.onAuthStateChange((event,session)=>{
+   const previousId=currentUser?.id;
+
+   currentUser=session?.user||null;
+
+   if(previousId!==currentUser?.id){
+    $("profileForm").reset();
+   }
+
+   updateAccount();
+
+   if(currentUser&&$("accountDialog").open){
+    setTimeout(()=>loadProfile(),0);
+   }
+  });
+
+  if(currentUser){
+   await loadProfile();
+  }
+
+ }catch(error){
+  $("connectionStatus").textContent=
+   "Service de compte indisponible";
+
+  message(translateError(error),"error");
+ }
+}
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(authBusy)return;
+
+ if(!db){
+  message("Supabase indisponible.","error");
+  return;
+ }
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ authBusy=true;
+ $("authSubmit").disabled=true;
+ message("Veuillez patienter...");
+
+ try{
+
+  if(mode==="signup"){
+
+   const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{
+     emailRedirectTo:SITE_URL
+    }
+   });
+
+   if(error)throw error;
+
+   if(data.session){
+    currentUser=data.session.user;
+    updateAccount();
+    await loadProfile();
+    message(
+     "Compte créé. Complétez votre profil.",
+     "success"
+    );
+   }else{
+    message(
+     "Si l'inscription est acceptée, un e-mail de confirmation vous sera envoyé. Vérifiez votre messagerie.",
+     "success"
+    );
+   }
+
+  }else{
+
+   const {data,error}=
+   await db.auth.signInWithPassword({
+    email,
+    password
+   });
+
+   if(error)throw error;
+
+   currentUser=data.user;
+
+   updateAccount();
+   await loadProfile();
+
+  }
+
+ }catch(error){
+  message(translateError(error),"error");
+ }finally{
+  $("password").value="";
+  $("authSubmit").disabled=false;
+  authBusy=false;
+ }
+});
+
+async function loadProfile(){
+ if(!db||!currentUser)return;
+
+ const userId=currentUser.id;
+
+ try{
+  const {data,error}=await db
+   .from("profiles")
+   .select("display_name,account_type,city,country")
+   .eq("user_id",userId)
+   .maybeSingle();
+
+  if(currentUser?.id!==userId)return;
+
+  if(error)throw error;
+
+  if(data){
+   $("displayName").value=data.display_name;
+   $("accountType").value=data.account_type;
+   $("city").value=data.city||"";
+   $("country").value=data.country||"France";
+
+   message("Profil chargé.","success");
+  }else{
+   $("profileForm").reset();
+
+   message(
+    "Bienvenue ! Complétez votre profil pour continuer."
+   );
+  }
+
+ }catch(error){
+  message(translateError(error),"error");
+ }
+}
+
+$("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!db||!currentUser)return;
+
+ $("saveProfile").disabled=true;
+ message("Enregistrement...");
+
+ const userId=currentUser.id;
+
+ const profile={
+  display_name:$("displayName").value.trim(),
+  account_type:$("accountType").value,
+  city:$("city").value.trim()||null,
+  country:$("country").value.trim()
+ };
+
+ try{
+
+  const {data:existing,error:readError}=await db
+   .from("profiles")
+   .select("user_id")
+   .eq("user_id",userId)
+   .maybeSingle();
+
+  if(readError)throw readError;
+
+  let result;
+
+  if(existing){
+   result=await db
+    .from("profiles")
+    .update(profile)
+    .eq("user_id",userId)
+    .select("user_id")
+    .single();
+  }else{
+   result=await db
+    .from("profiles")
+    .insert({
+     user_id:userId,
+     ...profile
+    })
+    .select("user_id")
+    .single();
+  }
+
+  if(result.error)throw result.error;
+
+  message(
+   "Votre profil a bien été enregistré.",
+   "success"
+  );
+
+ }catch(error){
+  message(translateError(error),"error");
+ }finally{
+  $("saveProfile").disabled=false;
+ }
+});
+
+async function logout(){
+ if(!db)return;
+
+ $("logoutButton").disabled=true;
+
+ try{
+  const {error}=await db.auth.signOut();
+
+  if(error)throw error;
+
+  currentUser=null;
+
+  $("profileForm").reset();
+  $("authForm").reset();
+
+  updateAccount();
+
+  setMode("login");
+
+  message(
+   "Vous êtes déconnecté.",
+   "success"
+  );
+
+ }catch(error){
+  message(translateError(error),"error");
+ }finally{
+  $("logoutButton").disabled=false;
+ }
 }
 
 showCategories();
 render();
+initialize();
+
 </script>
 
 </body>
 </html>
-<style>
-body{
-background:#fff;
-padding-bottom:85px;
-}
-
-.container{
-padding:12px 15px 20px;
-}
-
-header{
-display:grid;
-grid-template-columns:30px minmax(0,1fr) 62px;
-gap:5px;
-align-items:center;
-}
-
-header .logo{
-width:100%;
-max-width:260px;
-mix-blend-mode:multiply;
-}
-
-header .icon-button{
-padding:3px;
-}
-
-header .icon{
-width:23px;
-height:23px;
-}
-
-.slogan{
-font-size:clamp(14px,4.2vw,24px);
-margin:6px 0 15px;
-}
-
-.search{
-padding:4px 5px 4px 12px;
-gap:7px;
-}
-
-.search input{
-font-size:13px;
-}
-
-.filter{
-width:39px;
-height:39px;
-}
-
-.categories{
-grid-template-columns:repeat(6,minmax(0,1fr));
-gap:5px;
-margin:14px 0;
-}
-
-.category{
-min-width:0;
-padding:9px 1px;
-font-size:clamp(8px,2.4vw,12px);
-border-radius:13px;
-}
-
-.category .icon{
-width:28px;
-height:28px;
-margin:0 auto 6px;
-}
-
-.banner{
-margin-top:15px;
-border-radius:14px;
-}
-
-.dots{
-margin:9px;
-}
-
-.section-title{
-margin:14px 0 12px;
-}
-
-.section-title h2{
-font-size:20px;
-}
-
-.listings{
-gap:10px;
-}
-
-.item img{
-aspect-ratio:1.9;
-}
-
-.favorite{
-right:4px;
-top:4px;
-width:34px;
-height:34px;
-background:transparent;
-}
-
-.favorite .icon{
-opacity:0;
-}
-
-.favorite.selected{
-background:white;
-}
-
-.favorite.selected .icon{
-opacity:1;
-}
-
-.details{
-padding:9px;
-}
-
-.details h3{
-font-size:13px;
-min-height:32px;
-margin-bottom:5px;
-}
-
-.location{
-font-size:12px;
-}
-
-.price{
-font-size:22px;
-}
-
-.tag{
-font-size:10px;
-}
-
-.publish{
-margin-top:16px;
-padding:13px;
-font-size:16px;
-}
-
-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-z-index:9999;
-background:#fff;
-}
-
-nav button{
-font-size:10px;
-}
-
-nav .icon{
-width:24px;
-height:24px;
-}
-
-@media(min-width:800px){
-header{
-grid-template-columns:50px 1fr 80px;
-}
-
-header .logo{
-max-width:330px;
-}
-
-.categories{
-gap:12px;
-}
-
-.category{
-padding:16px;
-font-size:14px;
-}
-
-.details h3{
-font-size:17px;
-}
-}
-</style>
-

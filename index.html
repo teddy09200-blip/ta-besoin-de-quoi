@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f57400">
+<title>T'as besoin de quoi ?</title>
+<style>
+:root{
+--orange:#f57400;
+--dark:#252a30;
+--light:#f5f5f5;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:var(--dark);
+background:#fff;
+padding-bottom:85px;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px;
+border-bottom:1px solid #eee;
+}
+.logo{
+font-size:27px;
+font-weight:900;
+letter-spacing:-1px;
+}
+.orange{color:var(--orange)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button.primary{
+background:var(--orange);
+color:white;
+border:0;
+border-radius:25px;
+padding:15px 25px;
+font-weight:bold;
+}
+.hero{
+text-align:center;
+padding:35px 18px;
+background:linear-gradient(135deg,#fff8ee,#fff);
+}
+.hero h1{
+font-size:clamp(32px,6vw,58px);
+margin:10px 0;
+letter-spacing:-2px;
+}
+.hero p{font-size:19px;font-weight:bold}
+.search{
+display:flex;
+max-width:850px;
+margin:25px auto;
+background:white;
+border:1px solid #ddd;
+border-radius:35px;
+padding:6px;
+box-shadow:0 4px 15px #0001;
+}
+.search input{
+width:100%;
+min-width:0;
+border:0;
+outline:none;
+padding:12px;
+background:transparent;
+}
+.actions{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+}
+.secondary{
+border:2px solid var(--orange);
+color:var(--orange);
+background:white;
+border-radius:25px;
+padding:13px 22px;
+font-weight:bold;
+}
+main{
+max-width:1250px;
+margin:auto;
+padding:20px;
+}
+.categories{
+display:grid;
+grid-template-columns:repeat(8,1fr);
+gap:10px;
+}
+.category{
+border:0;
+border-radius:15px;
+background:#f5f5f5;
+padding:20px 8px;
+font-weight:bold;
+color:var(--dark);
+}
+.category span{
+display:block;
+font-size:32px;
+margin-bottom:10px;
+}
+.category.active{
+outline:2px solid var(--orange);
+background:#fff1e3;
+}
+.banner{
+background:#fff0dc;
+border-radius:18px;
+padding:25px;
+margin:25px 0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.banner h2{margin:0;font-size:26px}
+.banner span{font-size:55px}
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.section-title button{
+background:none;
+border:0;
+color:var(--orange);
+font-weight:bold;
+}
+.listings{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+.item{
+position:relative;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 3px 12px #0002;
+border:1px solid #eee;
+}
+.photo{
+height:160px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:65px;
+background:#f2e9db;
+}
+.details{padding:14px}
+.details h3{
+font-size:16px;
+margin:0 0 10px;
+}
+.location{color:#777;font-size:13px}
+.price{
+color:var(--orange);
+font-size:24px;
+font-weight:900;
+margin-top:12px;
+}
+.tag{
+font-size:11px;
+background:#eee;
+border-radius:8px;
+padding:5px 8px;
+float:right;
+}
+.favorite{
+position:absolute;
+right:10px;
+top:10px;
+background:white;
+border:0;
+border-radius:50%;
+width:38px;
+height:38px;
+font-size:25px;
+color:#555;
+}
+.favorite.selected{color:#ed482c}
+.publish{
+display:block;
+width:100%;
+margin:25px auto;
+max-width:600px;
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+justify-content:space-around;
+background:white;
+border-top:1px solid #ddd;
+padding:10px 4px;
+z-index:10;
+}
+nav button{
+border:0;
+background:none;
+color:#333;
+font-size:11px;
+}
+nav span{
+display:block;
+font-size:25px;
+margin-bottom:5px;
+}
+nav button:first-child{color:var(--orange)}
+.notice{
+text-align:center;
+font-size:12px;
+color:#777;
+margin:20px 0;
+}
+@media(max-width:700px){
+header{padding:15px}
+.logo{font-size:23px}
+header .primary{display:none}
+.categories{
+grid-template-columns:repeat(4,1fr)
+}
+.category{font-size:11px;padding:13px 5px}
+.category span{font-size:27px}
+.listings{grid-template-columns:repeat(2,1fr)}
+.photo{height:125px}
+main{padding:14px}
+.hero{padding:20px 14px}
+.banner h2{font-size:22px}
+.hero p{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+🏗️ T'as besoin<br>
+<span class="orange">de quoi ?</span>
+</div>
+<button class="primary" onclick="demo()">
++ Déposer une annonce
+</button>
+</header>
+
+<section class="hero">
+<h1>T'as besoin <span class="orange">de quoi ?</span></h1>
+<p>Quelqu'un a sûrement ce qu'il te faut.</p>
+<div class="search">
+<input id="search" placeholder="Un matériau, un outil, un lot..." oninput="render()">
+<button class="primary" onclick="render()">🔍</button>
+</div>
+<div class="actions">
+<button class="primary" onclick="document.getElementById('annonces').scrollIntoView({behavior:'smooth'})">Acheter</button>
+<button class="secondary" onclick="demo()">Vendre</button>
+<button class="secondary" onclick="demo()">Je recherche</button>
+</div>
+</section>
+
+<main>
+<h2>Nos catégories</h2>
+<div class="categories" id="categories"></div>
+
+<div class="banner">
+<h2>Donnez une<br><strong class="orange">seconde vie</strong><br>à vos surplus !</h2>
+<span>♻️</span>
+</div>
+
+<div class="section-title" id="annonces">
+<h2>Annonces récentes</h2>
+<button onclick="resetSearch()">Voir tout →</button>
+</div>
+
+<div class="listings" id="listings"></div>
+
+<button class="primary publish" onclick="demo()">
+＋ Publier une annonce
+</button>
+
+<p class="notice">
+Version de démonstration — Annonces fictives.
+</p>
+
+<p class="notice">
+© 2026 T'as besoin de quoi ?
+</p>
+</main>
+
+<nav>
+<button onclick="resetSearch();window.scrollTo({top:0,behavior:'smooth'})">
+<span>⌂</span>Accueil
+</button>
+<button onclick="document.getElementById('search').focus();window.scrollTo({top:0,behavior:'smooth'})">
+<span>⌕</span>Rechercher
+</button>
+<button onclick="demo()">
+<span>⊕</span>Publier
+</button>
+<button onclick="demo()">
+<span>☏</span>Messages
+</button>
+<button onclick="demo()">
+<span>♙</span>Mon compte
+</button>
+</nav>
+
+<script>
+const categories=[
+["🧱","Matériaux"],
+["🛠️","Outillage"],
+["⚡","Électricité"],
+["🚰","Plomberie"],
+["🪵","Bois"],
+["🎨","Peinture"],
+["👷","Matériel pro"],
+["📦","Déstockage"]
+];
+
+const items=[
+{id:1,title:"Lot de poutres sapin",city:"Lyon (69)",price:180,cat:"Bois",icon:"🪵",type:"Pro"},
+{id:2,title:"Carrelage 60 x 60 (12 m²)",city:"Grenoble (38)",price:90,cat:"Matériaux",icon:"🧱",type:"Particulier"},
+{id:3,title:"Perceuse professionnelle",city:"Bordeaux (33)",price:89,cat:"Outillage",icon:"🛠️",type:"Pro"},
+{id:4,title:"Câble électrique 100 m",city:"Toulouse (31)",price:65,cat:"Électricité",icon:"⚡",type:"Pro"},
+{id:5,title:"Lot de raccords PVC",city:"Nantes (44)",price:45,cat:"Plomberie",icon:"🚰",type:"Pro"},
+{id:6,title:"Peinture blanche 10 L",city:"Paris (75)",price:30,cat:"Peinture",icon:"🎨",type:"Particulier"},
+{id:7,title:"Équipement de chantier",city:"Lille (59)",price:120,cat:"Matériel pro",icon:"👷",type:"Pro"},
+{id:8,title:"Lot de fournitures",city:"Marseille (13)",price:50,cat:"Déstockage",icon:"📦",type:"Pro"}
+];
+
+let selected="";
+const favorites=new Set();
+
+function showCategories(){
+document.getElementById("categories").innerHTML=
+categories.map(([icon,name])=>
+`<button class="category ${selected===name?"active":""}" onclick="choose('${name}')"><span>${icon}</span>${name}</button>`
+).join("");
+}
+
+function choose(name){
+selected=selected===name?"":name;
+showCategories();
+render();
+}
+
+function resetSearch(){
+selected="";
+document.getElementById("search").value="";
+showCategories();
+render();
+}
+
+function toggleFavorite(id){
+if(favorites.has(id))favorites.delete(id);
+else favorites.add(id);
+render();
+}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+const filtered=items.filter(x=>
+(!selected||x.cat===selected)&&
+`${x.title} ${x.city} ${x.cat}`.toLowerCase().includes(q)
+);
+document.getElementById("listings").innerHTML=
+filtered.length?filtered.map(x=>`
+<article class="item">
+<div class="photo">${x.icon}</div>
+<button class="favorite ${favorites.has(x.id)?"selected":""}" onclick="toggleFavorite(${x.id})" aria-label="Favori">${favorites.has(x.id)?"♥":"♡"}</button>
+<div class="details">
+<h3>${x.title}</h3>
+<div class="location">📍 ${x.city}</div>
+<div class="price">${x.price} € <span class="tag">${x.type}</span></div>
+</div>
+</article>`).join(""):"<p>Aucune annonce correspondante.</p>";
+}
+
+function demo(){
+alert("Cette fonctionnalité sera disponible dans une prochaine version.");
+}
+
+showCategories();
+render();
+</script>
+</body>
+</html>

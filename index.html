@@ -689,7 +689,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V3.8 — Plateforme de test.</p>
+<p class="notice">Version V3.9 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -872,6 +872,7 @@ Description
 <label class="field">
 Prix total en euros
 <input id="listingPrice" type="number" min="0" max="9999999999.99" step="0.01" required placeholder="0 pour un don">
+<label for="listingNegotiable">Prix</label><select id="listingNegotiable"><option value="false">Prix ferme</option><option value="true">Prix négociable</option></select>
 </label>
 
 <label class="field">
@@ -951,7 +952,7 @@ Publier mon annonce
 <div id="chatList" class="chat-list"></div>
 <section id="chatPanel" hidden>
 <button class="need" onclick="openMessages()">‹ Conversations</button>
-<h3 id="chatTitle"></h3><div id="chatHistory" class="chat-history" role="log"></div>
+<h3 id="chatTitle"></h3><div id="offerPanel" aria-live="polite"></div><div id="chatHistory" class="chat-history" role="log"></div>
 <form id="chatForm"><textarea id="chatText" maxlength="3000" required placeholder="Écrire un message…" aria-label="Message"></textarea><button class="primary" id="chatSend">Envoyer</button></form>
 </section></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1139,7 +1140,7 @@ function render(){
 
  let items=(currentUser?realItems:demoItems)
  .filter(x=>
- (!myOnly||x.user_id===currentUser?.id)&&
+ (myOnly?x.user_id===currentUser?.id:!currentUser||["active","reserved"].includes(x.status))&&
  (!favoritesOnly||favoriteIds.has(x.id))&&
  (!selected||x.category===selected)&&
  normalize(`${x.title} ${x.city} ${x.category} ${x.description||""}`).includes(q)
@@ -1190,7 +1191,7 @@ function render(){
  <div class="price-row">
  <span class="price">${formatPrice(x.price)}</span>
  <span class="tag">
- ${x.demo?"Exemple":x.user_id===currentUser?.id?"Mon annonce":"Annonce"}
+ ${x.status==="reserved"?"RÉSERVÉ":x.status==="sold"?"VENDU":x.demo?"Exemple":x.user_id===currentUser?.id?"Mon annonce":"Annonce"}
  </span>
  </div>
 
@@ -1239,8 +1240,8 @@ async function loadListings(){
  if(!fav.error)favoriteIds=new Set((fav.data||[]).map(x=>x.listing_id));
  const {data,error}=await db
  .from("listings")
- .select("*,listing_photos(id,storage_path,position)")
- .eq("status","active")
+ .select("id,user_id,title,description,category,price,currency,quantity,unit,condition,city,postal_code,country,status,created_at,negotiable,listing_photos(id,storage_path,position)")
+ .or(`status.in.(active,reserved),user_id.eq.${userId}`)
  .order("created_at",{ascending:false})
  .limit(100);
 
@@ -1347,30 +1348,15 @@ async function openDetail(id){
  <p><strong>Localisation :</strong>
  ${esc(item.city)} (${esc(item.postal_code)})</p>
 
- ${owner?`
- <button class="primary" id="editListingButton">
- Modifier mon annonce
- </button>
-
- <button class="danger" id="deleteListingButton">
- Supprimer mon annonce
- </button>`:`<button class="primary" id="contactSeller">Contacter le vendeur</button>`}
-
- <p class="small">Annonce de test. Aucun paiement sur la plateforme.</p>
- `;
-
- if(owner){
- $("editListingButton").onclick=()=>{
- $("detailDialog").close();
- openPublish(id);
- };
-
- $("deleteListingButton").onclick=()=>{
- deleteListing(id);
- };
- }
-
- if(!owner) $("contactSeller").onclick=()=>startConversation(item);
+ <p><strong>${item.status==="reserved"?"ARTICLE RÉSERVÉ":item.status==="sold"?"ARTICLE VENDU":item.negotiable?"Prix négociable":"Prix ferme"}</strong></p>
+ ${owner?(item.status==="reserved"?`<button class="primary" id="confirmSold">Confirmer la vente</button><button class="danger" id="cancelReservation">Annuler la réservation</button>`:item.status==="active"?`<button class="primary" id="editListingButton">Modifier mon annonce</button><button class="danger" id="deleteListingButton">Supprimer mon annonce</button>`:""):(item.status==="active"?`<button class="primary" id="contactSeller">Contacter le vendeur</button>${item.negotiable&&Number(item.price)>0?'<button class="need" id="makeOffer">Faire une offre</button>':""}`:"")}
+ <p class="small">Annonce de test. Aucun paiement sur la plateforme.</p>`;
+ if($("editListingButton")) $("editListingButton").onclick=()=>{$("detailDialog").close();openPublish(id);};
+ if($("deleteListingButton")) $("deleteListingButton").onclick=()=>deleteListing(id);
+ if($("contactSeller")) $("contactSeller").onclick=()=>startConversation(item);
+ if($("makeOffer")) $("makeOffer").onclick=()=>sendFirstOffer(item);
+ if($("confirmSold")) $("confirmSold").onclick=()=>reservationAction(id,"sold");
+ if($("cancelReservation")) $("cancelReservation").onclick=()=>reservationAction(id,"cancel");
  $("detailDialog").showModal();
  $("detailDialog").scrollTop=0;
 }
@@ -1939,6 +1925,7 @@ async function openPublish(id=null){
  $("listingCategory").value=item.category;
  $("listingDescription").value=item.description;
  $("listingPrice").value=item.price;
+ $("listingNegotiable").value=String(!!item.negotiable);
  $("listingQuantity").value=item.quantity;
  $("listingUnit").value=item.unit;
  $("listingCondition").value=item.condition;
@@ -2037,6 +2024,7 @@ $("publishForm").addEventListener("submit",async e=>{
  description:$("listingDescription").value.trim(),
  category:$("listingCategory").value,
  price:Number($("listingPrice").value),
+ negotiable:$("listingNegotiable").value==="true",
  currency:"EUR",
  quantity:Number($("listingQuantity").value),
  unit:$("listingUnit").value,
@@ -2063,8 +2051,7 @@ $("publishForm").addEventListener("submit",async e=>{
  .from("listings")
  .insert({
  ...listing,
- user_id:userId,
- status:"active"
+ user_id:userId
  })
  .select("id")
  .single();
@@ -2263,7 +2250,7 @@ function chatView(id,title){
  chatEpoch++; chatId=id; chatLoading=false; chatSending=false; clearInterval(chatTimer);
  $("chatText").value=""; $("chatSend").disabled=false; $("chatHistory").replaceChildren();
  $("chatList").replaceChildren(); $("chatList").hidden=!!id; $("chatPanel").hidden=!id;
- $("chatTitle").textContent=title||""; $("chatStatus").textContent="Chargement…";
+ $("offerPanel").replaceChildren(); $("chatTitle").textContent=title||""; $("chatStatus").textContent="Chargement…";
  if(!$("messagesDialog").open) $("messagesDialog").showModal();
  refreshChat(); chatTimer=setInterval(refreshChat,10000);
 }
@@ -2292,6 +2279,7 @@ async function refreshChat(){
  if(id){
  const {data,error}=await db.from("messages").select("id,sender_id,content,created_at,read_at").eq("conversation_id",id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(100);
  if(error)throw error;if(!chatValid(epoch,uid))return;
+ await refreshOffers(id,epoch,uid); if(!chatValid(epoch,uid))return;
  const history=$("chatHistory"), near=history.scrollHeight-history.scrollTop-history.clientHeight<60;
  const signature=JSON.stringify(data);if(history.dataset.signature!==signature||!history.children.length){
  history.replaceChildren();history.dataset.signature=signature;
@@ -2328,6 +2316,21 @@ $("chatForm").addEventListener("submit",async e=>{
  }catch(e){if(chatValid(epoch,uid))$("chatStatus").textContent=errorText(e);}finally{if(chatValid(epoch,uid)){chatSending=false;$("chatSend").disabled=false;}}
 });
 
+let offerBusy=false;
+function askAmount(label){const raw=prompt(label);if(raw===null)return null;const n=Number(raw.trim().replace(",","."));if(!Number.isFinite(n)||n<=0||Math.abs(n*100-Math.round(n*100))>0.00001){toast("Montant invalide.","error");return null;}return n;}
+async function sendFirstOffer(item){
+ if(offerBusy||!currentUser)return;const amount=askAmount("Votre offre en euros (prix affiché : "+formatPrice(item.price)+")");if(amount===null)return;
+ if(amount>=Number(item.price)){toast("Proposez un montant inférieur au prix affiché.","error");return;}
+ const uid=currentUser.id;offerBusy=true;try{const {error}=await db.rpc("make_price_offer",{p_listing_id:item.id,p_amount:amount});if(error)throw error;if(currentUser?.id!==uid)return;toast("Offre envoyée.");await startConversation(item);}catch(e){if(currentUser?.id===uid)toast(errorText(e),"error");}finally{offerBusy=false;}
+}
+async function reservationAction(id,action){if(offerBusy||!currentUser||!confirm(action==="sold"?"Confirmer que le retrait et le paiement ont eu lieu ?":"Annuler la réservation et remettre en vente ?"))return;const uid=currentUser.id;offerBusy=true;try{const {error}=await db.rpc("manage_reservation",{p_listing_id:id,p_action:action});if(error)throw error;if(currentUser?.id!==uid)return;$("detailDialog").close();await loadListings();toast(action==="sold"?"Article vendu.":"Réservation annulée.");}catch(e){if(currentUser?.id===uid)toast(errorText(e),"error");}finally{offerBusy=false;}}
+async function refreshOffers(id,epoch,uid){
+ const {data,error}=await db.from("price_offers").select("id,sender_id,amount,status,created_at").eq("conversation_id",id).order("created_at",{ascending:false}).limit(30);if(!chatValid(epoch,uid))return;const panel=$("offerPanel");if(error){panel.textContent="Offres indisponibles : "+errorText(error);return;}
+ const signature=JSON.stringify(data);if(panel.dataset.signature===signature&&panel.dataset.conversation===id&&panel.children.length)return;panel.dataset.signature=signature;panel.dataset.conversation=id;panel.replaceChildren();
+ const labels={pending:"En attente",accepted:"Acceptée",rejected:"Refusée",countered:"Contre-offre envoyée",cancelled:"Annulée"};
+ for(const o of data){const box=document.createElement("div");box.style.cssText="border:1px solid #ddd;border-radius:12px;padding:10px;margin:6px 0";const text=document.createElement("strong");text.textContent=(o.sender_id===uid?"Votre offre : ":"Offre reçue : ")+formatPrice(o.amount)+" — "+labels[o.status];box.append(text);if(o.status==="pending"&&o.sender_id!==uid){for(const [action,label] of [["accept","Accepter"],["reject","Refuser"],["counter","Faire une contre-offre"]]){const b=document.createElement("button");b.className="need";b.textContent=label;b.onclick=()=>answerOffer(o.id,action,epoch,uid);box.append(b);}}panel.append(box);}
+}
+async function answerOffer(id,action,epoch,uid){if(offerBusy||!chatValid(epoch,uid))return;let amount=null;if(action==="counter"){amount=askAmount("Votre contre-offre en euros");if(amount===null)return;}else if(!confirm(action==="accept"?"Accepter cette offre et réserver automatiquement l’article ?":"Refuser cette offre ?"))return;offerBusy=true;try{const result=action==="counter"?await db.rpc("counter_price_offer",{p_offer_id:id,p_amount:amount}):await db.rpc("respond_price_offer",{p_offer_id:id,p_action:action});if(result.error)throw result.error;if(chatValid(epoch,uid)){await refreshChat();await loadListings();refreshUnread();toast("Négociation mise à jour.");}}catch(e){if(chatValid(epoch,uid))toast(errorText(e),"error");}finally{offerBusy=false;}}
 function badgeMark(type){
  if(type!=="blue"&&type!=="gold")return "";
  const color=type==="blue"?"#168bf5":"#d4a017", label=type==="blue"?"Particulier certifié":"Professionnel certifié";

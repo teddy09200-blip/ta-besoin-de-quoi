@@ -531,6 +531,9 @@ dialog::backdrop{background:#0008}
 .chat-bubble.mine{align-self:flex-end;background:#f36b08;color:white}
 .chat-bubble small{display:block;font-size:10px;margin-top:5px}
 #chatText{width:100%;min-height:65px;border:1px solid #ccc;border-radius:12px;padding:10px;font:inherit;box-sizing:border-box}
+#messagesNav{position:relative;}
+#unreadBadge{position:absolute;top:0;left:calc(50% + 5px);background:#dc2626;color:white;border:2px solid white;border-radius:20px;min-width:19px;height:19px;padding:0 3px;font-size:11px;font-weight:bold;line-height:15px;text-align:center;pointer-events:none;}
+#unreadBadge[hidden]{display:none;}
 </style>
 </head>
 <body>
@@ -681,7 +684,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V3.4 — Plateforme de test.</p>
+<p class="notice">Version V3.5 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -702,7 +705,8 @@ Rechercher
 Publier
 </button>
 
-<button onclick="openMessages()">
+<button id="messagesNav" onclick="openMessages()">
+<span id="unreadBadge" hidden aria-live="polite"></span>
 <svg class="icon"><use href="#message"/></svg>
 Messages
 </button>
@@ -1438,6 +1442,7 @@ function applySession(user){
  favoritesError="";
  listingRequest++;
  resetChat();
+ resetUnread();
  $("profileForm").reset();
 
  if($("detailDialog").open)
@@ -2194,6 +2199,24 @@ async function deleteListing(id){
 
 
 let chatEpoch=0, chatId=null, chatTimer=null, chatLoading=false, chatSending=false, chatStarting=false;
+let unreadTimer=null, unreadEpoch=0, unreadBusy=false;
+function resetUnread(){
+ unreadEpoch++; unreadBusy=false; clearInterval(unreadTimer); unreadTimer=null;
+ $("unreadBadge").hidden=true; $("unreadBadge").textContent="";
+ if(currentUser){refreshUnread(); unreadTimer=setInterval(refreshUnread,10000);}
+}
+async function refreshUnread(){
+ if(!currentUser||unreadBusy||!db)return;
+ const uid=currentUser.id, epoch=unreadEpoch; unreadBusy=true;
+ try{
+ const {count,error}=await db.from("messages").select("id",{count:"exact",head:true}).neq("sender_id",uid).is("read_at",null);
+ if(error)throw error;
+ if(epoch!==unreadEpoch||currentUser?.id!==uid)return;
+ const badge=$("unreadBadge");badge.textContent=count>99?"99+":String(count||0);badge.hidden=!count;
+ $("messagesNav").setAttribute("aria-label",count?`Messages, ${count} non lus`:"Messages");
+ }catch(e){console.warn("Compteur messages",e.message);}finally{if(epoch===unreadEpoch)unreadBusy=false;}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshUnread();refreshChat();}});
 function resetChat(){
  chatEpoch++; chatId=null; clearInterval(chatTimer); chatTimer=null;
  chatLoading=false; chatSending=false; chatStarting=false;
@@ -2233,7 +2256,7 @@ async function refreshChat(){
  const epoch=chatEpoch,uid=currentUser.id,id=chatId;chatLoading=true;
  try{
  if(id){
- const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("conversation_id",id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(100);
+ const {data,error}=await db.from("messages").select("id,sender_id,content,created_at,read_at").eq("conversation_id",id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(100);
  if(error)throw error;if(!chatValid(epoch,uid))return;
  const history=$("chatHistory"), near=history.scrollHeight-history.scrollTop-history.clientHeight<60;
  const signature=JSON.stringify(data);if(history.dataset.signature!==signature||!history.children.length){
@@ -2244,6 +2267,14 @@ async function refreshChat(){
  }if(near)history.scrollTop=history.scrollHeight;
  }
  $("chatStatus").textContent=data.length===100?"100 derniers messages":data.length?"":"Aucun message. Commencez la conversation.";
+ if(!document.hidden&&chatValid(epoch,uid)){
+ const ids=data.filter(m=>m.sender_id!==uid&&!m.read_at).map(m=>m.id);
+ if(ids.length){
+ const {error:readError}=await db.from("messages").update({read_at:new Date().toISOString()}).eq("conversation_id",id).neq("sender_id",uid).is("read_at",null).in("id",ids);
+ if(readError)throw readError;
+ if(chatValid(epoch,uid))refreshUnread();
+ }
+ }
  }else{
  const {data,error}=await db.from("conversations").select("id,buyer_id,seller_id,listing_id,created_at,listings(title)").order("created_at",{ascending:false}).limit(100);
  if(error)throw error;if(!chatValid(epoch,uid))return;

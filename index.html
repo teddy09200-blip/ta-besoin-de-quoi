@@ -524,6 +524,13 @@ dialog::backdrop{background:#0008}
 .favorite.active{color:var(--orange)}
 .favorite.active .icon{fill:currentColor}
 .favorite:disabled{opacity:.6}
+
+.chat-list button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0;color:#252525}
+.chat-history{display:flex;flex-direction:column;gap:8px;max-height:42dvh;overflow:auto;padding:8px 0}
+.chat-bubble{align-self:flex-start;background:#eee;border-radius:14px;padding:10px;max-width:85%;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-bubble.mine{align-self:flex-end;background:#f36b08;color:white}
+.chat-bubble small{display:block;font-size:10px;margin-top:5px}
+#chatText{width:100%;min-height:65px;border:1px solid #ccc;border-radius:12px;padding:10px;font:inherit;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -674,7 +681,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V3.3 — Plateforme de test.</p>
+<p class="notice">Version V3.4 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -695,7 +702,7 @@ Rechercher
 Publier
 </button>
 
-<button onclick="demo()">
+<button onclick="openMessages()">
 <svg class="icon"><use href="#message"/></svg>
 Messages
 </button>
@@ -931,6 +938,15 @@ Publier mon annonce
 
 </dialog>
 
+<dialog id="messagesDialog">
+<div class="dialog-header"><h2>Messages</h2><button class="close" aria-label="Fermer" onclick="$('messagesDialog').close()">×</button></div>
+<p id="chatStatus" role="status"></p>
+<div id="chatList" class="chat-list"></div>
+<section id="chatPanel" hidden>
+<button class="need" onclick="openMessages()">‹ Conversations</button>
+<h3 id="chatTitle"></h3><div id="chatHistory" class="chat-history" role="log"></div>
+<form id="chatForm"><textarea id="chatText" maxlength="3000" required placeholder="Écrire un message…" aria-label="Message"></textarea><button class="primary" id="chatSend">Envoyer</button></form>
+</section></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -1329,7 +1345,7 @@ async function openDetail(id){
 
  <button class="danger" id="deleteListingButton">
  Supprimer mon annonce
- </button>`:""}
+ </button>`:`<button class="primary" id="contactSeller">Contacter le vendeur</button>`}
 
  <p class="small">Annonce de test. Aucun paiement sur la plateforme.</p>
  `;
@@ -1345,6 +1361,7 @@ async function openDetail(id){
  };
  }
 
+ if(!owner) $("contactSeller").onclick=()=>startConversation(item);
  $("detailDialog").showModal();
  $("detailDialog").scrollTop=0;
 }
@@ -1420,6 +1437,7 @@ function applySession(user){
  favoritesReady=false;
  favoritesError="";
  listingRequest++;
+ resetChat();
  $("profileForm").reset();
 
  if($("detailDialog").open)
@@ -2173,6 +2191,77 @@ async function deleteListing(id){
  if(button)button.disabled=false;
  }
 }
+
+
+let chatEpoch=0, chatId=null, chatTimer=null, chatLoading=false, chatSending=false, chatStarting=false;
+function resetChat(){
+ chatEpoch++; chatId=null; clearInterval(chatTimer); chatTimer=null;
+ chatLoading=false; chatSending=false; chatStarting=false;
+ $("chatHistory").replaceChildren(); $("chatList").replaceChildren(); $("chatText").value="";
+ $("chatSend").disabled=false; $("chatStatus").textContent="";
+ if($("messagesDialog").open) $("messagesDialog").close();
+}
+function chatValid(epoch,uid){return epoch===chatEpoch&&currentUser?.id===uid&&$("messagesDialog").open;}
+function chatView(id,title){
+ chatEpoch++; chatId=id; chatLoading=false; chatSending=false; clearInterval(chatTimer);
+ $("chatText").value=""; $("chatSend").disabled=false; $("chatHistory").replaceChildren();
+ $("chatList").replaceChildren(); $("chatList").hidden=!!id; $("chatPanel").hidden=!id;
+ $("chatTitle").textContent=title||""; $("chatStatus").textContent="Chargement…";
+ if(!$("messagesDialog").open) $("messagesDialog").showModal();
+ refreshChat(); chatTimer=setInterval(refreshChat,10000);
+}
+function openMessages(){if(!currentUser){openAccount();return;} chatView(null,"");}
+async function startConversation(item){
+ if(!currentUser||chatStarting)return;
+ if(item.user_id===currentUser.id)return;
+ const uid=currentUser.id, epoch=chatEpoch; chatStarting=true;
+ try{
+ let {data,error}=await db.from("conversations").select("id").eq("listing_id",item.id).eq("buyer_id",uid).maybeSingle();
+ if(error)throw error;
+ if(!data){
+ const result=await db.from("conversations").insert({listing_id:item.id,buyer_id:uid,seller_id:item.user_id}).select("id").single();
+ if(result.error){if(result.error.code!=="23505")throw result.error;
+ const again=await db.from("conversations").select("id").eq("listing_id",item.id).eq("buyer_id",uid).single();if(again.error)throw again.error;data=again.data;
+ }else data=result.data;
+ }
+ if(currentUser?.id!==uid||epoch!==chatEpoch)return;
+ $("detailDialog").close(); chatView(data.id,item.title+" — Vendeur");
+ }catch(e){if(currentUser?.id===uid)toast(errorText(e));}finally{chatStarting=false;}
+}
+async function refreshChat(){
+ if(chatLoading||!currentUser||!$("messagesDialog").open)return;
+ const epoch=chatEpoch,uid=currentUser.id,id=chatId;chatLoading=true;
+ try{
+ if(id){
+ const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("conversation_id",id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(100);
+ if(error)throw error;if(!chatValid(epoch,uid))return;
+ const history=$("chatHistory"), near=history.scrollHeight-history.scrollTop-history.clientHeight<60;
+ const signature=JSON.stringify(data);if(history.dataset.signature!==signature||!history.children.length){
+ history.replaceChildren();history.dataset.signature=signature;
+ for(const m of data.slice().reverse()){
+ const bubble=document.createElement("div");bubble.className="chat-bubble"+(m.sender_id===uid?" mine":"");bubble.textContent=m.content;
+ const date=document.createElement("small");date.textContent=new Date(m.created_at).toLocaleString("fr-FR");bubble.append(date);history.append(bubble);
+ }if(near)history.scrollTop=history.scrollHeight;
+ }
+ $("chatStatus").textContent=data.length===100?"100 derniers messages":data.length?"":"Aucun message. Commencez la conversation.";
+ }else{
+ const {data,error}=await db.from("conversations").select("id,buyer_id,seller_id,listing_id,created_at,listings(title)").order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;if(!chatValid(epoch,uid))return;
+ const list=$("chatList");list.replaceChildren();
+ for(const c of data){const title=(c.listings?.title||"Annonce")+" — "+(c.buyer_id===uid?"Vendeur":"Acheteur");const b=document.createElement("button");b.textContent=title;b.onclick=()=>chatView(c.id,title);list.append(b);}
+ $("chatStatus").textContent=data.length?"":"Aucune conversation pour le moment.";
+ }
+ }catch(e){if(chatValid(epoch,uid))$("chatStatus").textContent=errorText(e);}finally{if(epoch===chatEpoch)chatLoading=false;}
+}
+$("messagesDialog").addEventListener("close",()=>{if(!$("messagesDialog").open){chatEpoch++;clearInterval(chatTimer);chatTimer=null;chatId=null;chatLoading=false;chatSending=false;$("chatText").value="";$("chatHistory").replaceChildren();$("chatList").replaceChildren();}});
+$("chatForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(chatSending||!chatId||!currentUser)return;
+ const content=$("chatText").value.trim();if(!content||content.length>3000)return;
+ const epoch=chatEpoch,uid=currentUser.id,id=chatId;chatSending=true;$("chatSend").disabled=true;
+ try{const {error}=await db.from("messages").insert({conversation_id:id,sender_id:uid,content});if(error)throw error;
+ if(chatValid(epoch,uid)){if($("chatText").value.trim()===content)$("chatText").value="";await refreshChat();}
+ }catch(e){if(chatValid(epoch,uid))$("chatStatus").textContent=errorText(e);}finally{if(chatValid(epoch,uid)){chatSending=false;$("chatSend").disabled=false;}}
+});
 
 showCategories();
 renderPreviews();

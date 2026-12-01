@@ -548,6 +548,7 @@ dialog::backdrop{background:#0008}
 .own-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.own-filters .need{width:auto;margin:0;padding:8px 12px}.own-filters button[aria-pressed="true"]{background:#f36b08;color:white}.own-card{border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0}.own-head{display:flex;gap:12px;align-items:center}.own-head img{width:96px;height:76px;object-fit:cover;border-radius:9px}.own-head p{margin:5px 0}.own-head div{min-width:0;overflow-wrap:anywhere}
 #withdrawDialog [hidden]{display:none!important} #withdrawDialog select,#withdrawDialog input,#withdrawDialog textarea{width:100%;margin:8px 0 14px;box-sizing:border-box} .publication-geo-results{max-height:30dvh;overflow:auto}.publication-geo-results button{display:block;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #eee;padding:14px 8px;color:#a84800;font-size:15px;cursor:pointer}.sponsored-label{display:block;background:#fff0c2;color:#805400;border-radius:7px;padding:5px;font-size:11px;font-weight:bold;margin-bottom:5px}.premium-card{--plan:#f36b08;background:white}.premium-card.blue{--plan:#2563eb}.premium-card.gold{--plan:#926000}.premium-card strong{font-size:25px;color:var(--plan)}.premium-card ul{list-style:none;padding:0;line-height:1.6}.premium-card li:before{content:"✓ ";color:var(--plan);font-weight:bold}.premium-card .primary{background:var(--plan)}
 #actionConfirm.boost-confirm .confirm-icon{font-size:34px}#actionConfirm.boost-confirm .confirm-info{background:#fff3cd;color:#805400;line-height:1.8}#actionConfirm.boost-confirm .neg-primary{line-height:1.4}
+.credit-panel{border:1px solid #f1d8bd;border-radius:16px;background:#fff9f2;padding:16px;margin:12px 0;color:#252525}.credit-panel p{margin:6px 0}.credit-plan{color:#555;font-size:14px}.credit-count{font-size:30px;font-weight:bold;color:#f36b08}.credit-bar{display:flex;gap:4px;margin:12px 0}.credit-bar span{flex:1;height:9px;background:#e5e7eb;border-radius:8px}.credit-bar .available{background:#f36b08}
 </style>
 </head>
 <body>
@@ -699,7 +700,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.3.1 — Plateforme de test.</p>
+<p class="notice">Version V4.3.2 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -770,7 +771,7 @@ Utilisez uniquement un compte de test.
 
 <div id="memberPanel" hidden>
 
-<div id="accountHome"><div class="account-hero"><div class="account-avatar"><svg><use href="#user"/></svg></div><h3 id="accountName">Mon profil</h3><p id="premiumAccountStatus" role="status">Abonnement : à vérifier</p></div><button class="account-promo" onclick="openPremium()">♛ <span id="premiumPromoTitle">Découvrir les offres Premium</span> <small>Découvrez vos avantages exclusifs ›</small></button><div class="account-group">MON ESPACE PERSONNEL</div><button type="button" class="account-row" onclick="openGeo()"><span class="ar-icon">⌖</span>Ma commune de référence<span class="ar-arrow">›</span></button><button type="button" class="account-row" onclick="accountSection('info')"><span class="ar-icon" aria-hidden="true">♙</span>Mes informations personnelles<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('cert')"><span class="ar-icon" aria-hidden="true">✓</span>Ma certification<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('plan')"><span class="ar-icon" aria-hidden="true">▤</span>Mon abonnement<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showMyListings()"><span class="ar-icon" aria-hidden="true">▣</span>Mes annonces<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('needs')"><span class="ar-icon" aria-hidden="true">⌕</span>Mes recherches<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showFavorites()"><span class="ar-icon" aria-hidden="true">♡</span>Mes favoris<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="closeAccount();openMessages()"><span class="ar-icon" aria-hidden="true">✉</span>Mes messages<span class="ar-arrow" aria-hidden="true">›</span></button><div class="account-group">PARAMÈTRES ET ASSISTANCE</div><button type="button" class="account-row" onclick="accountSection('notifications')"><span class="ar-icon" aria-hidden="true">♧</span>Mes notifications<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('security')"><span class="ar-icon" aria-hidden="true">⚿</span>Sécurité et confidentialité<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('support')"><span class="ar-icon" aria-hidden="true">☏</span>Service client<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('terms')"><span class="ar-icon" aria-hidden="true">▤</span>Conditions générales<span class="ar-arrow" aria-hidden="true">›</span></button><button class="account-row logout" id="logoutButton" onclick="logout()">Se déconnecter</button></div><section id="accountInfo" hidden><div class="account-info"><strong>Adresse e-mail</strong><p id="memberEmail"></p></div><form id="profileForm">
+<div id="accountHome"><div class="account-hero"><div class="account-avatar"><svg><use href="#user"/></svg></div><h3 id="accountName">Mon profil</h3><p id="premiumAccountStatus" role="status">Abonnement : à vérifier</p></div><button class="account-promo" onclick="openPremium()">♛ <span id="premiumPromoTitle">Découvrir les offres Premium</span> <small>Découvrez vos avantages exclusifs ›</small></button><div id="homeCreditPanel" class="credit-panel" role="status"></div><div class="account-group">MON ESPACE PERSONNEL</div><button type="button" class="account-row" onclick="openGeo()"><span class="ar-icon">⌖</span>Ma commune de référence<span class="ar-arrow">›</span></button><button type="button" class="account-row" onclick="accountSection('info')"><span class="ar-icon" aria-hidden="true">♙</span>Mes informations personnelles<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('cert')"><span class="ar-icon" aria-hidden="true">✓</span>Ma certification<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('plan')"><span class="ar-icon" aria-hidden="true">▤</span>Mon abonnement<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showMyListings()"><span class="ar-icon" aria-hidden="true">▣</span>Mes annonces<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('needs')"><span class="ar-icon" aria-hidden="true">⌕</span>Mes recherches<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showFavorites()"><span class="ar-icon" aria-hidden="true">♡</span>Mes favoris<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="closeAccount();openMessages()"><span class="ar-icon" aria-hidden="true">✉</span>Mes messages<span class="ar-arrow" aria-hidden="true">›</span></button><div class="account-group">PARAMÈTRES ET ASSISTANCE</div><button type="button" class="account-row" onclick="accountSection('notifications')"><span class="ar-icon" aria-hidden="true">♧</span>Mes notifications<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('security')"><span class="ar-icon" aria-hidden="true">⚿</span>Sécurité et confidentialité<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('support')"><span class="ar-icon" aria-hidden="true">☏</span>Service client<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('terms')"><span class="ar-icon" aria-hidden="true">▤</span>Conditions générales<span class="ar-arrow" aria-hidden="true">›</span></button><button class="account-row logout" id="logoutButton" onclick="logout()">Se déconnecter</button></div><section id="accountInfo" hidden><div class="account-info"><strong>Adresse e-mail</strong><p id="memberEmail"></p></div><form id="profileForm">
 
 <label class="field">
 Nom ou pseudonyme
@@ -1423,6 +1424,7 @@ function accountSection(page){
  $("accountOffers").hidden=page!=="plan"&&page!=="cert";
  const notes={cert:"La certification sera disponible après vérification de votre identité ou entreprise et activation de votre abonnement. Les demandes ne sont pas encore ouvertes.",plan:$("premiumAccountStatus").textContent+". Les paiements et avantages Premium sont en préparation.",needs:"La publication des besoins est à venir.",notifications:"Le compteur de messages non lus est actif. Les autres réglages de notifications sont à venir.",security:"Vos conversations sont réservées à leurs participants. Les réglages supplémentaires de sécurité sont à venir.",support:"Le service client standard et VIP est en préparation.",terms:"Les conditions générales seront disponibles avant le lancement public."};
  $("accountSectionText").textContent=notes[page]||"";$("accountDialog").scrollTop=0;message("");
+ if(page==="home"&&currentUser){loadCreditPanel($("homeCreditPanel"));}
  if(page==="listings"&&currentUser){loadOwnListings();}
  if(page==="needs"&&currentUser){$("accountSectionText").textContent="";loadMyNeeds();}
  if(page==="notifications"&&currentUser){$("accountSectionText").textContent="";loadMatchNotifications($("accountDynamic"));}
@@ -1713,6 +1715,7 @@ async function loadOwnListings(){
  if(!uid)return;
  root.replaceChildren();
  const valid=()=>currentUser?.id===uid&&accountPage==="listings"&&req===ownRequest&&$("accountDialog").open;
+ const creditPanel=document.createElement("div");creditPanel.className="credit-panel";creditPanel.setAttribute("role","status");root.append(creditPanel);loadCreditPanel(creditPanel);
  matchButton(root,"+ Publier une annonce",()=>{closeAccount();openPublish();},"primary");
  const filters=document.createElement("div");filters.className="own-filters";root.append(filters);
  const states={all:"Toutes",active:"Actives",reserved:"Réservées",history:"Historique",draft:"Brouillons"};
@@ -1739,7 +1742,16 @@ async function loadOwnListings(){
  const price=document.createElement("p");price.className="price";price.textContent=formatPrice(item.price);info.append(price);
  const status=document.createElement("p");status.textContent=({active:"En ligne",reserved:"Réservée",sold:"Vendue",archived:"Archivée",draft:"Brouillon"})[item.status]||item.status;info.append(status);
  const h=history.find(x=>x.listing_id===item.id);if(h){const note=document.createElement('p');note.className='small';note.textContent=[withdrawLabels[h.withdrawal_reason]||'Ancien retrait',h.final_sale_price!=null?'Prix déclaré : '+formatPrice(h.final_sale_price):'',h.withdrawn_at?new Date(h.withdrawn_at).toLocaleDateString('fr-FR'):'',h.withdrawal_details||''].filter(Boolean).join(' · ');info.append(note);}
- if(item.status==="active")matchButton(card,"🚀 Booster mon annonce",()=>{if(valid())showBoostOptions(item.id,item.title);});
+ if(item.status==="active"){
+ const boostButton=matchButton(card,"🚀 Booster mon annonce",()=>{if(valid())showBoostOptions(item.id,item.title);});
+ boostButton.disabled=true;
+ db.from('listing_boosts').select('starts_at,ends_at,product_code').eq('listing_id',item.id).eq('user_id',uid).is('cancelled_at',null).in('product_code',['boost_3d','boost_7d','boost_30d']).then(r=>{
+ if(!valid())return;
+ if(r.error){boostButton.textContent='Vérifier la mise en avant';boostButton.disabled=false;return;}
+ const now=Date.now();const active=(r.data||[]).filter(b=>Date.parse(b.starts_at)<=now&&Date.parse(b.ends_at)>now).sort((a,b)=>Date.parse(b.ends_at)-Date.parse(a.ends_at))[0];
+ if(active){const label=document.createElement('span');label.className='sponsored-label';label.textContent='🚀 Annonce sponsorisée';info.append(label);const end=document.createElement('p');end.className='small';end.textContent='Jusqu’au '+new Date(active.ends_at).toLocaleString('fr-FR');info.append(end);boostButton.textContent='Mise en avant active';}else boostButton.disabled=false;
+ });
+ }
  matchButton(card,"Voir et gérer mon annonce",()=>{if(!valid())return;closeAccount();openDetail(item.id,item);});
  }
  if(ownPage>0)matchButton(content,"Page précédente",()=>{ownPage--;loadOwnListings();});
@@ -2422,6 +2434,26 @@ async function getBadge(uid){
  if(!db||!currentUser||!uid)return null;
  try{const {data,error}=await db.rpc("active_badge",{target_user:uid});if(error)throw error;return data;}catch(e){console.warn("Certification",e.message);return null;}
 }
+
+async function loadCreditPanel(panel){
+ const uid=currentUser?.id;if(!uid||!panel)return;
+ const token=String((Number(panel.dataset.request)||0)+1);panel.dataset.request=token;
+ const valid=()=>currentUser?.id===uid&&panel.isConnected&&panel.dataset.request===token;
+ panel.textContent='Vérification de vos crédits…';
+ try{
+ const plan=await db.rpc('my_plan');if(plan.error)throw plan.error;
+ const total=({standard:0,premium_particulier:2,premium_professionnel:10})[plan.data];if(total===undefined)throw new Error('Formule inconnue');
+ const credit=await db.rpc('refresh_my_boost_credits');if(credit.error)throw credit.error;
+ const remaining=Number(credit.data);if(!Number.isInteger(remaining)||remaining<0||remaining>total)throw new Error('Solde invalide');
+ let end=null;if(total){const sub=await db.from('subscriptions').select('current_period_end,cancel_at_period_end').eq('user_id',uid).maybeSingle();if(sub.error)throw sub.error;end=sub.data;}
+ if(!valid())return;
+ const name=({standard:'Standard',premium_particulier:'Premium Particulier',premium_professionnel:'Premium Professionnel'})[plan.data];
+ panel.innerHTML='<strong>🚀 Mes crédits de visibilité</strong><p class="credit-plan">'+name+'</p><div class="credit-count">'+remaining+' / '+total+'</div><p>Crédits disponibles</p>';
+ if(total){const bar=document.createElement('div');bar.className='credit-bar';for(let i=0;i<total;i++){const part=document.createElement('span');if(i<remaining)part.className='available';bar.append(part);}panel.append(bar);const used=document.createElement('p');used.textContent=(total-remaining)+' crédit(s) utilisé(s) sur cette période';panel.append(used);if(end?.current_period_end){const date=document.createElement('p');date.textContent=(end.cancel_at_period_end?'Fin de période : ':'Prochain renouvellement : ')+new Date(end.current_period_end).toLocaleDateString('fr-FR');panel.append(date);}}
+ const note=document.createElement('p');note.className='small';note.textContent=total===0?'Mises en avant à l’unité bientôt disponibles.':remaining===0?'Tous vos crédits ont été utilisés.':'Chaque crédit offre 72 heures de visibilité.';panel.append(note);
+ }catch(e){if(valid())panel.textContent='Crédits indisponibles. Revenez dans cette rubrique pour réessayer.';}
+}
+
 async function refreshPremium(){
  if(!currentUser||!db)return;
  const uid=currentUser.id;
@@ -2500,7 +2532,7 @@ async function showBoostOptions(id,title){
  if(!accepted||!valid())return;
  info.textContent='Activation en cours…';
  const a=await db.rpc('activate_subscription_boost',{p_listing_id:id});if(a.error)throw a.error;
- if(currentUser?.id!==uid)return;if(d.open)d.close();toast('Mise en avant activée pour 72 heures.');await loadListings();if(currentUser?.id===uid&&accountPage==='listings')loadOwnListings();
+ if(currentUser?.id!==uid)return;if(d.open)d.close();toast('Mise en avant activée pour 72 heures.');await loadListings();if(currentUser?.id===uid&&accountPage==='listings')loadOwnListings();if(currentUser?.id===uid)loadCreditPanel($("homeCreditPanel"));
  }catch(e){if(valid())info.textContent=errorText(e);}
  finally{boostBusy=false;if(valid())btn.disabled=false;}
  };

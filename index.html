@@ -544,7 +544,7 @@ dialog::backdrop{background:#0008}
 #matchBadge{position:absolute;top:-5px;right:-5px;background:#dc2626;color:white;border:2px solid white;border-radius:20px;min-width:19px;font-size:10px;font-weight:bold;padding:2px;z-index:2}.match-card{border:1px solid #eee;border-radius:16px;padding:14px;margin:12px 0;background:#fffaf6;overflow-wrap:anywhere}.match-card h3{margin:0 0 8px}.match-card p{margin:7px 0}.match-score{color:#b74b00;font-weight:bold}.match-new{border-left:4px solid var(--orange)}
 #geoBar{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0;padding:12px;border:1px solid #f3d4bd;border-radius:13px;background:#fff8f2;text-align:left;color:#252525;cursor:pointer}#geoBar .icon{color:#f36b08;flex-shrink:0}#geoBar span{flex:1}#geoBar small{display:block;color:#666;margin-top:4px}#geoDialog select{width:100%}#geoDialog .field{margin:12px 0}
 #actionConfirm{width:min(90vw,420px);border:0;border-radius:26px;padding:24px;color:#252525;box-shadow:0 20px 70px #0004;text-align:center}#actionConfirm::backdrop{background:#21170f99}#actionConfirm h2{font-size:23px;margin:12px 0}#actionConfirm p{line-height:1.5;margin:12px 0}#actionConfirm .confirm-icon{margin:auto;width:64px;height:64px;border-radius:50%;background:#fff0df;color:#f36b08;display:grid;place-items:center}#actionConfirm .confirm-icon svg{width:32px;height:32px}#actionConfirm .confirm-info{background:#fff3e7;border-radius:16px;padding:15px;color:#a94300;font-weight:700;white-space:pre-line}#actionConfirm [hidden]{display:none!important}#actionConfirm .neg-primary{background:linear-gradient(100deg,#ff8500,#ef6000)}#actionConfirm .neg-danger{background:#b42318;color:white}
-</style>
+#geoDialog{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:0 20px 24px;box-sizing:border-box}#geoDialog input[type=range]{width:100%;accent-color:#f36b08;padding:0}#geoDialog input[type=checkbox]{width:auto;accent-color:#f36b08}#geoResults button{display:flex;align-items:center;gap:12px;width:100%;background:white;border:0;border-bottom:1px solid #eee;text-align:left;padding:14px 4px;color:#252525;font-size:15px;cursor:pointer}#geoResults button .icon{color:#f36b08}#geoResults{max-height:32dvh;overflow:auto}.geo-selected{background:#fff3e7;padding:12px;border-radius:12px;color:#a84800}.geo-value{font-size:26px;font-weight:bold;color:#f36b08;text-align:center;margin:12px}.geo-limits{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:16px}#geoNationalRow:not([hidden]){display:flex;gap:8px;align-items:center;margin:14px 0}</style>
 </head>
 <body>
 
@@ -695,7 +695,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.2.2 — Plateforme de test.</p>
+<p class="notice">Version V4.2.3 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -801,7 +801,7 @@ Pays
 
 </dialog>
 
-<dialog id="geoDialog"><div class="dialog-header"><h2>Ma commune de référence</h2><button class="close" onclick="$('geoDialog').close()" aria-label="Fermer">×</button></div><p id="geoCurrent"></p><p class="small">Distances à vol d’oiseau depuis le centre des communes. Changement tous les 30 jours pour Standard et Premium Particulier.</p><form id="geoLookup"><label class="field">Code postal<input id="geoPostal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label><button class="primary" type="submit">Trouver ma commune</button></form><form id="geoSaveForm" hidden><label class="field">Commune<select id="geoChoice" required></select></label><button class="primary" id="geoSave" type="submit">Enregistrer ma commune</button></form><p id="geoFeedback" role="status"></p></dialog>
+<dialog id="geoDialog"><div class="dialog-header"><h2>Localisation</h2><button class="close" onclick="if(!geoBusy)$('geoDialog').close()" aria-label="Fermer">×</button></div><p id="geoCurrent" class="small"></p><label class="field">Ville ou code postal<input id="geoPostal" autocomplete="off" maxlength="100" placeholder="Ex. Saint-Girons ou 09200"></label><div id="geoResults" aria-label="Communes suggérées"></div><p id="geoSelected" class="geo-selected"></p><form id="geoSaveForm"><h3>Rayon de recherche</h3><div id="geoValue" class="geo-value"></div><input id="geoSlider" type="range" min="1" max="10" value="10" aria-label="Rayon en kilomètres"><div class="geo-limits"><span>1 km</span><span id="geoMax">10 km</span></div><label id="geoNationalRow" hidden><input type="checkbox" id="geoNational"> France entière</label><p class="small">Distances à vol d’oiseau. Changement de commune tous les 30 jours pour Standard et Premium Particulier.</p><button class="primary" id="geoSave" type="submit">Valider ma localisation</button></form><p id="geoFeedback" role="status"></p></dialog>
 <dialog id="needDialog"><div class="dialog-header"><h2 id="needHeading">Je recherche un matériau</h2><button class="close" onclick="closeNeedForm()" aria-label="Fermer">×</button></div><form id="needForm">
 <label class="field">Que recherchez-vous ?<input id="needTitle" required minlength="3" maxlength="120"></label>
 <label class="field">Catégorie<select id="needCategory"></select></label>
@@ -994,6 +994,7 @@ const BUCKET="listing-photos";
 
 const $=id=>document.getElementById(id);
 
+let geoEffective=null,geoPicked=null,geoTimer=null;
 let geoRef=null,geoDistances=new Map(),geoPlan=null,geoEpoch=0,geoBusy=false,geoLookupSeq=0;
 let db=null;
 let currentUser=null;
@@ -1165,7 +1166,7 @@ function render(){
  .filter(x=>
  (myOnly?x.user_id===currentUser?.id:!currentUser||["active","reserved"].includes(x.status))&&
  (!favoritesOnly||favoriteIds.has(x.id))&&
- (myOnly||favoritesOnly||!currentUser||geoDistances.has(x.id)||x.status==="reserved"||x.user_id===currentUser.id)&&
+ (myOnly||favoritesOnly||!currentUser||geoDistances.has(x.id))&&
  (!selected||x.category===selected)&&
  normalize(`${x.title} ${x.city} ${x.category} ${x.description||""}`).includes(q)
  );
@@ -2424,13 +2425,13 @@ renderPreviews();
 render();
 $("needCategory").innerHTML=$("listingCategory").innerHTML;
 $("needUnit").innerHTML=$("listingUnit").innerHTML;
-function resetGeo(){geoEpoch++;geoRef=null;geoPlan=null;geoDistances=new Map();geoBusy=false;geoLookupSeq++;if($('geoDialog').open)$('geoDialog').close();$('geoSave').disabled=false;$('geoSaveForm').hidden=true;$('geoPostal').value='';$('geoFeedback').textContent='';$('geoLabel').textContent='Choisir ma commune';$('geoRadius').textContent='Recherche de proximité';}
+function resetGeo(){geoEpoch++;geoRef=null;geoPlan=null;geoDistances=new Map();geoBusy=false;geoLookupSeq++;if($('geoDialog').open)$('geoDialog').close();$('geoSave').disabled=false;geoPicked=null;clearTimeout(geoTimer);$('geoResults').replaceChildren();$('geoPostal').value='';$('geoFeedback').textContent='';$('geoLabel').textContent='Choisir ma commune';$('geoRadius').textContent='Recherche de proximité';}
 async function refreshGeo(uid,request){
  const valid=()=>currentUser?.id===uid&&request===listingRequest;
- const [p,r]=await Promise.all([db.from('profiles').select('reference_commune_id,reference_commune_changed_at').eq('user_id',uid).maybeSingle(),db.rpc('my_search_radius')]);
- if(!valid())return;if(p.error)throw p.error;if(r.error)throw r.error;
- geoPlan=r.data;geoRef=null;geoDistances=new Map();
- $('geoRadius').textContent=r.data===null?'France entière':'Rayon : '+r.data+' km';
+ const [p,r,e]=await Promise.all([db.from('profiles').select('reference_commune_id,reference_commune_changed_at').eq('user_id',uid).maybeSingle(),db.rpc('my_search_radius'),db.rpc('my_effective_radius')]);
+ if(!valid())return;if(p.error)throw p.error;if(r.error)throw r.error;if(e.error)throw e.error;
+ geoEffective=e.data;geoPlan=r.data;geoRef=null;geoDistances=new Map();
+ $('geoRadius').textContent=geoEffective===null?'France entière':'Rayon : '+geoEffective+' km';
  $('geoLabel').textContent='Choisir ma commune';
  if(!p.data?.reference_commune_id)return;
  const c=await db.from('geo_communes').select('id,city,postal_code').eq('id',p.data.reference_commune_id).single();
@@ -2440,9 +2441,11 @@ async function refreshGeo(uid,request){
  if(!valid())return;if(d.error)throw d.error;
  geoDistances=new Map((d.data||[]).filter(x=>x.distance_km!=null).map(x=>[x.listing_id,Number(x.distance_km)]));
 }
-async function openGeo(){if(!currentUser){await openAccount();message('Connectez-vous pour choisir votre commune.');return;}if(!currentProfile){await loadProfile();if(!currentProfile){await openAccount();accountSection('info');return;}}if($('geoDialog').open)return;$('geoCurrent').textContent=geoRef?'Commune actuelle : '+geoRef.city+' ('+geoRef.postal_code+')':'Aucune commune enregistrée.';$('geoPostal').value=geoRef?.postal_code||'';$('geoSaveForm').hidden=true;$('geoFeedback').textContent='';$('geoDialog').showModal();}
-$('geoLookup').addEventListener('submit',async e=>{e.preventDefault();const uid=currentUser?.id,epoch=geoEpoch,seq=++geoLookupSeq;if(!uid)return;$('geoSaveForm').hidden=true;$('geoFeedback').textContent='Recherche…';try{const r=await db.rpc('search_communes',{p_postal_code:$('geoPostal').value.trim()});if(uid!==currentUser?.id||epoch!==geoEpoch||seq!==geoLookupSeq)return;if(r.error)throw r.error;$('geoChoice').replaceChildren();for(const c of r.data||[]){const o=document.createElement('option');o.value=c.commune_id;o.textContent=c.city+' ('+c.postal_code+')';$('geoChoice').append(o);}$('geoSaveForm').hidden=!r.data?.length;$('geoFeedback').textContent=r.data?.length?'Sélectionnez votre commune.':'Aucune commune trouvée.';}catch(e){if(epoch===geoEpoch&&seq===geoLookupSeq)$('geoFeedback').textContent=errorText(e);}});
-$('geoSaveForm').addEventListener('submit',async e=>{e.preventDefault();if(geoBusy||!currentUser)return;const uid=currentUser.id,epoch=geoEpoch,id=Number($('geoChoice').value);if(!Number.isSafeInteger(id)||id<=0)return;if(!await actionConfirm({title:'Confirmer ma localisation',description:geoPlan===null?'Vous pouvez modifier votre commune sans délai avec la formule professionnelle.':'Pour les formules Standard et Premium Particulier, le changement de commune est autorisé tous les 30 jours.',info:$('geoChoice').selectedOptions[0].textContent+'\n'+$('geoRadius').textContent,label:'Confirmer ma commune',location:true})||epoch!==geoEpoch||uid!==currentUser?.id||geoBusy||!$('geoDialog').open)return;geoBusy=true;$('geoSave').disabled=true;try{const r=await db.rpc('set_reference_commune',{p_commune_id:id});if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(r.error)throw r.error;$('geoDialog').close();await loadListings();refreshMatchBadge();toast('Commune enregistrée.');}catch(e){if(epoch===geoEpoch)$('geoFeedback').textContent=errorText(e);}finally{if(epoch===geoEpoch){geoBusy=false;$('geoSave').disabled=false;}}});
+function updateGeoSlider(){const national=geoPlan===null&&$('geoNational').checked;$('geoSlider').disabled=national;$('geoValue').textContent=national?'France entière':$('geoSlider').value+' km';}
+async function openGeo(){if(!currentUser){await openAccount();message('Connectez-vous pour choisir votre commune.');return;}if(!currentProfile){await loadProfile();if(!currentProfile){await openAccount();accountSection('info');return;}}if($('geoDialog').open)return;geoPicked=geoRef;$('geoCurrent').textContent=geoRef?'Commune actuelle : '+geoRef.city+' ('+geoRef.postal_code+')':'Aucune commune enregistrée.';$('geoPostal').value='';$('geoResults').replaceChildren();$('geoSelected').textContent=geoPicked?geoPicked.city+' ('+geoPicked.postal_code+')':'Choisissez une commune';$('geoSlider').max=geoPlan===null?500:geoPlan;$('geoSlider').value=geoEffective??(geoPlan??500);$('geoMax').textContent=$('geoSlider').max+' km';$('geoNationalRow').hidden=geoPlan!==null;$('geoNational').checked=geoPlan===null&&geoEffective===null;updateGeoSlider();$('geoFeedback').textContent='';$('geoDialog').showModal();}
+$('geoSlider').addEventListener('input',updateGeoSlider);$('geoNational').addEventListener('change',updateGeoSlider);
+$('geoPostal').addEventListener('input',()=>{clearTimeout(geoTimer);const q=$('geoPostal').value.trim(),seq=++geoLookupSeq,uid=currentUser?.id,epoch=geoEpoch;$('geoResults').replaceChildren();$('geoFeedback').textContent='';if(q.length<2||!uid)return;geoTimer=setTimeout(async()=>{try{const r=await db.rpc('autocomplete_communes',{p_query:q});if(uid!==currentUser?.id||epoch!==geoEpoch||seq!==geoLookupSeq||!$('geoDialog').open)return;if(r.error)throw r.error;for(const c of r.data||[]){const btn=document.createElement('button');btn.type='button';btn.innerHTML=icon('pin');const label=document.createElement('span');label.textContent=c.city+' ('+c.postal_code+')';btn.append(label);btn.onclick=()=>{geoPicked={id:c.commune_id,city:c.city,postal_code:c.postal_code};$('geoSelected').textContent=label.textContent;$('geoPostal').value=label.textContent;$('geoResults').replaceChildren();geoLookupSeq++;};$('geoResults').append(btn);}$('geoFeedback').textContent=r.data?.length?'':'Aucune commune trouvée.';}catch(e){if(epoch===geoEpoch&&seq===geoLookupSeq)$('geoFeedback').textContent=errorText(e);}},300);});
+$('geoSaveForm').addEventListener('submit',async e=>{e.preventDefault();if(geoBusy||!currentUser)return;const uid=currentUser.id,epoch=geoEpoch,id=Number(geoPicked?.id),radius=geoPlan===null&&$('geoNational').checked?null:Number($('geoSlider').value);if(!Number.isSafeInteger(id)||id<=0){$('geoFeedback').textContent='Sélectionnez une commune.';return;}if(id!==Number(geoRef?.id)&&!await actionConfirm({title:'Confirmer ma localisation',description:geoPlan===null?'Changement sans délai.':'Changement de commune autorisé tous les 30 jours.',info:geoPicked.city+' ('+geoPicked.postal_code+')\n'+(radius===null?'France entière':radius+' km'),label:'Confirmer ma commune',location:true}))return;if(epoch!==geoEpoch||uid!==currentUser?.id||geoBusy||!$('geoDialog').open)return;geoBusy=true;$('geoSave').disabled=true;try{const r=await db.rpc('set_reference_commune',{p_commune_id:id});if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(r.error)throw r.error;const u=await db.from('profiles').update({preferred_radius_km:radius}).eq('user_id',uid);if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(u.error)throw u.error;$('geoDialog').close();await loadListings();refreshMatchBadge();toast('Localisation enregistrée.');}catch(e){if(epoch===geoEpoch)$('geoFeedback').textContent=errorText(e);}finally{if(epoch===geoEpoch){geoBusy=false;$('geoSave').disabled=false;}}});
 initialize();
 
 </script>

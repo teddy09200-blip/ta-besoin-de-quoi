@@ -546,7 +546,7 @@ dialog::backdrop{background:#0008}
 #actionConfirm{width:min(90vw,420px);border:0;border-radius:26px;padding:24px;color:#252525;box-shadow:0 20px 70px #0004;text-align:center}#actionConfirm::backdrop{background:#21170f99}#actionConfirm h2{font-size:23px;margin:12px 0}#actionConfirm p{line-height:1.5;margin:12px 0}#actionConfirm .confirm-icon{margin:auto;width:64px;height:64px;border-radius:50%;background:#fff0df;color:#f36b08;display:grid;place-items:center}#actionConfirm .confirm-icon svg{width:32px;height:32px}#actionConfirm .confirm-info{background:#fff3e7;border-radius:16px;padding:15px;color:#a94300;font-weight:700;white-space:pre-line}#actionConfirm [hidden]{display:none!important}#actionConfirm .neg-primary{background:linear-gradient(100deg,#ff8500,#ef6000)}#actionConfirm .neg-danger{background:#b42318;color:white}
 #geoDialog{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:0 20px 24px;box-sizing:border-box}#geoDialog input[type=range]{width:100%;accent-color:#f36b08;padding:0}#geoDialog input[type=checkbox]{width:auto;accent-color:#f36b08}#geoResults button{display:flex;align-items:center;gap:12px;width:100%;background:white;border:0;border-bottom:1px solid #eee;text-align:left;padding:14px 4px;color:#252525;font-size:15px;cursor:pointer}#geoResults button .icon{color:#f36b08}#geoResults{max-height:32dvh;overflow:auto}.geo-selected{background:#fff3e7;padding:12px;border-radius:12px;color:#a84800}.geo-value{font-size:26px;font-weight:bold;color:#f36b08;text-align:center;margin:12px}.geo-limits{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:16px}#geoNationalRow:not([hidden]){display:flex;gap:8px;align-items:center;margin:14px 0}
 .own-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.own-filters .need{width:auto;margin:0;padding:8px 12px}.own-filters button[aria-pressed="true"]{background:#f36b08;color:white}.own-card{border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0}.own-head{display:flex;gap:12px;align-items:center}.own-head img{width:96px;height:76px;object-fit:cover;border-radius:9px}.own-head p{margin:5px 0}.own-head div{min-width:0;overflow-wrap:anywhere}
-#withdrawDialog [hidden]{display:none!important} #withdrawDialog select,#withdrawDialog input,#withdrawDialog textarea{width:100%;margin:8px 0 14px;box-sizing:border-box} </style>
+#withdrawDialog [hidden]{display:none!important} #withdrawDialog select,#withdrawDialog input,#withdrawDialog textarea{width:100%;margin:8px 0 14px;box-sizing:border-box} .publication-geo-results{max-height:30dvh;overflow:auto}.publication-geo-results button{display:block;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #eee;padding:14px 8px;color:#a84800;font-size:15px;cursor:pointer}</style>
 </head>
 <body>
 
@@ -697,7 +697,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.2.5 — Plateforme de test.</p>
+<p class="notice">Version V4.2.6 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -811,9 +811,9 @@ Pays
 <label class="field">Quantité<input id="needQuantity" type="number" min="0.01" max="9999999999.99" step="0.01" required value="1"></label>
 <label class="field">Unité<select id="needUnit"></select></label>
 <label class="field">Budget total maximum (€), facultatif<input id="needBudget" type="number" min="0" max="9999999999.99" step="0.01"></label>
-<label class="field">Ville<input id="needCity" required minlength="2" maxlength="100"></label>
-<label class="field">Code postal<input id="needPostal" required minlength="2" maxlength="15"></label>
-<label class="field">Pays<input id="needCountry" required minlength="2" maxlength="100" value="France"></label>
+<label class="field">Ville ou code postal<input id="needGeoQuery" autocomplete="off" maxlength="100" placeholder="Ex. Saint-Girons ou 09200"></label><div class="publication-geo-results" id="needGeoResults"></div><p class="geo-selected" id="needGeoStatus" role="status">Sélectionnez une commune.</p><input type="hidden" id="needCity">
+<input type="hidden" id="needPostal">
+<input type="hidden" id="needCountry" value="France">
 <label class="field">Date limite (facultative)<input id="needBefore" type="date"></label>
 <p class="small">Test uniquement. Ne publiez aucune donnée personnelle. La distance en kilomètres n’est pas encore filtrée.</p><button class="primary" id="needSubmit">Publier ma recherche</button><p class="feedback" id="needFeedback" role="status"></p></form></dialog>
 <dialog id="matchDialog"><div class="dialog-header"><h2 id="matchHeading">Correspondances</h2><button class="close" onclick="$('matchDialog').close()" aria-label="Fermer">×</button></div><div id="matchContent"></div></dialog>
@@ -925,20 +925,11 @@ Unité
 </select>
 </label>
 
-<label class="field">
-Ville
-<input id="listingCity" required minlength="2" maxlength="100">
-</label>
+<label class="field">Ville ou code postal<input id="listingGeoQuery" autocomplete="off" maxlength="100" placeholder="Ex. Saint-Girons ou 09200"></label><div class="publication-geo-results" id="listingGeoResults"></div><p class="geo-selected" id="listingGeoStatus" role="status">Sélectionnez une commune.</p><input type="hidden" id="listingCity">
 
-<label class="field">
-Code postal
-<input id="listingPostal" required minlength="2" maxlength="15" inputmode="numeric">
-</label>
+<input type="hidden" id="listingPostal">
 
-<label class="field">
-Pays
-<input id="listingCountry" required minlength="2" maxlength="100" value="France">
-</label>
+<input type="hidden" id="listingCountry" value="France">
 
 <p class="small">
 Publication de test uniquement.
@@ -2015,7 +2006,7 @@ async function openPublish(id=null){
  renderPreviews();
  publishMessage("");
 
- $("publishDialog").showModal();
+ preparePublicationGeo("listing");$("publishDialog").showModal();
  $("publishDialog").scrollTop=0;
 }
 
@@ -2075,6 +2066,7 @@ $("publishForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
  if(!db||!currentUser||saving||processing)return;
+ if(!publicationGeoValid("listing")){publishMessage("Sélectionnez une commune dans les suggestions.","error");return;}
 
  saving=true;
 
@@ -2445,8 +2437,8 @@ async function refreshMatchBadge(){if(!db||!currentUser||matchCounting)return;co
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMatchBadge();});
 function closeNeedForm(){if(!needBusy)$('needDialog').close();}
 $('needDialog').addEventListener('cancel',e=>{if(needBusy)e.preventDefault();});
-async function openNeedForm(item=null){if(!currentUser){await openAccount();message('Connectez-vous pour publier une recherche.');return;}const uid=currentUser.id,epoch=matchEpoch;if(!await loadProfile()||!matchValid(uid,epoch))return;if(!currentProfile){await openAccount();message('Complétez votre profil.');return;}if(needBusy)return;needEditing=item?.id||null;$('needForm').reset();$('needHeading').textContent=item?'Modifier ma recherche':'Je recherche un matériau';$('needSubmit').textContent=item?'Enregistrer':'Publier ma recherche';$('needFeedback').textContent='';const values={Title:item?.title||'',Category:item?.category||'materiaux',Description:item?.description||'',Quantity:item?.quantity||1,Unit:item?.unit||'lot',Budget:item?.max_budget??'',City:item?.city||currentProfile.city||'',Postal:item?.postal_code||'',Country:item?.country||currentProfile.country||'France',Before:item?.needed_before||''};for(const [k,v] of Object.entries(values))$('need'+k).value=v;if(!$('needDialog').open)$('needDialog').showModal();}
-$('needForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser||needBusy)return;const uid=currentUser.id,epoch=matchEpoch,id=needEditing;needBusy=true;$('needSubmit').disabled=true;$('needFeedback').textContent='Enregistrement…';const row={title:$('needTitle').value.trim(),description:$('needDescription').value.trim(),category:$('needCategory').value,quantity:Number($('needQuantity').value),unit:$('needUnit').value,max_budget:$('needBudget').value===''?null:Number($('needBudget').value),currency:'EUR',city:$('needCity').value.trim(),postal_code:$('needPostal').value.trim(),country:$('needCountry').value.trim(),needed_before:$('needBefore').value||null};try{const result=id?await db.from('needs').update(row).eq('id',id).eq('user_id',uid).select('id').single():await db.from('needs').insert({...row,user_id:uid}).select('id').single();if(result.error)throw result.error;if(!matchValid(uid,epoch))return;$('needDialog').close();await openAccount();if(matchValid(uid,epoch))accountSection('needs');refreshMatchBadge();}catch(e){if(matchValid(uid,epoch))$('needFeedback').textContent=errorText(e);}finally{if(matchEpoch===epoch){needBusy=false;$('needSubmit').disabled=false;}}});
+async function openNeedForm(item=null){if(!currentUser){await openAccount();message('Connectez-vous pour publier une recherche.');return;}const uid=currentUser.id,epoch=matchEpoch;if(!await loadProfile()||!matchValid(uid,epoch))return;if(!currentProfile){await openAccount();message('Complétez votre profil.');return;}if(needBusy)return;needEditing=item?.id||null;$('needForm').reset();$('needHeading').textContent=item?'Modifier ma recherche':'Je recherche un matériau';$('needSubmit').textContent=item?'Enregistrer':'Publier ma recherche';$('needFeedback').textContent='';const values={Title:item?.title||'',Category:item?.category||'materiaux',Description:item?.description||'',Quantity:item?.quantity||1,Unit:item?.unit||'lot',Budget:item?.max_budget??'',City:item?.city||currentProfile.city||'',Postal:item?.postal_code||'',Country:item?.country||currentProfile.country||'France',Before:item?.needed_before||''};for(const [k,v] of Object.entries(values))$('need'+k).value=v;preparePublicationGeo('need');if(!$('needDialog').open)$('needDialog').showModal();}
+$('needForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser||needBusy)return;if(!publicationGeoValid("need")){$("needFeedback").textContent="Sélectionnez une commune dans les suggestions.";return;}const uid=currentUser.id,epoch=matchEpoch,id=needEditing;needBusy=true;$('needSubmit').disabled=true;$('needFeedback').textContent='Enregistrement…';const row={title:$('needTitle').value.trim(),description:$('needDescription').value.trim(),category:$('needCategory').value,quantity:Number($('needQuantity').value),unit:$('needUnit').value,max_budget:$('needBudget').value===''?null:Number($('needBudget').value),currency:'EUR',city:$('needCity').value.trim(),postal_code:$('needPostal').value.trim(),country:$('needCountry').value.trim(),needed_before:$('needBefore').value||null};try{const result=id?await db.from('needs').update(row).eq('id',id).eq('user_id',uid).select('id').single():await db.from('needs').insert({...row,user_id:uid}).select('id').single();if(result.error)throw result.error;if(!matchValid(uid,epoch))return;$('needDialog').close();await openAccount();if(matchValid(uid,epoch))accountSection('needs');refreshMatchBadge();}catch(e){if(matchValid(uid,epoch))$('needFeedback').textContent=errorText(e);}finally{if(matchEpoch===epoch){needBusy=false;$('needSubmit').disabled=false;}}});
 function matchButton(parent,label,fn,cls='need'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=fn;parent.append(b);return b;}
 function matchCard(parent,title,body){const c=document.createElement('article');c.className='match-card';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=body;c.append(h,p);parent.append(c);return c;}
 function needSummary(n){return `${n.quantity} ${n.unit} · ${n.max_budget===null?'Budget libre':formatPrice(n.max_budget)} · ${n.city} (${n.postal_code})`;}
@@ -2485,6 +2477,15 @@ $('geoPostal').addEventListener('input',()=>{clearTimeout(geoTimer);const q=$('g
 $('geoSaveForm').addEventListener('submit',async e=>{e.preventDefault();if(geoBusy||!currentUser)return;const uid=currentUser.id,epoch=geoEpoch,id=Number(geoPicked?.id),radius=geoPlan===null&&$('geoNational').checked?null:Number($('geoSlider').value);if(!Number.isSafeInteger(id)||id<=0){$('geoFeedback').textContent='Sélectionnez une commune.';return;}if(id!==Number(geoRef?.id)&&!await actionConfirm({title:'Confirmer ma localisation',description:geoPlan===null?'Changement sans délai.':'Changement de commune autorisé tous les 30 jours.',info:geoPicked.city+' ('+geoPicked.postal_code+')\n'+(radius===null?'France entière':radius+' km'),label:'Confirmer ma commune',location:true}))return;if(epoch!==geoEpoch||uid!==currentUser?.id||geoBusy||!$('geoDialog').open)return;geoBusy=true;$('geoSave').disabled=true;try{const r=await db.rpc('set_reference_commune',{p_commune_id:id});if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(r.error)throw r.error;const u=await db.from('profiles').update({preferred_radius_km:radius}).eq('user_id',uid);if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(u.error)throw u.error;$('geoDialog').close();await loadListings();refreshMatchBadge();toast('Localisation enregistrée.');}catch(e){if(epoch===geoEpoch)$('geoFeedback').textContent=errorText(e);}finally{if(epoch===geoEpoch){geoBusy=false;$('geoSave').disabled=false;}}});
 initialize();
 
+
+const publicationGeoStates = {};
+function publicationGeoValid(p){const a=publicationGeoStates[p];return !!(a?.picked && a.uid===currentUser?.id && $(p+'City').value===a.picked.city && $(p+'Postal').value===a.picked.postal_code);}
+function preparePublicationGeo(p){const a=publicationGeoStates[p];clearTimeout(a.timer);a.seq++;a.picked=null;a.uid=currentUser?.id;const city=$(p+'City').value,postal=$(p+'Postal').value;$(p+'GeoQuery').value=postal||city;$(p+'City').value='';$(p+'Postal').value='';$(p+'Country').value='France';$(p+'GeoResults').replaceChildren();$(p+'GeoStatus').textContent='Sélectionnez une commune dans les suggestions.';if(postal||city)$(p+'GeoQuery').dispatchEvent(new Event('input'));}
+for(const [p,dialog] of [['listing','publishDialog'],['need','needDialog']]){
+ const a=publicationGeoStates[p]={seq:0,timer:null,picked:null,uid:null};
+ $(p+'GeoQuery').addEventListener('input',()=>{clearTimeout(a.timer);const seq=++a.seq,uid=currentUser?.id,q=$(p+'GeoQuery').value.trim();a.picked=null;a.uid=uid;$(p+'City').value='';$(p+'Postal').value='';$(p+'GeoResults').replaceChildren();$(p+'GeoStatus').textContent='Sélectionnez une commune dans les suggestions.';if(q.length<2||!uid)return;a.timer=setTimeout(async()=>{try{const r=await db.rpc('autocomplete_communes',{p_query:q});if(seq!==a.seq||uid!==currentUser?.id||!$(dialog).open)return;if(r.error)throw r.error;for(const c of r.data||[]){const b=document.createElement('button');b.type='button';b.textContent=c.city+' ('+c.postal_code+')';b.onclick=()=>{if(seq!==a.seq||uid!==currentUser?.id)return;a.seq++;a.picked=c;$(p+'City').value=c.city;$(p+'Postal').value=c.postal_code;$(p+'Country').value='France';$(p+'GeoQuery').value=b.textContent;$(p+'GeoStatus').textContent='✓ Commune sélectionnée : '+b.textContent;$(p+'GeoResults').replaceChildren();};$(p+'GeoResults').append(b);}if(!r.data?.length)$(p+'GeoStatus').textContent='Aucune commune trouvée.';}catch(e){if(seq===a.seq&&uid===currentUser?.id)$(p+'GeoStatus').textContent='Recherche indisponible. Réessayez.';}},300);});
+ $(dialog).addEventListener('close',()=>{clearTimeout(a.timer);a.seq++;a.picked=null;});
+}
 </script>
 
 </body>

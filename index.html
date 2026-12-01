@@ -544,7 +544,9 @@ dialog::backdrop{background:#0008}
 #matchBadge{position:absolute;top:-5px;right:-5px;background:#dc2626;color:white;border:2px solid white;border-radius:20px;min-width:19px;font-size:10px;font-weight:bold;padding:2px;z-index:2}.match-card{border:1px solid #eee;border-radius:16px;padding:14px;margin:12px 0;background:#fffaf6;overflow-wrap:anywhere}.match-card h3{margin:0 0 8px}.match-card p{margin:7px 0}.match-score{color:#b74b00;font-weight:bold}.match-new{border-left:4px solid var(--orange)}
 #geoBar{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0;padding:12px;border:1px solid #f3d4bd;border-radius:13px;background:#fff8f2;text-align:left;color:#252525;cursor:pointer}#geoBar .icon{color:#f36b08;flex-shrink:0}#geoBar span{flex:1}#geoBar small{display:block;color:#666;margin-top:4px}#geoDialog select{width:100%}#geoDialog .field{margin:12px 0}
 #actionConfirm{width:min(90vw,420px);border:0;border-radius:26px;padding:24px;color:#252525;box-shadow:0 20px 70px #0004;text-align:center}#actionConfirm::backdrop{background:#21170f99}#actionConfirm h2{font-size:23px;margin:12px 0}#actionConfirm p{line-height:1.5;margin:12px 0}#actionConfirm .confirm-icon{margin:auto;width:64px;height:64px;border-radius:50%;background:#fff0df;color:#f36b08;display:grid;place-items:center}#actionConfirm .confirm-icon svg{width:32px;height:32px}#actionConfirm .confirm-info{background:#fff3e7;border-radius:16px;padding:15px;color:#a94300;font-weight:700;white-space:pre-line}#actionConfirm [hidden]{display:none!important}#actionConfirm .neg-primary{background:linear-gradient(100deg,#ff8500,#ef6000)}#actionConfirm .neg-danger{background:#b42318;color:white}
-#geoDialog{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:0 20px 24px;box-sizing:border-box}#geoDialog input[type=range]{width:100%;accent-color:#f36b08;padding:0}#geoDialog input[type=checkbox]{width:auto;accent-color:#f36b08}#geoResults button{display:flex;align-items:center;gap:12px;width:100%;background:white;border:0;border-bottom:1px solid #eee;text-align:left;padding:14px 4px;color:#252525;font-size:15px;cursor:pointer}#geoResults button .icon{color:#f36b08}#geoResults{max-height:32dvh;overflow:auto}.geo-selected{background:#fff3e7;padding:12px;border-radius:12px;color:#a84800}.geo-value{font-size:26px;font-weight:bold;color:#f36b08;text-align:center;margin:12px}.geo-limits{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:16px}#geoNationalRow:not([hidden]){display:flex;gap:8px;align-items:center;margin:14px 0}</style>
+#geoDialog{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:0 20px 24px;box-sizing:border-box}#geoDialog input[type=range]{width:100%;accent-color:#f36b08;padding:0}#geoDialog input[type=checkbox]{width:auto;accent-color:#f36b08}#geoResults button{display:flex;align-items:center;gap:12px;width:100%;background:white;border:0;border-bottom:1px solid #eee;text-align:left;padding:14px 4px;color:#252525;font-size:15px;cursor:pointer}#geoResults button .icon{color:#f36b08}#geoResults{max-height:32dvh;overflow:auto}.geo-selected{background:#fff3e7;padding:12px;border-radius:12px;color:#a84800}.geo-value{font-size:26px;font-weight:bold;color:#f36b08;text-align:center;margin:12px}.geo-limits{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:16px}#geoNationalRow:not([hidden]){display:flex;gap:8px;align-items:center;margin:14px 0}
+.own-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.own-filters .need{width:auto;margin:0;padding:8px 12px}.own-filters button[aria-pressed="true"]{background:#f36b08;color:white}.own-card{border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0}.own-head{display:flex;gap:12px;align-items:center}.own-head img{width:96px;height:76px;object-fit:cover;border-radius:9px}.own-head p{margin:5px 0}.own-head div{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -695,7 +697,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.2.3 — Plateforme de test.</p>
+<p class="notice">Version V4.2.4 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -1416,12 +1418,13 @@ let accountPage="home";
 function accountSection(page){
  accountPage=page;
  $("accountDynamic").replaceChildren();
- const titles={home:"Mon compte",info:"Mes informations personnelles",cert:"Ma certification",plan:"Mon abonnement",needs:"Mes recherches",notifications:"Mes notifications",security:"Sécurité et confidentialité",support:"Service client",terms:"Conditions générales"};
+ const titles={home:"Mon compte",listings:"Mes annonces",info:"Mes informations personnelles",cert:"Ma certification",plan:"Mon abonnement",needs:"Mes recherches",notifications:"Mes notifications",security:"Sécurité et confidentialité",support:"Service client",terms:"Conditions générales"};
  $("accountTitle").textContent=titles[page];$("accountBack").hidden=page==="home";
  $("accountHome").hidden=page!=="home";$("accountInfo").hidden=page!=="info";$("accountOther").hidden=page==="home"||page==="info";
  $("accountOffers").hidden=page!=="plan"&&page!=="cert";
  const notes={cert:"La certification sera disponible après vérification de votre identité ou entreprise et activation de votre abonnement. Les demandes ne sont pas encore ouvertes.",plan:$("premiumAccountStatus").textContent+". Les paiements et avantages Premium sont en préparation.",needs:"La publication des besoins est à venir.",notifications:"Le compteur de messages non lus est actif. Les autres réglages de notifications sont à venir.",security:"Vos conversations sont réservées à leurs participants. Les réglages supplémentaires de sécurité sont à venir.",support:"Le service client standard et VIP est en préparation.",terms:"Les conditions générales seront disponibles avant le lancement public."};
  $("accountSectionText").textContent=notes[page]||"";$("accountDialog").scrollTop=0;message("");
+ if(page==="listings"&&currentUser){loadOwnListings();}
  if(page==="needs"&&currentUser){$("accountSectionText").textContent="";loadMyNeeds();}
  if(page==="notifications"&&currentUser){$("accountSectionText").textContent="";loadMatchNotifications($("accountDynamic"));}
  if(page==="cert"&&currentUser){const uid=currentUser.id;getBadge(uid).then(b=>{if(currentUser?.id===uid&&accountPage==="cert")$("accountSectionText").textContent=b?"Certification active : "+(b==="blue"?"particulier":"professionnel"):notes.cert;});}
@@ -1703,16 +1706,41 @@ async function logout(){
  }
 }
 
-function showMyListings(){
- closeAccount();
- resetSearch();
- myOnly=true;
- render();
-
- $("listings").scrollIntoView({
- behavior:"smooth",
- block:"center"
- });
+function showMyListings(){ownFilter="all";ownPage=0;accountSection("listings");}
+let ownFilter="all", ownPage=0, ownRequest=0;
+async function loadOwnListings(){
+ const uid=currentUser?.id, req=++ownRequest, root=$("accountDynamic");
+ if(!uid)return;
+ root.replaceChildren();
+ const valid=()=>currentUser?.id===uid&&accountPage==="listings"&&req===ownRequest&&$("accountDialog").open;
+ matchButton(root,"+ Publier une annonce",()=>{closeAccount();openPublish();},"primary");
+ const filters=document.createElement("div");filters.className="own-filters";root.append(filters);
+ const states={all:"Toutes",active:"Actives",reserved:"Réservées",sold:"Vendues",archived:"Archivées",draft:"Brouillons"};
+ for(const [key,label] of Object.entries(states)){
+ const btn=matchButton(filters,label,()=>{ownFilter=key;ownPage=0;loadOwnListings();});btn.setAttribute("aria-pressed",String(ownFilter===key));
+ }
+ const content=document.createElement("div");root.append(content);content.textContent="Chargement…";
+ try{
+ let q=db.from("listings").select(matchListingFields).eq("user_id",uid);
+ if(ownFilter!=="all")q=q.eq("status",ownFilter);
+ const {data,error}=await q.order("created_at",{ascending:false}).order("id").range(ownPage*20,ownPage*20+20);
+ if(error)throw error;if(!valid())return;content.replaceChildren();
+ if(!data.length)content.textContent="Aucune annonce dans cette rubrique.";
+ for(const item of data.slice(0,20)){
+ item.photos=(item.listing_photos||[]).sort((a,b)=>a.position-b.position);
+ const card=document.createElement("div");card.className="own-card";content.append(card);
+ const head=document.createElement("div");head.className="own-head";card.append(head);
+ const image=document.createElement("img");image.alt="Photo de l’annonce";image.hidden=true;head.append(image);
+ if(item.photos.length)signedPhoto(item.photos[0]).then(p=>{if(valid()&&p.url){image.src=p.url;image.hidden=false;}}).catch(()=>{});
+ const info=document.createElement("div");head.append(info);
+ const title=document.createElement("strong");title.textContent=item.title;info.append(title);
+ const price=document.createElement("p");price.className="price";price.textContent=formatPrice(item.price);info.append(price);
+ const status=document.createElement("p");status.textContent=({active:"En ligne",reserved:"Réservée",sold:"Vendue",archived:"Archivée",draft:"Brouillon"})[item.status]||item.status;info.append(status);
+ matchButton(card,"Voir et gérer mon annonce",()=>{if(!valid())return;closeAccount();openDetail(item.id,item);});
+ }
+ if(ownPage>0)matchButton(content,"Page précédente",()=>{ownPage--;loadOwnListings();});
+ if(data.length>20)matchButton(content,"Page suivante",()=>{ownPage++;loadOwnListings();});
+ }catch(e){if(valid())content.textContent=errorText(e);}
 }
 
 function clearPhotoForm(){
@@ -1947,9 +1975,11 @@ async function openPublish(id=null){
  $("publishSubmit").textContent="Publier mon annonce";
 
  if(id){
- const item=realItems.find(x=>
- x.id===id&&x.user_id===userId
- );
+ const result=await db.from("listings").select(matchListingFields).eq("id",id).eq("user_id",userId).eq("status","active").maybeSingle();
+ if(currentUser?.id!==userId)return;
+ if(result.error){toast(errorText(result.error),"error");return;}
+ const item=result.data;
+ if(item)item.photos=(item.listing_photos||[]).sort((a,b)=>a.position-b.position);
 
  if(!item)return;
 
@@ -2193,9 +2223,11 @@ $("publishForm").addEventListener("submit",async e=>{
 });
 
 async function deleteListing(id){
- const item=realItems.find(x=>
- x.id===id&&x.user_id===currentUser?.id
- );
+ const uid=currentUser?.id;if(!uid)return;
+ const result=await db.from("listings").select("id").eq("id",id).eq("user_id",uid).maybeSingle();
+ if(currentUser?.id!==uid)return;
+ if(result.error){toast(errorText(result.error),"error");return;}
+ const item=result.data;
 
  if(!item||saving)return;
 

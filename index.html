@@ -542,7 +542,7 @@ dialog::backdrop{background:#0008}
 
 #negDialog [hidden]{display:none!important} #negDialog{width:min(92vw,440px);border:0;border-radius:24px;padding:24px;box-shadow:0 20px 70px #0004;color:#252525} #negDialog::backdrop{background:#18181899} .neg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.neg-head h2{margin:0;font-size:23px}.neg-price{background:#fff2e7;border-radius:16px;padding:16px;margin:12px 0;color:#b74b00;font-weight:700}.neg-input{width:100%;font-size:26px!important;font-weight:700;border:1px solid #e6d9ce;border-radius:14px;padding:14px;box-sizing:border-box}.neg-actions{display:grid;gap:9px;margin-top:18px}.neg-primary,.neg-secondary,.neg-danger{width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}.neg-primary{background:#f36b08;color:white}.neg-secondary{background:#fff;border:1px solid #f36b08;color:#c65300}.neg-danger{background:#fff3f3;color:#b42318}.neg-accept{background:#198754}.neg-note{font-size:13px;color:#666;line-height:1.5}.neg-error{color:#b42318;font-size:13px}.offer-modern{border:1px solid #f1dfd1;background:#fffaf6;border-radius:18px;padding:15px;margin:10px 0}.offer-modern .offer-value{font-size:27px;font-weight:800;color:#e86100;margin:7px 0}.offer-modern .offer-state{font-size:13px;color:#666}.offer-modern .neg-actions{margin-top:12px}.offer-modern.accepted{background:#f1faf4;border-color:#cce8d4}.offer-modern.accepted .offer-value{color:#198754}#chatList button.chat-modern{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid #eee;border-radius:17px;background:#fff;box-shadow:0 3px 12px #00000008;margin-bottom:9px;width:100%}.chat-avatar{flex:0 0 46px;height:46px;border-radius:14px;background:#fff0e2;color:#e86100;display:grid;place-items:center;font-size:23px;font-weight:800}.chat-meta{flex:1;min-width:0}.chat-meta strong,.chat-meta small{display:block;overflow-wrap:anywhere}.chat-meta small{color:#777;font-size:12px;margin-top:5px}.chat-chevron{color:#e86100;font-size:24px}
 #matchBadge{position:absolute;top:-5px;right:-5px;background:#dc2626;color:white;border:2px solid white;border-radius:20px;min-width:19px;font-size:10px;font-weight:bold;padding:2px;z-index:2}.match-card{border:1px solid #eee;border-radius:16px;padding:14px;margin:12px 0;background:#fffaf6;overflow-wrap:anywhere}.match-card h3{margin:0 0 8px}.match-card p{margin:7px 0}.match-score{color:#b74b00;font-weight:bold}.match-new{border-left:4px solid var(--orange)}
-</style>
+#geoBar{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0;padding:12px;border:1px solid #f3d4bd;border-radius:13px;background:#fff8f2;text-align:left;color:#252525;cursor:pointer}#geoBar .icon{color:#f36b08;flex-shrink:0}#geoBar span{flex:1}#geoBar small{display:block;color:#666;margin-top:4px}#geoDialog select{width:100%}#geoDialog .field{margin:12px 0}</style>
 </head>
 <body>
 
@@ -654,6 +654,7 @@ dialog::backdrop{background:#0008}
 </button>
 </div>
 
+<button type="button" id="geoBar" onclick="openGeo()"><svg class="icon"><use href="#pin"/></svg><span><strong id="geoLabel">Choisir ma commune</strong><small id="geoRadius">Recherche de proximité</small></span>›</button>
 <div id="filters" hidden style="padding:12px">
 <label for="sort">Trier par :</label>
 <select id="sort" onchange="render()">
@@ -692,7 +693,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.1 — Plateforme de test.</p>
+<p class="notice">Version V4.2 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -763,7 +764,7 @@ Utilisez uniquement un compte de test.
 
 <div id="memberPanel" hidden>
 
-<div id="accountHome"><div class="account-hero"><div class="account-avatar"><svg><use href="#user"/></svg></div><h3 id="accountName">Mon profil</h3><p id="premiumAccountStatus" role="status">Abonnement : à vérifier</p></div><button class="account-promo" onclick="openPremium()">♛ <span id="premiumPromoTitle">Découvrir les offres Premium</span> <small>Découvrez vos avantages exclusifs ›</small></button><div class="account-group">MON ESPACE PERSONNEL</div><button type="button" class="account-row" onclick="accountSection('info')"><span class="ar-icon" aria-hidden="true">♙</span>Mes informations personnelles<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('cert')"><span class="ar-icon" aria-hidden="true">✓</span>Ma certification<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('plan')"><span class="ar-icon" aria-hidden="true">▤</span>Mon abonnement<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showMyListings()"><span class="ar-icon" aria-hidden="true">▣</span>Mes annonces<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('needs')"><span class="ar-icon" aria-hidden="true">⌕</span>Mes recherches<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showFavorites()"><span class="ar-icon" aria-hidden="true">♡</span>Mes favoris<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="closeAccount();openMessages()"><span class="ar-icon" aria-hidden="true">✉</span>Mes messages<span class="ar-arrow" aria-hidden="true">›</span></button><div class="account-group">PARAMÈTRES ET ASSISTANCE</div><button type="button" class="account-row" onclick="accountSection('notifications')"><span class="ar-icon" aria-hidden="true">♧</span>Mes notifications<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('security')"><span class="ar-icon" aria-hidden="true">⚿</span>Sécurité et confidentialité<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('support')"><span class="ar-icon" aria-hidden="true">☏</span>Service client<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('terms')"><span class="ar-icon" aria-hidden="true">▤</span>Conditions générales<span class="ar-arrow" aria-hidden="true">›</span></button><button class="account-row logout" id="logoutButton" onclick="logout()">Se déconnecter</button></div><section id="accountInfo" hidden><div class="account-info"><strong>Adresse e-mail</strong><p id="memberEmail"></p></div><form id="profileForm">
+<div id="accountHome"><div class="account-hero"><div class="account-avatar"><svg><use href="#user"/></svg></div><h3 id="accountName">Mon profil</h3><p id="premiumAccountStatus" role="status">Abonnement : à vérifier</p></div><button class="account-promo" onclick="openPremium()">♛ <span id="premiumPromoTitle">Découvrir les offres Premium</span> <small>Découvrez vos avantages exclusifs ›</small></button><div class="account-group">MON ESPACE PERSONNEL</div><button type="button" class="account-row" onclick="openGeo()"><span class="ar-icon">⌖</span>Ma commune de référence<span class="ar-arrow">›</span></button><button type="button" class="account-row" onclick="accountSection('info')"><span class="ar-icon" aria-hidden="true">♙</span>Mes informations personnelles<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('cert')"><span class="ar-icon" aria-hidden="true">✓</span>Ma certification<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('plan')"><span class="ar-icon" aria-hidden="true">▤</span>Mon abonnement<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showMyListings()"><span class="ar-icon" aria-hidden="true">▣</span>Mes annonces<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('needs')"><span class="ar-icon" aria-hidden="true">⌕</span>Mes recherches<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="showFavorites()"><span class="ar-icon" aria-hidden="true">♡</span>Mes favoris<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="closeAccount();openMessages()"><span class="ar-icon" aria-hidden="true">✉</span>Mes messages<span class="ar-arrow" aria-hidden="true">›</span></button><div class="account-group">PARAMÈTRES ET ASSISTANCE</div><button type="button" class="account-row" onclick="accountSection('notifications')"><span class="ar-icon" aria-hidden="true">♧</span>Mes notifications<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('security')"><span class="ar-icon" aria-hidden="true">⚿</span>Sécurité et confidentialité<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('support')"><span class="ar-icon" aria-hidden="true">☏</span>Service client<span class="ar-arrow" aria-hidden="true">›</span></button><button type="button" class="account-row" onclick="accountSection('terms')"><span class="ar-icon" aria-hidden="true">▤</span>Conditions générales<span class="ar-arrow" aria-hidden="true">›</span></button><button class="account-row logout" id="logoutButton" onclick="logout()">Se déconnecter</button></div><section id="accountInfo" hidden><div class="account-info"><strong>Adresse e-mail</strong><p id="memberEmail"></p></div><form id="profileForm">
 
 <label class="field">
 Nom ou pseudonyme
@@ -798,6 +799,7 @@ Pays
 
 </dialog>
 
+<dialog id="geoDialog"><div class="dialog-header"><h2>Ma commune de référence</h2><button class="close" onclick="$('geoDialog').close()" aria-label="Fermer">×</button></div><p id="geoCurrent"></p><p class="small">Distances à vol d’oiseau depuis le centre des communes. Changement tous les 30 jours pour Standard et Premium Particulier.</p><form id="geoLookup"><label class="field">Code postal<input id="geoPostal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label><button class="primary" type="submit">Trouver ma commune</button></form><form id="geoSaveForm" hidden><label class="field">Commune<select id="geoChoice" required></select></label><button class="primary" id="geoSave" type="submit">Enregistrer ma commune</button></form><p id="geoFeedback" role="status"></p></dialog>
 <dialog id="needDialog"><div class="dialog-header"><h2 id="needHeading">Je recherche un matériau</h2><button class="close" onclick="closeNeedForm()" aria-label="Fermer">×</button></div><form id="needForm">
 <label class="field">Que recherchez-vous ?<input id="needTitle" required minlength="3" maxlength="120"></label>
 <label class="field">Catégorie<select id="needCategory"></select></label>
@@ -1152,13 +1154,14 @@ function placeholder(){
 }
 
 function render(){
- $("listingsHeading").textContent=favoritesOnly?"Mes favoris":myOnly?"Mes annonces":"Annonces récentes";
+ $("listingsHeading").textContent=favoritesOnly?"Mes favoris":myOnly?"Mes annonces":"Annonces à proximité";
  const q=normalize($("search").value);
 
  let items=(currentUser?realItems:demoItems)
  .filter(x=>
  (myOnly?x.user_id===currentUser?.id:!currentUser||["active","reserved"].includes(x.status))&&
  (!favoritesOnly||favoriteIds.has(x.id))&&
+ (myOnly||favoritesOnly||!currentUser||geoDistances.has(x.id)||x.status==="reserved"||x.user_id===currentUser.id)&&
  (!selected||x.category===selected)&&
  normalize(`${x.title} ${x.city} ${x.category} ${x.description||""}`).includes(q)
  );
@@ -1202,7 +1205,7 @@ function render(){
  <h3>${esc(x.title)} ${badgeMark(x.badge)}</h3>
 
  <div class="location">
- ${icon("pin")} ${esc(x.city)}
+ ${icon("pin")} ${esc(x.city)} ${geoDistances.has(x.id)?" · "+geoDistances.get(x.id).toLocaleString("fr-FR",{maximumFractionDigits:1})+" km":""}
  </div>
 
  <div class="price-row">
@@ -1218,7 +1221,7 @@ function render(){
  </div>
  </article>`;
  }).join(""):
- (favoritesOnly?'<p class="empty">Aucun favori disponible.</p>':'<p class="empty">Aucune annonce correspondante.</p>');
+ (favoritesOnly?'<p class="empty">Aucun favori disponible.</p>':(currentUser&&!geoRef&&!myOnly?'<p class="empty">Choisissez votre commune de référence pour découvrir les annonces proches.</p>':'<p class="empty">Aucune annonce correspondante.</p>'));
 }
 
 async function signedPhoto(photo){
@@ -1255,6 +1258,8 @@ async function loadListings(){
  favoritesError=fav.error?"Favoris indisponibles : "+errorText(fav.error):"";
  favoritesReady=!fav.error;
  if(!fav.error)favoriteIds=new Set((fav.data||[]).map(x=>x.listing_id));
+ await refreshGeo(userId,request);
+ if(request!==listingRequest||currentUser?.id!==userId)return;
  const {data,error}=await db
  .from("listings")
  .select("id,user_id,title,description,category,price,currency,quantity,unit,condition,city,postal_code,country,status,created_at,negotiable,listing_photos(id,storage_path,position)")
@@ -1458,6 +1463,7 @@ function applySession(user){
 
  if(previous!==currentUser?.id){
  currentProfile=null;
+ resetGeo();
  photoLimit=3;
  $("premiumPromoTitle").textContent="Découvrir les offres Premium";
  $("accountName").textContent="Mon profil";
@@ -1658,6 +1664,7 @@ $("profileForm").addEventListener("submit",async e=>{
  currentProfile=profile;
  closeAccount();
  toast("Votre profil a bien été enregistré.");
+ await loadListings();
 
  }catch(error){
  message(errorText(error),"error");
@@ -2408,6 +2415,26 @@ renderPreviews();
 render();
 $("needCategory").innerHTML=$("listingCategory").innerHTML;
 $("needUnit").innerHTML=$("listingUnit").innerHTML;
+let geoRef=null,geoDistances=new Map(),geoPlan=null,geoEpoch=0,geoBusy=false,geoLookupSeq=0;
+function resetGeo(){geoEpoch++;geoRef=null;geoPlan=null;geoDistances=new Map();geoBusy=false;geoLookupSeq++;if($('geoDialog').open)$('geoDialog').close();$('geoSave').disabled=false;$('geoSaveForm').hidden=true;$('geoPostal').value='';$('geoFeedback').textContent='';$('geoLabel').textContent='Choisir ma commune';$('geoRadius').textContent='Recherche de proximité';}
+async function refreshGeo(uid,request){
+ const valid=()=>currentUser?.id===uid&&request===listingRequest;
+ const [p,r]=await Promise.all([db.from('profiles').select('reference_commune_id,reference_commune_changed_at').eq('user_id',uid).maybeSingle(),db.rpc('my_search_radius')]);
+ if(!valid())return;if(p.error)throw p.error;if(r.error)throw r.error;
+ geoPlan=r.data;geoRef=null;geoDistances=new Map();
+ $('geoRadius').textContent=r.data===null?'France entière':'Rayon : '+r.data+' km';
+ $('geoLabel').textContent='Choisir ma commune';
+ if(!p.data?.reference_commune_id)return;
+ const c=await db.from('geo_communes').select('id,city,postal_code').eq('id',p.data.reference_commune_id).single();
+ if(!valid())return;if(c.error)throw c.error;
+ geoRef={...c.data,changed:p.data.reference_commune_changed_at};$('geoLabel').textContent=geoRef.city+' ('+geoRef.postal_code+')';
+ const d=await db.rpc('search_nearby_listings',{p_commune_id:geoRef.id}).range(0,999);
+ if(!valid())return;if(d.error)throw d.error;
+ geoDistances=new Map((d.data||[]).filter(x=>x.distance_km!=null).map(x=>[x.listing_id,Number(x.distance_km)]));
+}
+async function openGeo(){if(!currentUser){await openAccount();message('Connectez-vous pour choisir votre commune.');return;}if(!currentProfile){await loadProfile();if(!currentProfile){await openAccount();accountSection('info');return;}}if($('geoDialog').open)return;$('geoCurrent').textContent=geoRef?'Commune actuelle : '+geoRef.city+' ('+geoRef.postal_code+')':'Aucune commune enregistrée.';$('geoPostal').value=geoRef?.postal_code||'';$('geoSaveForm').hidden=true;$('geoFeedback').textContent='';$('geoDialog').showModal();}
+$('geoLookup').addEventListener('submit',async e=>{e.preventDefault();const uid=currentUser?.id,epoch=geoEpoch,seq=++geoLookupSeq;if(!uid)return;$('geoSaveForm').hidden=true;$('geoFeedback').textContent='Recherche…';try{const r=await db.rpc('search_communes',{p_postal_code:$('geoPostal').value.trim()});if(uid!==currentUser?.id||epoch!==geoEpoch||seq!==geoLookupSeq)return;if(r.error)throw r.error;$('geoChoice').replaceChildren();for(const c of r.data||[]){const o=document.createElement('option');o.value=c.commune_id;o.textContent=c.city+' ('+c.postal_code+')';$('geoChoice').append(o);}$('geoSaveForm').hidden=!r.data?.length;$('geoFeedback').textContent=r.data?.length?'Sélectionnez votre commune.':'Aucune commune trouvée.';}catch(e){if(epoch===geoEpoch&&seq===geoLookupSeq)$('geoFeedback').textContent=errorText(e);}});
+$('geoSaveForm').addEventListener('submit',async e=>{e.preventDefault();if(geoBusy||!currentUser)return;const uid=currentUser.id,epoch=geoEpoch,id=Number($('geoChoice').value);if(!Number.isSafeInteger(id)||id<=0)return;if(!confirm('Enregistrer cette commune de référence ? Pour les formules Standard et Premium Particulier, le prochain changement sera possible après 30 jours.'))return;geoBusy=true;$('geoSave').disabled=true;try{const r=await db.rpc('set_reference_commune',{p_commune_id:id});if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(r.error)throw r.error;$('geoDialog').close();await loadListings();refreshMatchBadge();toast('Commune enregistrée.');}catch(e){if(epoch===geoEpoch)$('geoFeedback').textContent=errorText(e);}finally{if(epoch===geoEpoch){geoBusy=false;$('geoSave').disabled=false;}}});
 initialize();
 
 </script>

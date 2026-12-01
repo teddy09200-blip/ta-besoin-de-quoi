@@ -546,7 +546,7 @@ dialog::backdrop{background:#0008}
 #actionConfirm{width:min(90vw,420px);border:0;border-radius:26px;padding:24px;color:#252525;box-shadow:0 20px 70px #0004;text-align:center}#actionConfirm::backdrop{background:#21170f99}#actionConfirm h2{font-size:23px;margin:12px 0}#actionConfirm p{line-height:1.5;margin:12px 0}#actionConfirm .confirm-icon{margin:auto;width:64px;height:64px;border-radius:50%;background:#fff0df;color:#f36b08;display:grid;place-items:center}#actionConfirm .confirm-icon svg{width:32px;height:32px}#actionConfirm .confirm-info{background:#fff3e7;border-radius:16px;padding:15px;color:#a94300;font-weight:700;white-space:pre-line}#actionConfirm [hidden]{display:none!important}#actionConfirm .neg-primary{background:linear-gradient(100deg,#ff8500,#ef6000)}#actionConfirm .neg-danger{background:#b42318;color:white}
 #geoDialog{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:0 20px 24px;box-sizing:border-box}#geoDialog input[type=range]{width:100%;accent-color:#f36b08;padding:0}#geoDialog input[type=checkbox]{width:auto;accent-color:#f36b08}#geoResults button{display:flex;align-items:center;gap:12px;width:100%;background:white;border:0;border-bottom:1px solid #eee;text-align:left;padding:14px 4px;color:#252525;font-size:15px;cursor:pointer}#geoResults button .icon{color:#f36b08}#geoResults{max-height:32dvh;overflow:auto}.geo-selected{background:#fff3e7;padding:12px;border-radius:12px;color:#a84800}.geo-value{font-size:26px;font-weight:bold;color:#f36b08;text-align:center;margin:12px}.geo-limits{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:16px}#geoNationalRow:not([hidden]){display:flex;gap:8px;align-items:center;margin:14px 0}
 .own-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.own-filters .need{width:auto;margin:0;padding:8px 12px}.own-filters button[aria-pressed="true"]{background:#f36b08;color:white}.own-card{border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0}.own-head{display:flex;gap:12px;align-items:center}.own-head img{width:96px;height:76px;object-fit:cover;border-radius:9px}.own-head p{margin:5px 0}.own-head div{min-width:0;overflow-wrap:anywhere}
-</style>
+#withdrawDialog [hidden]{display:none!important} #withdrawDialog select,#withdrawDialog input,#withdrawDialog textarea{width:100%;margin:8px 0 14px;box-sizing:border-box} </style>
 </head>
 <body>
 
@@ -697,7 +697,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.2.4 — Plateforme de test.</p>
+<p class="notice">Version V4.2.5 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -978,6 +978,7 @@ Publier mon annonce
 <form id="chatForm"><textarea id="chatText" maxlength="3000" required placeholder="Écrire un message…" aria-label="Message"></textarea><button class="primary" id="chatSend">Envoyer</button></form>
 </section></dialog>
 <dialog id="actionConfirm" aria-labelledby="actionTitle" aria-describedby="actionDescription"><div class="confirm-icon" id="actionIcon"></div><h2 id="actionTitle"></h2><p id="actionDescription"></p><div id="actionInfo" class="confirm-info" hidden></div><div class="neg-actions"><button type="button" id="actionYes" class="neg-primary">Confirmer</button><button type="button" id="actionNo" class="neg-secondary" autofocus>Annuler</button></div></dialog>
+<dialog id="withdrawDialog"><form id="withdrawForm"><div class="neg-head"><h2 id="withdrawTitle">Retirer mon annonce</h2></div><p id="withdrawNote" class="neg-note"></p><div id="withdrawReasonWrap"><label for="withdrawReason">Motif du retrait</label><select id="withdrawReason" required></select></div><div id="withdrawPriceWrap"><label for="withdrawPrice">Prix réel déclaré (€), facultatif</label><input id="withdrawPrice" inputmode="decimal" placeholder="0,00"></div><div id="withdrawDetailsWrap"><label for="withdrawDetails">Précision facultative</label><textarea id="withdrawDetails" maxlength="500"></textarea></div><p id="withdrawError" class="neg-error" role="alert"></p><div class="neg-actions"><button class="neg-primary" type="submit">Valider mon choix</button><button class="neg-secondary" type="button" id="withdrawCancel">Annuler</button></div></form></dialog>
 <dialog id="negDialog"><form id="negForm"><div class="neg-head"><h2 id="negTitle"></h2><button type="button" class="close" id="negClose" aria-label="Fermer">×</button></div><div id="negDescription" class="neg-note"></div><div id="negReference" class="neg-price" hidden></div><div id="negAmountWrap" hidden><label for="negAmount">Votre proposition en euros</label><input id="negAmount" class="neg-input" inputmode="decimal" autocomplete="off" placeholder="0,00"><p id="negSavings" class="neg-note"></p></div><p id="negError" class="neg-error" role="alert"></p><div class="neg-actions"><button id="negSubmit" class="neg-primary" type="submit"></button><button id="negCancel" class="neg-secondary" type="button">Annuler</button></div><p class="neg-note">Aucun paiement ne sera effectué dans l’application.</p></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1378,10 +1379,11 @@ async function openDetail(id, supplied=null){
  ${esc(item.city)} (${esc(item.postal_code)})</p>
 
  <p><strong>${item.status==="reserved"?"ARTICLE RÉSERVÉ":item.status==="sold"?"ARTICLE VENDU":item.negotiable?"Prix négociable":"Prix ferme"}</strong></p>
- ${owner?(item.status==="reserved"?`<button class="primary" id="confirmSold">Confirmer la vente</button><button class="danger" id="cancelReservation">Annuler la réservation</button>`:item.status==="active"?`<button class="primary" id="editListingButton">Modifier mon annonce</button><button class="danger" id="deleteListingButton">Supprimer mon annonce</button>`:""):(item.status==="active"?`<button class="primary" id="contactSeller">Contacter le vendeur</button>${item.negotiable&&Number(item.price)>0?'<button class="need" id="makeOffer">Faire une offre</button>':""}`:"")}
+ ${owner?(item.status==="reserved"?`<button class="primary" id="confirmSold">Confirmer la vente</button><button class="danger" id="cancelReservation">Annuler la réservation</button>`:item.status==="active"?`<button class="primary" id="editListingButton">Modifier mon annonce</button><button class="danger" id="deleteListingButton">Retirer mon annonce</button>`:["sold","archived"].includes(item.status)?`<button class="primary" id="republishButton">Remettre en ligne</button><button class="danger" id="deleteListingButton">Supprimer définitivement</button>`:""):(item.status==="active"?`<button class="primary" id="contactSeller">Contacter le vendeur</button>${item.negotiable&&Number(item.price)>0?'<button class="need" id="makeOffer">Faire une offre</button>':""}`:"")}
  <p class="small">Annonce de test. Aucun paiement sur la plateforme.</p>`;
  if($("editListingButton")) $("editListingButton").onclick=()=>{$("detailDialog").close();openPublish(id);};
- if($("deleteListingButton")) $("deleteListingButton").onclick=()=>deleteListing(id);
+ if($("deleteListingButton")) $("deleteListingButton").onclick=()=>item.status==="active"?withdrawOwn(item):deleteListing(id);
+ if($("republishButton")) $("republishButton").onclick=()=>republishOwn(id);
  if($("contactSeller")) $("contactSeller").onclick=()=>startConversation(item);
  if($("makeOffer")) $("makeOffer").onclick=()=>sendFirstOffer(item);
  if($("confirmSold")) $("confirmSold").onclick=()=>reservationAction(id,"sold");
@@ -1715,16 +1717,18 @@ async function loadOwnListings(){
  const valid=()=>currentUser?.id===uid&&accountPage==="listings"&&req===ownRequest&&$("accountDialog").open;
  matchButton(root,"+ Publier une annonce",()=>{closeAccount();openPublish();},"primary");
  const filters=document.createElement("div");filters.className="own-filters";root.append(filters);
- const states={all:"Toutes",active:"Actives",reserved:"Réservées",sold:"Vendues",archived:"Archivées",draft:"Brouillons"};
+ const states={all:"Toutes",active:"Actives",reserved:"Réservées",history:"Historique",draft:"Brouillons"};
  for(const [key,label] of Object.entries(states)){
  const btn=matchButton(filters,label,()=>{ownFilter=key;ownPage=0;loadOwnListings();});btn.setAttribute("aria-pressed",String(ownFilter===key));
  }
  const content=document.createElement("div");root.append(content);content.textContent="Chargement…";
  try{
  let q=db.from("listings").select(matchListingFields).eq("user_id",uid);
- if(ownFilter!=="all")q=q.eq("status",ownFilter);
+ if(ownFilter==="history")q=q.in("status",["sold","archived"]);else if(ownFilter!=="all")q=q.eq("status",ownFilter);
  const {data,error}=await q.order("created_at",{ascending:false}).order("id").range(ownPage*20,ownPage*20+20);
- if(error)throw error;if(!valid())return;content.replaceChildren();
+ if(error)throw error;if(!valid())return;
+ const historyIds=data.filter(x=>['sold','archived'].includes(x.status)).map(x=>x.id);
+ let history=[];if(historyIds.length){const h=await db.rpc('my_listing_history').in('listing_id',historyIds);if(h.error)throw h.error;history=h.data||[];}if(!valid())return;content.replaceChildren();
  if(!data.length)content.textContent="Aucune annonce dans cette rubrique.";
  for(const item of data.slice(0,20)){
  item.photos=(item.listing_photos||[]).sort((a,b)=>a.position-b.position);
@@ -1736,6 +1740,7 @@ async function loadOwnListings(){
  const title=document.createElement("strong");title.textContent=item.title;info.append(title);
  const price=document.createElement("p");price.className="price";price.textContent=formatPrice(item.price);info.append(price);
  const status=document.createElement("p");status.textContent=({active:"En ligne",reserved:"Réservée",sold:"Vendue",archived:"Archivée",draft:"Brouillon"})[item.status]||item.status;info.append(status);
+ const h=history.find(x=>x.listing_id===item.id);if(h){const note=document.createElement('p');note.className='small';note.textContent=[withdrawLabels[h.withdrawal_reason]||'Ancien retrait',h.final_sale_price!=null?'Prix déclaré : '+formatPrice(h.final_sale_price):'',h.withdrawn_at?new Date(h.withdrawn_at).toLocaleDateString('fr-FR'):'',h.withdrawal_details||''].filter(Boolean).join(' · ');info.append(note);}
  matchButton(card,"Voir et gérer mon annonce",()=>{if(!valid())return;closeAccount();openDetail(item.id,item);});
  }
  if(ownPage>0)matchButton(content,"Page précédente",()=>{ownPage--;loadOwnListings();});
@@ -2222,14 +2227,19 @@ $("publishForm").addEventListener("submit",async e=>{
  }
 });
 
+const withdrawLabels={sold_platform:"Vendu grâce à T'as besoin de quoi ?",sold_elsewhere:"Vendu ailleurs",donated:"Article donné",kept:"Article conservé",unavailable:"Article indisponible",other:"Autre raison"};
+function withdrawalForm(reserved=false){const d=$('withdrawDialog'),r=$('withdrawReason'),p=$('withdrawPrice');if(d.open)return Promise.resolve(null);r.replaceChildren(new Option('Choisir un motif',''),...Object.entries(withdrawLabels).map(([k,v])=>new Option(v,k)));r.value=reserved?'sold_platform':'';r.required=!reserved;$('withdrawReasonWrap').hidden=reserved;$('withdrawTitle').textContent=reserved?'Confirmer la vente':'Retirer mon annonce';$('withdrawNote').textContent=reserved?'Sans montant saisi, le prix négocié sera enregistré.':'Votre annonce sera conservée dans votre historique privé.';p.value='';$('withdrawDetails').value='';$('withdrawError').textContent='';const update=()=>{$('withdrawPriceWrap').hidden=!['sold_platform','sold_elsewhere'].includes(r.value);$('withdrawDetailsWrap').hidden=r.value!=='other';};r.onchange=update;update();return new Promise(resolve=>{let result=null;$('withdrawCancel').onclick=()=>d.close();$('withdrawForm').onsubmit=e=>{e.preventDefault();const raw=p.value.trim().replace(',','.');let price=null;if(!$('withdrawPriceWrap').hidden&&raw){if(!/^\d+(\.\d{1,2})?$/.test(raw)||Number(raw)>9999999999.99){$('withdrawError').textContent='Montant invalide.';return;}price=Number(raw);}result={reason:r.value,price,details:r.value==='other'?$('withdrawDetails').value.trim():null};d.close();};d.addEventListener('close',()=>resolve(result),{once:true});d.showModal();});}
+async function historyAction(name,args,uid,label){if(saving||currentUser?.id!==uid)return;saving=true;try{const {error}=await db.rpc(name,args);if(error)throw error;if(currentUser?.id!==uid)return;if($('detailDialog').open)$('detailDialog').close();await loadListings();if(currentUser?.id!==uid)return;await openAccount();if(currentUser?.id!==uid)return;ownFilter='history';ownPage=0;accountSection('listings');toast(label);}catch(e){if(currentUser?.id===uid)toast(errorText(e),'error');}finally{saving=false;}}
+async function withdrawOwn(item){const uid=currentUser?.id;if(!uid||saving)return;const v=await withdrawalForm();if(!v)return;await historyAction('withdraw_listing',{p_listing_id:item.id,p_reason:v.reason,p_final_price:v.price,p_details:v.details},uid,'Annonce conservée dans votre historique.');}
+async function republishOwn(id){const uid=currentUser?.id;if(!uid||saving)return;if(!await actionConfirm({title:'Remettre en ligne ?',description:'Le précédent retrait et son prix déclaré seront effacés de votre historique.',label:'Remettre en ligne'}))return;await historyAction('republish_listing',{p_listing_id:id},uid,'Annonce remise en ligne.');}
 async function deleteListing(id){
  const uid=currentUser?.id;if(!uid)return;
- const result=await db.from("listings").select("id").eq("id",id).eq("user_id",uid).maybeSingle();
+ const result=await db.from("listings").select("id,status").eq("id",id).eq("user_id",uid).maybeSingle();
  if(currentUser?.id!==uid)return;
  if(result.error){toast(errorText(result.error),"error");return;}
  const item=result.data;
 
- if(!item||saving)return;
+ if(!item||saving||!["sold","archived"].includes(item.status))return;
 
  const before=currentUser.id;
  if(!await actionConfirm({title:'Supprimer cette annonce ?',description:'Cette action supprimera définitivement cette annonce, ses photos et ses conversations associées.',label:'Supprimer définitivement',danger:true})||currentUser?.id!==before||saving)return;
@@ -2250,13 +2260,6 @@ async function deleteListing(id){
 
  if(readError)throw readError;
 
- for(const photo of photos||[]){
- if(currentUser?.id!==userId)
- throw new Error("Session interrompue.");
-
- await removeStoredPhoto(photo);
- }
-
  const {error}=await db
  .from("listings")
  .delete()
@@ -2266,12 +2269,14 @@ async function deleteListing(id){
  .single();
 
  if(error)throw error;
+ let cleanupFailed=false;for(const photo of photos||[]){if(currentUser?.id!==userId){cleanupFailed=true;break;}const r=await db.storage.from(BUCKET).remove([photo.storage_path]);if(r.error)cleanupFailed=true;}
+ if(cleanupFailed)toast('Annonce supprimée ; nettoyage des fichiers incomplet.','error');
 
  $("detailDialog").close();
 
  await loadListings();
 
- toast("Annonce supprimée.");
+ if(!cleanupFailed)toast("Annonce supprimée.");
 
  }catch(error){
  $("detailDialog").close();
@@ -2399,7 +2404,7 @@ async function sendFirstOffer(item){
  if(amount>=Number(item.price)){toast("Proposez un montant inférieur au prix affiché.","error");return;}
  const uid=currentUser.id;offerBusy=true;try{const {error}=await db.rpc("make_price_offer",{p_listing_id:item.id,p_amount:amount});if(error)throw error;if(currentUser?.id!==uid)return;toast("Offre envoyée.");await startConversation(item);}catch(e){if(currentUser?.id===uid)toast(errorText(e),"error");}finally{offerBusy=false;}
 }
-async function reservationAction(id,action){if(offerBusy||!currentUser)return;const before=currentUser.id;if(!await negotiationDialog({title:action==="sold"?"Confirmer la vente":"Annuler la réservation",description:action==="sold"?"Le retrait et le paiement ont-ils eu lieu ?":"L’article redeviendra disponible au prix initial.",label:action==="sold"?"Confirmer la vente":"Remettre en vente",green:action==="sold"})||currentUser?.id!==before||offerBusy)return;const uid=currentUser.id;offerBusy=true;try{const {error}=await db.rpc("manage_reservation",{p_listing_id:id,p_action:action});if(error)throw error;if(currentUser?.id!==uid)return;$("detailDialog").close();await loadListings();toast(action==="sold"?"Article vendu.":"Réservation annulée.");}catch(e){if(currentUser?.id===uid)toast(errorText(e),"error");}finally{offerBusy=false;}}
+async function reservationAction(id,action){if(action==='sold'){const uid=currentUser?.id;if(!uid||saving||offerBusy)return;const v=await withdrawalForm(true);if(v)await historyAction('complete_reserved_sale',{p_listing_id:id,p_final_price:v.price},uid,'Vente enregistrée dans votre historique.');return;}if(offerBusy||!currentUser)return;const before=currentUser.id;if(!await negotiationDialog({title:action==="sold"?"Confirmer la vente":"Annuler la réservation",description:action==="sold"?"Le retrait et le paiement ont-ils eu lieu ?":"L’article redeviendra disponible au prix initial.",label:action==="sold"?"Confirmer la vente":"Remettre en vente",green:action==="sold"})||currentUser?.id!==before||offerBusy)return;const uid=currentUser.id;offerBusy=true;try{const {error}=await db.rpc("manage_reservation",{p_listing_id:id,p_action:action});if(error)throw error;if(currentUser?.id!==uid)return;$("detailDialog").close();await loadListings();toast(action==="sold"?"Article vendu.":"Réservation annulée.");}catch(e){if(currentUser?.id===uid)toast(errorText(e),"error");}finally{offerBusy=false;}}
 async function refreshOffers(id,epoch,uid){
  const {data,error}=await db.from("price_offers").select("id,sender_id,amount,status,created_at").eq("conversation_id",id).order("created_at",{ascending:false}).limit(30);if(!chatValid(epoch,uid))return;const panel=$("offerPanel");if(error){panel.textContent="Offres indisponibles : "+errorText(error);return;}
  const signature=JSON.stringify(data);if(panel.dataset.signature===signature&&panel.dataset.conversation===id&&panel.children.length)return;panel.dataset.signature=signature;panel.dataset.conversation=id;panel.replaceChildren();

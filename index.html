@@ -693,7 +693,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.2 — Plateforme de test.</p>
+<p class="notice">Version V4.2.1 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -991,6 +991,7 @@ const BUCKET="listing-photos";
 
 const $=id=>document.getElementById(id);
 
+let geoRef=null,geoDistances=new Map(),geoPlan=null,geoEpoch=0,geoBusy=false,geoLookupSeq=0;
 let db=null;
 let currentUser=null;
 let photoLimit=3;
@@ -2415,7 +2416,6 @@ renderPreviews();
 render();
 $("needCategory").innerHTML=$("listingCategory").innerHTML;
 $("needUnit").innerHTML=$("listingUnit").innerHTML;
-let geoRef=null,geoDistances=new Map(),geoPlan=null,geoEpoch=0,geoBusy=false,geoLookupSeq=0;
 function resetGeo(){geoEpoch++;geoRef=null;geoPlan=null;geoDistances=new Map();geoBusy=false;geoLookupSeq++;if($('geoDialog').open)$('geoDialog').close();$('geoSave').disabled=false;$('geoSaveForm').hidden=true;$('geoPostal').value='';$('geoFeedback').textContent='';$('geoLabel').textContent='Choisir ma commune';$('geoRadius').textContent='Recherche de proximité';}
 async function refreshGeo(uid,request){
  const valid=()=>currentUser?.id===uid&&request===listingRequest;

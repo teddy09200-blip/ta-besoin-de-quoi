@@ -546,7 +546,8 @@ dialog::backdrop{background:#0008}
 #actionConfirm{width:min(90vw,420px);border:0;border-radius:26px;padding:24px;color:#252525;box-shadow:0 20px 70px #0004;text-align:center}#actionConfirm::backdrop{background:#21170f99}#actionConfirm h2{font-size:23px;margin:12px 0}#actionConfirm p{line-height:1.5;margin:12px 0}#actionConfirm .confirm-icon{margin:auto;width:64px;height:64px;border-radius:50%;background:#fff0df;color:#f36b08;display:grid;place-items:center}#actionConfirm .confirm-icon svg{width:32px;height:32px}#actionConfirm .confirm-info{background:#fff3e7;border-radius:16px;padding:15px;color:#a94300;font-weight:700;white-space:pre-line}#actionConfirm [hidden]{display:none!important}#actionConfirm .neg-primary{background:linear-gradient(100deg,#ff8500,#ef6000)}#actionConfirm .neg-danger{background:#b42318;color:white}
 #geoDialog{width:100%;max-width:480px;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:0 20px 24px;box-sizing:border-box}#geoDialog input[type=range]{width:100%;accent-color:#f36b08;padding:0}#geoDialog input[type=checkbox]{width:auto;accent-color:#f36b08}#geoResults button{display:flex;align-items:center;gap:12px;width:100%;background:white;border:0;border-bottom:1px solid #eee;text-align:left;padding:14px 4px;color:#252525;font-size:15px;cursor:pointer}#geoResults button .icon{color:#f36b08}#geoResults{max-height:32dvh;overflow:auto}.geo-selected{background:#fff3e7;padding:12px;border-radius:12px;color:#a84800}.geo-value{font-size:26px;font-weight:bold;color:#f36b08;text-align:center;margin:12px}.geo-limits{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:16px}#geoNationalRow:not([hidden]){display:flex;gap:8px;align-items:center;margin:14px 0}
 .own-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.own-filters .need{width:auto;margin:0;padding:8px 12px}.own-filters button[aria-pressed="true"]{background:#f36b08;color:white}.own-card{border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0}.own-head{display:flex;gap:12px;align-items:center}.own-head img{width:96px;height:76px;object-fit:cover;border-radius:9px}.own-head p{margin:5px 0}.own-head div{min-width:0;overflow-wrap:anywhere}
-#withdrawDialog [hidden]{display:none!important} #withdrawDialog select,#withdrawDialog input,#withdrawDialog textarea{width:100%;margin:8px 0 14px;box-sizing:border-box} .publication-geo-results{max-height:30dvh;overflow:auto}.publication-geo-results button{display:block;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #eee;padding:14px 8px;color:#a84800;font-size:15px;cursor:pointer}</style>
+#withdrawDialog [hidden]{display:none!important} #withdrawDialog select,#withdrawDialog input,#withdrawDialog textarea{width:100%;margin:8px 0 14px;box-sizing:border-box} .publication-geo-results{max-height:30dvh;overflow:auto}.publication-geo-results button{display:block;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #eee;padding:14px 8px;color:#a84800;font-size:15px;cursor:pointer}.sponsored-label{display:block;background:#fff0c2;color:#805400;border-radius:7px;padding:5px;font-size:11px;font-weight:bold;margin-bottom:5px}.premium-card{--plan:#f36b08;background:white}.premium-card.blue{--plan:#2563eb}.premium-card.gold{--plan:#926000}.premium-card strong{font-size:25px;color:var(--plan)}.premium-card ul{list-style:none;padding:0;line-height:1.6}.premium-card li:before{content:"✓ ";color:var(--plan);font-weight:bold}.premium-card .primary{background:var(--plan)}
+</style>
 </head>
 <body>
 
@@ -697,7 +698,7 @@ Je recherche un matériau
 
 <p id="connectionStatus" class="connection">Initialisation...</p>
 
-<p class="notice">Version V4.2.6 — Plateforme de test.</p>
+<p class="notice">Version V4.3.0 — Plateforme de test.</p>
 <p class="notice">© 2026 T'as besoin de quoi ?</p>
 
 </div>
@@ -803,7 +804,7 @@ Pays
 
 </dialog>
 
-<dialog id="geoDialog"><div class="dialog-header"><h2>Localisation</h2><button class="close" onclick="if(!geoBusy)$('geoDialog').close()" aria-label="Fermer">×</button></div><p id="geoCurrent" class="small"></p><label class="field">Ville ou code postal<input id="geoPostal" autocomplete="off" maxlength="100" placeholder="Ex. Saint-Girons ou 09200"></label><div id="geoResults" aria-label="Communes suggérées"></div><p id="geoSelected" class="geo-selected"></p><form id="geoSaveForm"><h3>Rayon de recherche</h3><div id="geoValue" class="geo-value"></div><input id="geoSlider" type="range" min="1" max="10" value="10" aria-label="Rayon en kilomètres"><div class="geo-limits"><span>1 km</span><span id="geoMax">10 km</span></div><label id="geoNationalRow" hidden><input type="checkbox" id="geoNational"> France entière</label><p class="small">Distances à vol d’oiseau. Changement de commune tous les 30 jours pour Standard et Premium Particulier.</p><button class="primary" id="geoSave" type="submit">Valider ma localisation</button></form><p id="geoFeedback" role="status"></p></dialog>
+<dialog id="geoDialog"><div class="dialog-header"><h2>Localisation</h2><button class="close" onclick="if(!geoBusy)$('geoDialog').close()" aria-label="Fermer">×</button></div><p id="geoCurrent" class="small"></p><label class="field">Ville ou code postal<input id="geoPostal" autocomplete="off" maxlength="100" placeholder="Ex. Saint-Girons ou 09200"></label><div id="geoResults" aria-label="Communes suggérées"></div><p id="geoSelected" class="geo-selected"></p><form id="geoSaveForm"><h3>Rayon de recherche</h3><div id="geoValue" class="geo-value"></div><input id="geoSlider" type="range" min="1" max="10" value="10" aria-label="Rayon en kilomètres"><div class="geo-limits"><span>1 km</span><span id="geoMax">10 km</span></div><label id="geoNationalRow" hidden><input type="checkbox" id="geoNational"> France entière</label><p class="small">Distances à vol d’oiseau. Changement de commune libre pour tous.</p><button class="primary" id="geoSave" type="submit">Valider ma localisation</button></form><p id="geoFeedback" role="status"></p></dialog>
 <dialog id="needDialog"><div class="dialog-header"><h2 id="needHeading">Je recherche un matériau</h2><button class="close" onclick="closeNeedForm()" aria-label="Fermer">×</button></div><form id="needForm">
 <label class="field">Que recherchez-vous ?<input id="needTitle" required minlength="3" maxlength="120"></label>
 <label class="field">Catégorie<select id="needCategory"></select></label>
@@ -817,14 +818,11 @@ Pays
 <label class="field">Date limite (facultative)<input id="needBefore" type="date"></label>
 <p class="small">Test uniquement. Ne publiez aucune donnée personnelle. La distance en kilomètres n’est pas encore filtrée.</p><button class="primary" id="needSubmit">Publier ma recherche</button><p class="feedback" id="needFeedback" role="status"></p></form></dialog>
 <dialog id="matchDialog"><div class="dialog-header"><h2 id="matchHeading">Correspondances</h2><button class="close" onclick="$('matchDialog').close()" aria-label="Fermer">×</button></div><div id="matchContent"></div></dialog>
+<dialog id="boostDialog"><div class="dialog-header"><h2>🚀 Booster mon annonce</h2><button class="close" onclick="$('boostDialog').close()">×</button></div><p id="boostInfo"></p><button class="primary" id="boostActivate" disabled>Utiliser 1 crédit — 72 h</button><h3>Options supplémentaires</h3><p>Remonter : 0,99 € TTC</p><p>3 jours : 2,99 € TTC</p><p>7 jours : 4,99 € TTC</p><p>30 jours : 9,99 € TTC</p><p>Paiements bientôt disponibles.</p></dialog>
 <dialog id="premiumDialog">
 <div class="dialog-header"><h2>Nos offres Premium</h2><button class="close" aria-label="Fermer" onclick="closePremium()">×</button></div>
 <p id="premiumStatus" role="status"></p>
-<p class="premium-note">Limites de photos actives en test. Aucun paiement ni nouvel abonnement disponible actuellement. Les autres avantages sont en préparation.</p>
-<div class="premium-card"><h3>Standard — Gratuit</h3><p>3 photos par annonce · Recherche à 10 km</p><p>Publication, favoris, messagerie et service client standard.</p></div>
-<div class="premium-card blue"><h3><span id="bluePreview"></span> Premium Particulier</h3><strong>2,99 € / mois</strong><p>10 photos · Recherche à 500 km · Photos haute qualité · Service client VIP · Alertes personnalisées · Badge après vérification.</p><button class="primary" disabled>Devenir Premium — bientôt</button></div>
-<div class="premium-card gold"><h3><span id="goldPreview"></span> Premium Professionnel</h3><strong>9,99 € / mois</strong><p>20 photos · Recherche France entière · Photos haute qualité · Service client VIP · Alertes personnalisées · Vitrine professionnelle · Statistiques · Badge après vérification.</p><button class="primary" disabled>Devenir Premium — bientôt</button></div>
-<p class="premium-note">Un badge indique une vérification, pas une garantie de fiabilité commerciale.</p>
+<p class="premium-note">Offres mensuelles sans engagement. Paiements et certains avantages en préparation.</p><div class="premium-card "><h3>Standard </h3><strong>0 € TTC / mois</strong><ul><li>5 annonces actives</li><li>3 photos par annonce</li><li>France entière</li><li>3 recherches actives</li><li>Messagerie et négociation</li><li>Favoris et historique</li><li>Mise en relation intelligente</li><li>Assistance standard</li></ul><button class="primary" disabled>Formule gratuite</button></div><div class="premium-card blue"><h3>Premium Particulier <span id="bluePreview"></span></h3><strong>4,99 € TTC / mois</strong><ul><li>30 annonces actives</li><li>10 photos par annonce</li><li>France entière</li><li>Recherches illimitées</li><li>2 mises en avant de 72 h par mois</li><li>Badge bleu après vérification</li><li>Alertes immédiates personnalisées</li><li>Statistiques de consultation</li><li>Assistance prioritaire</li></ul><button class="primary" disabled>Abonnement bientôt disponible</button></div><div class="premium-card gold"><h3>Premium Professionnel <span id="goldPreview"></span></h3><strong>19,99 € TTC / mois</strong><ul><li>Annonces illimitées</li><li>20 photos par annonce</li><li>France entière</li><li>Recherches illimitées</li><li>10 mises en avant de 72 h par mois</li><li>Badge doré après vérification</li><li>Vitrine, logo et présentation</li><li>Alertes personnalisées</li><li>Tableau de ventes et statistiques avancées</li><li>Assistance VIP</li></ul><button class="primary" disabled>Abonnement bientôt disponible</button></div><p id="boostBalance"></p><p class="premium-note">Un badge indique une vérification, pas une garantie de fiabilité commerciale.</p>
 </dialog>
 <dialog id="publishDialog">
 
@@ -1153,18 +1151,19 @@ function placeholder(){
 }
 
 function render(){
- $("listingsHeading").textContent=favoritesOnly?"Mes favoris":myOnly?"Mes annonces":"Annonces à proximité";
+ $("listingsHeading").textContent=favoritesOnly?"Mes favoris":myOnly?"Mes annonces":(geoEffective===null?"Annonces en France":"Annonces à proximité");
  const q=normalize($("search").value);
 
  let items=(currentUser?realItems:demoItems)
  .filter(x=>
  (myOnly?x.user_id===currentUser?.id:!currentUser||["active","reserved"].includes(x.status))&&
  (!favoritesOnly||favoriteIds.has(x.id))&&
- (myOnly||favoritesOnly||!currentUser||geoDistances.has(x.id))&&
+ (myOnly||favoritesOnly||!currentUser||geoEffective===null||geoDistances.has(x.id))&&
  (!selected||x.category===selected)&&
  normalize(`${x.title} ${x.city} ${x.category} ${x.description||""}`).includes(q)
  );
 
+ items.sort((a,b)=>Number(!!b.sponsored)-Number(!!a.sponsored)||new Date(b.ranking_date||b.created_at||0)-new Date(a.ranking_date||a.created_at||0));
  if($("sort").value==="asc")
  items.sort((a,b)=>a.price-b.price);
 
@@ -1201,6 +1200,7 @@ function render(){
 
  <div class="details">
 
+ ${x.sponsored?'<span class="sponsored-label">🚀 Annonce sponsorisée</span>':''}
  <h3>${esc(x.title)} ${badgeMark(x.badge)}</h3>
 
  <div class="location">
@@ -1268,6 +1268,9 @@ async function loadListings(){
 
  if(error)throw error;
 
+ const ranks=await db.rpc("ranked_listings").range(0,999);
+ if(ranks.error)throw ranks.error;
+ const rankMap=new Map((ranks.data||[]).map(r=>[r.listing_id,r]));
  const items=await Promise.all(
  (data||[]).map(async item=>{
  const photos=(item.listing_photos||[])
@@ -1275,6 +1278,8 @@ async function loadListings(){
 
  return {
  ...item,
+ sponsored:!!rankMap.get(item.id)?.is_sponsored,
+ ranking_date:rankMap.get(item.id)?.ranking_date,
  badge:await getBadge(item.user_id),
  photos:await Promise.all(
  photos.map(signedPhoto)
@@ -1732,6 +1737,7 @@ async function loadOwnListings(){
  const price=document.createElement("p");price.className="price";price.textContent=formatPrice(item.price);info.append(price);
  const status=document.createElement("p");status.textContent=({active:"En ligne",reserved:"Réservée",sold:"Vendue",archived:"Archivée",draft:"Brouillon"})[item.status]||item.status;info.append(status);
  const h=history.find(x=>x.listing_id===item.id);if(h){const note=document.createElement('p');note.className='small';note.textContent=[withdrawLabels[h.withdrawal_reason]||'Ancien retrait',h.final_sale_price!=null?'Prix déclaré : '+formatPrice(h.final_sale_price):'',h.withdrawn_at?new Date(h.withdrawn_at).toLocaleDateString('fr-FR'):'',h.withdrawal_details||''].filter(Boolean).join(' · ');info.append(note);}
+ if(item.status==="active")matchButton(card,"🚀 Booster mon annonce",()=>{if(valid())showBoostOptions(item.id);});
  matchButton(card,"Voir et gérer mon annonce",()=>{if(!valid())return;closeAccount();openDetail(item.id,item);});
  }
  if(ownPage>0)matchButton(content,"Page précédente",()=>{ownPage--;loadOwnListings();});
@@ -2423,7 +2429,7 @@ async function refreshPremium(){
  $("premiumPromoTitle").textContent=plan.data==="standard"?"Découvrir les offres Premium":"Mes avantages Premium";
  $("accountName").innerHTML=esc(currentProfile?.display_name||"Mon profil")+" "+badgeMark(badge);
  $("premiumAccountStatus").innerHTML=html;
- if(accountPage==="plan")$("accountSectionText").textContent="Abonnement : "+label+". Les paiements et avantages Premium sont en préparation.";$("premiumStatus").innerHTML=html;
+ if(accountPage==="plan")$("accountSectionText").textContent="Abonnement : "+label+". Les paiements et avantages Premium sont en préparation.";$("premiumStatus").innerHTML=html; const cr=await db.rpc("refresh_my_boost_credits");if(currentUser?.id===uid)$("boostBalance").textContent=cr.error?"Crédits indisponibles":"Crédits disponibles : "+cr.data;
  }catch(e){if(currentUser?.id===uid){$("premiumAccountStatus").textContent="Abonnement indisponible";$("premiumStatus").textContent="Impossible de vérifier votre abonnement.";}}
 }
 function openPremium(){closeAccount();$("premiumStatus").textContent="Vérification de votre abonnement…";$("premiumDialog").showModal();refreshPremium();}
@@ -2462,7 +2468,7 @@ async function refreshGeo(uid,request){
  geoEffective=e.data;geoPlan=r.data;geoRef=null;geoDistances=new Map();
  $('geoRadius').textContent=geoEffective===null?'France entière':'Rayon : '+geoEffective+' km';
  $('geoLabel').textContent='Choisir ma commune';
- if(!p.data?.reference_commune_id)return;
+ if(!p.data?.reference_commune_id){geoEffective=null;$('geoRadius').textContent='France entière';return;}
  const c=await db.from('geo_communes').select('id,city,postal_code').eq('id',p.data.reference_commune_id).single();
  if(!valid())return;if(c.error)throw c.error;
  geoRef={...c.data,changed:p.data.reference_commune_changed_at};$('geoLabel').textContent=geoRef.city+' ('+geoRef.postal_code+')';
@@ -2474,7 +2480,9 @@ function updateGeoSlider(){const national=geoPlan===null&&$('geoNational').check
 async function openGeo(){if(!currentUser){await openAccount();message('Connectez-vous pour choisir votre commune.');return;}if(!currentProfile){await loadProfile();if(!currentProfile){await openAccount();accountSection('info');return;}}if($('geoDialog').open)return;geoPicked=geoRef;$('geoCurrent').textContent=geoRef?'Commune actuelle : '+geoRef.city+' ('+geoRef.postal_code+')':'Aucune commune enregistrée.';$('geoPostal').value='';$('geoResults').replaceChildren();$('geoSelected').textContent=geoPicked?geoPicked.city+' ('+geoPicked.postal_code+')':'Choisissez une commune';$('geoSlider').max=geoPlan===null?500:geoPlan;$('geoSlider').value=geoEffective??(geoPlan??500);$('geoMax').textContent=$('geoSlider').max+' km';$('geoNationalRow').hidden=geoPlan!==null;$('geoNational').checked=geoPlan===null&&geoEffective===null;updateGeoSlider();$('geoFeedback').textContent='';$('geoDialog').showModal();}
 $('geoSlider').addEventListener('input',updateGeoSlider);$('geoNational').addEventListener('change',updateGeoSlider);
 $('geoPostal').addEventListener('input',()=>{clearTimeout(geoTimer);const q=$('geoPostal').value.trim(),seq=++geoLookupSeq,uid=currentUser?.id,epoch=geoEpoch;$('geoResults').replaceChildren();$('geoFeedback').textContent='';if(q.length<2||!uid)return;geoTimer=setTimeout(async()=>{try{const r=await db.rpc('autocomplete_communes',{p_query:q});if(uid!==currentUser?.id||epoch!==geoEpoch||seq!==geoLookupSeq||!$('geoDialog').open)return;if(r.error)throw r.error;for(const c of r.data||[]){const btn=document.createElement('button');btn.type='button';btn.innerHTML=icon('pin');const label=document.createElement('span');label.textContent=c.city+' ('+c.postal_code+')';btn.append(label);btn.onclick=()=>{geoPicked={id:c.commune_id,city:c.city,postal_code:c.postal_code};$('geoSelected').textContent=label.textContent;$('geoPostal').value=label.textContent;$('geoResults').replaceChildren();geoLookupSeq++;};$('geoResults').append(btn);}$('geoFeedback').textContent=r.data?.length?'':'Aucune commune trouvée.';}catch(e){if(epoch===geoEpoch&&seq===geoLookupSeq)$('geoFeedback').textContent=errorText(e);}},300);});
-$('geoSaveForm').addEventListener('submit',async e=>{e.preventDefault();if(geoBusy||!currentUser)return;const uid=currentUser.id,epoch=geoEpoch,id=Number(geoPicked?.id),radius=geoPlan===null&&$('geoNational').checked?null:Number($('geoSlider').value);if(!Number.isSafeInteger(id)||id<=0){$('geoFeedback').textContent='Sélectionnez une commune.';return;}if(id!==Number(geoRef?.id)&&!await actionConfirm({title:'Confirmer ma localisation',description:geoPlan===null?'Changement sans délai.':'Changement de commune autorisé tous les 30 jours.',info:geoPicked.city+' ('+geoPicked.postal_code+')\n'+(radius===null?'France entière':radius+' km'),label:'Confirmer ma commune',location:true}))return;if(epoch!==geoEpoch||uid!==currentUser?.id||geoBusy||!$('geoDialog').open)return;geoBusy=true;$('geoSave').disabled=true;try{const r=await db.rpc('set_reference_commune',{p_commune_id:id});if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(r.error)throw r.error;const u=await db.from('profiles').update({preferred_radius_km:radius}).eq('user_id',uid);if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(u.error)throw u.error;$('geoDialog').close();await loadListings();refreshMatchBadge();toast('Localisation enregistrée.');}catch(e){if(epoch===geoEpoch)$('geoFeedback').textContent=errorText(e);}finally{if(epoch===geoEpoch){geoBusy=false;$('geoSave').disabled=false;}}});
+$('geoSaveForm').addEventListener('submit',async e=>{e.preventDefault();if(geoBusy||!currentUser)return;const uid=currentUser.id,epoch=geoEpoch,id=Number(geoPicked?.id),radius=geoPlan===null&&$('geoNational').checked?null:Number($('geoSlider').value);if(!Number.isSafeInteger(id)||id<=0){$('geoFeedback').textContent='Sélectionnez une commune.';return;}if(id!==Number(geoRef?.id)&&!await actionConfirm({title:'Confirmer ma localisation',description:'Changement sans délai.',info:geoPicked.city+' ('+geoPicked.postal_code+')\n'+(radius===null?'France entière':radius+' km'),label:'Confirmer ma commune',location:true}))return;if(epoch!==geoEpoch||uid!==currentUser?.id||geoBusy||!$('geoDialog').open)return;geoBusy=true;$('geoSave').disabled=true;try{const r=await db.rpc('set_reference_commune',{p_commune_id:id});if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(r.error)throw r.error;const u=await db.from('profiles').update({preferred_radius_km:radius}).eq('user_id',uid);if(epoch!==geoEpoch||uid!==currentUser?.id)return;if(u.error)throw u.error;$('geoDialog').close();await loadListings();refreshMatchBadge();toast('Localisation enregistrée.');}catch(e){if(epoch===geoEpoch)$('geoFeedback').textContent=errorText(e);}finally{if(epoch===geoEpoch){geoBusy=false;$('geoSave').disabled=false;}}});
+async function showBoostOptions(id){const uid=currentUser?.id;if(!uid)return;const d=$("boostDialog");$("boostInfo").textContent="Chargement…";$("boostActivate").disabled=true;if(!d.open)d.showModal();const r=await db.rpc("refresh_my_boost_credits");if(currentUser?.id!==uid||!d.open)return;$("boostInfo").textContent=r.error?errorText(r.error):"Crédits disponibles : "+r.data;$("boostActivate").disabled=!!r.error||!r.data;$("boostActivate").onclick=async()=>{if(currentUser?.id!==uid||!d.open||!confirm("Utiliser un crédit pour 72 heures ?"))return;$("boostActivate").disabled=true;const a=await db.rpc("activate_subscription_boost",{p_listing_id:id});if(currentUser?.id!==uid||!d.open)return;if(a.error){$("boostInfo").textContent=errorText(a.error);return;}d.close();toast("Mise en avant activée pour 72 heures.");await loadListings();if(currentUser?.id===uid&&accountPage==="listings")loadOwnListings();};}
+
 initialize();
 
 
